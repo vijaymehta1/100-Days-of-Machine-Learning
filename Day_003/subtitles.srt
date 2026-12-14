@@ -1,0 +1,1959 @@
+1
+00:00:00,000 --> 00:00:05,294
+Hello, and welcome to Day 3 of 100 Days of Machine Learning.
+
+2
+00:00:05,294 --> 00:00:08,823
+Thirty seconds of recap, then new depth only.
+
+3
+00:00:08,823 --> 00:00:20,734
+Yesterday you met the four types of learning, and supervised learning was the one that learns from labelled examples, like a student learning from an answer key.
+
+4
+00:00:20,734 --> 00:00:23,381
+That is all we carry forward.
+
+5
+00:00:23,381 --> 00:00:28,675
+Today we open supervised learning and look inside it, slowly and carefully.
+
+6
+00:00:28,675 --> 00:00:38,380
+Inside it there are exactly two kinds of problems, and confusing them is the most common beginner mistake in this whole subject.
+
+7
+00:00:38,380 --> 00:00:48,526
+By the end of this lecture you will look at any supervised problem and name its kind in five seconds, with a reason.
+
+8
+00:00:48,526 --> 00:00:51,173
+No formulas today, no code today.
+
+9
+00:00:51,173 --> 00:00:56,467
+Just clear ideas, pictures, and examples you can explain to a friend.
+
+10
+00:00:56,467 --> 00:01:06,172
+Think of today as learning to read a problem before solving it, the way a doctor reads symptoms before choosing a treatment.
+
+11
+00:01:06,172 --> 00:01:12,414
+Here is the whole lecture in one picture, so keep it in your mind.
+
+12
+00:01:12,414 --> 00:01:18,657
+Supervised learning splits into two questions. Question one: which category does this belong to?
+
+13
+00:01:18,657 --> 00:01:21,778
+Is this email spam or not spam?
+
+14
+00:01:21,778 --> 00:01:25,345
+Will this student get placed or not placed?
+
+15
+00:01:25,345 --> 00:01:31,142
+Question two: how much, or how many? What will this house sell for?
+
+16
+00:01:31,142 --> 00:01:33,817
+What salary might this student get?
+
+17
+00:01:33,817 --> 00:01:39,168
+Those two questions look similar, because both learn from old labelled examples.
+
+18
+00:01:39,168 --> 00:01:43,180
+But their answers are completely different kinds of things.
+
+19
+00:01:43,180 --> 00:01:48,085
+One answer is a label, a name from a fixed list.
+
+20
+00:01:48,085 --> 00:01:52,098
+The other answer is a number on a scale.
+
+21
+00:01:52,098 --> 00:02:04,137
+Part A of today is the first question, Part B is the second, and Part C puts them side by side and tests you on tricky cases.
+
+22
+00:02:04,137 --> 00:02:14,838
+If those two questions feel clear already, good; the rest of the lecture simply gives each question a picture, a mechanism, and honest limits.
+
+23
+00:02:14,838 --> 00:02:19,870
+Now the single most important idea of today, the deciding test.
+
+24
+00:02:19,870 --> 00:02:26,274
+When you see a supervised problem, do not look at the input columns first.
+
+25
+00:02:26,274 --> 00:02:32,677
+Look at the output column, the answer column, the thing you want to predict.
+
+26
+00:02:32,677 --> 00:02:37,709
+Ask one question: is that answer a category or a number?
+
+27
+00:02:37,709 --> 00:02:48,687
+If the answer is a category, like spam or not spam, placed or not placed, apple or banana or orange, the problem is classification.
+
+28
+00:02:48,687 --> 00:03:00,122
+If the answer is a number that can take many values on a scale, like a price, a salary, or marks, the problem is regression.
+
+29
+00:03:00,122 --> 00:03:02,866
+Category means classification. Number means regression.
+
+30
+00:03:02,866 --> 00:03:14,302
+That one test will decide every example in this lecture, including the tricky ones at the end where the same data can become either problem.
+
+31
+00:03:14,302 --> 00:03:24,822
+Say it once out loud with me: category means classification, number means regression; that sentence is the key you will use all day.
+
+32
+00:03:24,822 --> 00:03:31,565
+Let us fix our running examples, because we will return to them again and again.
+
+33
+00:03:31,565 --> 00:03:33,812
+Example one: six past students.
+
+34
+00:03:33,812 --> 00:03:45,949
+For each student we know two inputs, their CGPA, which is their average grade, and their IQ score, and we know the answer, placed or not placed.
+
+35
+00:03:45,949 --> 00:03:56,288
+Example two: the same kind of students, but now the answer we want is their starting salary, a number in rupees per year.
+
+36
+00:03:56,288 --> 00:04:02,581
+Example three: emails, where the answer is spam or not spam. Notice something already.
+
+37
+00:04:02,581 --> 00:04:10,223
+The inputs can stay almost the same while the problem changes completely, because the answer column changed.
+
+38
+00:04:10,223 --> 00:04:13,819
+That is the deciding test doing its work.
+
+39
+00:04:13,819 --> 00:04:21,460
+Keep these three examples ready, and every new idea today will land on one of them first.
+
+40
+00:04:21,460 --> 00:04:30,900
+Whenever an idea feels abstract, drag it back to students, salary, or spam, and it will become concrete again within seconds.
+
+41
+00:04:30,900 --> 00:04:36,123
+Part A: classification. Start with an everyday picture, not a definition.
+
+42
+00:04:36,123 --> 00:04:42,297
+Imagine you work in a warehouse, and boxes keep arriving on a belt.
+
+43
+00:04:42,297 --> 00:04:49,420
+Every box must go into one of a few labelled shelves: fragile, heavy, or normal.
+
+44
+00:04:49,420 --> 00:04:57,492
+You look at each box, you decide which shelf it belongs to, and you put it there.
+
+45
+00:04:57,492 --> 00:05:04,140
+You never invent a new shelf halfway, and a box cannot sit between shelves.
+
+46
+00:05:04,140 --> 00:05:08,414
+Classification is exactly that job, done by a model.
+
+47
+00:05:08,414 --> 00:05:16,012
+The model looks at a new example and puts it into one of the known categories.
+
+48
+00:05:16,012 --> 00:05:22,660
+Spam or not spam is two shelves. Placed or not placed is two shelves.
+
+49
+00:05:22,660 --> 00:05:25,984
+Apple, banana, or orange is three shelves.
+
+50
+00:05:25,984 --> 00:05:30,257
+Sorting into boxes: that is the heart of classification.
+
+51
+00:05:30,257 --> 00:05:39,754
+Notice the shelves exist before the boxes arrive; the worker never invents a shelf, and neither does a classification model.
+
+52
+00:05:39,754 --> 00:05:44,814
+Now the definition, and it should feel easy after the warehouse.
+
+53
+00:05:44,814 --> 00:05:57,233
+Classification is the supervised learning task where the output is a category, also called a class or a label, chosen from a fixed list of possible categories.
+
+54
+00:05:57,233 --> 00:06:08,273
+The model learns from past examples whose categories are already known, and then it assigns a category to new examples it has never seen.
+
+55
+00:06:08,273 --> 00:06:13,792
+Three words matter here. Fixed list: the categories are decided in advance.
+
+56
+00:06:13,792 --> 00:06:20,232
+Assign: the model picks one of them, it does not create a new one.
+
+57
+00:06:20,232 --> 00:06:27,591
+And new examples: the whole point is judging cases that were not in the training data.
+
+58
+00:06:27,591 --> 00:06:32,651
+If you remember sorting into labelled boxes, you already understand classification.
+
+59
+00:06:32,651 --> 00:06:37,251
+Everything else today is detail on top of that picture.
+
+60
+00:06:37,251 --> 00:06:48,750
+That fixed list is also why classification answers are so easy to display in an app: show the chosen label, and the user instantly understands.
+
+61
+00:06:48,750 --> 00:06:55,684
+The simplest classification has only two categories, and it has a name: binary classification.
+
+62
+00:06:55,684 --> 00:07:01,628
+Binary simply means two. Placed or not placed. Spam or not spam.
+
+63
+00:07:01,628 --> 00:07:08,562
+Disease or no disease. Watch our six students appear as dots on the screen.
+
+64
+00:07:08,562 --> 00:07:15,496
+The horizontal direction is CGPA, higher means better grades. The vertical direction is IQ.
+
+65
+00:07:15,496 --> 00:07:22,431
+Green dots are students who got placed, red dots are students who did not.
+
+66
+00:07:22,431 --> 00:07:28,374
+Look at the pattern with your own eyes before any model appears.
+
+67
+00:07:28,374 --> 00:07:35,804
+The green dots sit mostly up and to the right, high grades and high IQ.
+
+68
+00:07:35,804 --> 00:07:40,262
+The red dots sit down and to the left.
+
+69
+00:07:40,262 --> 00:07:43,729
+The two groups are already separating themselves.
+
+70
+00:07:43,729 --> 00:07:50,663
+Classification learning is about finding that separation and using it for the next student.
+
+71
+00:07:50,663 --> 00:08:00,569
+Two categories is the most common case in industry, because so many real decisions are ultimately yes or no decisions.
+
+72
+00:08:00,569 --> 00:08:04,474
+So how does a classification model actually decide?
+
+73
+00:08:04,474 --> 00:08:09,354
+Here is the picture to remember: it draws a fence.
+
+74
+00:08:09,354 --> 00:08:16,187
+Imagine a dividing line across our student map, like a fence across a field.
+
+75
+00:08:16,187 --> 00:08:23,019
+On one side of the fence is placed territory, where most green dots live.
+
+76
+00:08:23,019 --> 00:08:29,364
+On the other side is not placed territory, where the red dots live.
+
+77
+00:08:29,364 --> 00:08:39,613
+Training, in plain words, means the model tries fence positions until the fence separates the known students as well as possible.
+
+78
+00:08:39,613 --> 00:08:47,909
+This dividing line has a formal name, the decision boundary, but today it is just a fence.
+
+79
+00:08:47,909 --> 00:08:57,182
+No equation, no formula; the mathematics of exactly how the fence is chosen comes much later in the course.
+
+80
+00:08:57,182 --> 00:09:01,575
+Today, only the idea: learn where the fence goes.
+
+81
+00:09:01,575 --> 00:09:11,824
+Different algorithms later will draw that fence in different shapes, straight, curved, or jagged, but the fence idea itself never changes.
+
+82
+00:09:11,824 --> 00:09:22,868
+Now a new student arrives, one the model has never seen, with a CGPA of seven point two and an IQ of one hundred and eight.
+
+83
+00:09:22,868 --> 00:09:26,267
+Watch the yellow dot land on the map.
+
+84
+00:09:26,267 --> 00:09:30,090
+The model does not ask who this student is.
+
+85
+00:09:30,090 --> 00:09:36,462
+It asks one simple question: which side of the fence did the dot fall on?
+
+86
+00:09:36,462 --> 00:09:41,560
+The dot lands on the placed side, so the prediction is placed.
+
+87
+00:09:41,560 --> 00:09:43,684
+That is the whole mechanism.
+
+88
+00:09:43,684 --> 00:09:51,755
+Learn the fence from old students, drop the new student on the map, read which side they are on.
+
+89
+00:09:51,755 --> 00:09:56,003
+Notice the answer is a category, placed, not a number.
+
+90
+00:09:56,003 --> 00:10:04,074
+And notice the model could be wrong; a real student on the placed side might still not get placed.
+
+91
+00:10:04,074 --> 00:10:07,472
+Prediction is a best guess, never a guarantee.
+
+92
+00:10:07,472 --> 00:10:17,243
+And if another new student lands deep on the other side, the answer flips just as simply: not placed, with the same mechanism.
+
+93
+00:10:17,243 --> 00:10:23,906
+Let us run the same idea on spam, because you use this model every day.
+
+94
+00:10:23,906 --> 00:10:30,570
+Each email becomes a point based on things like suspicious words, links, and sender behaviour.
+
+95
+00:10:30,570 --> 00:10:38,122
+Past emails, labelled by humans as spam or not spam, teach the model where the fence goes.
+
+96
+00:10:38,122 --> 00:10:49,228
+A new email arrives, it lands on one side of the fence, and your inbox either shows it or hides it in the spam folder.
+
+97
+00:10:49,228 --> 00:10:54,559
+Two categories, one fence: binary classification again. Notice how natural this feels.
+
+98
+00:10:54,559 --> 00:11:00,335
+You never ask how much spam an email is, as a final answer.
+
+99
+00:11:00,335 --> 00:11:03,444
+You ask which box it goes in.
+
+100
+00:11:03,444 --> 00:11:13,662
+Whenever the final answer is a box, a folder, a yes or a no, you are looking at classification, whatever the inputs are.
+
+101
+00:11:13,662 --> 00:11:22,991
+Your email provider retrains that fence as spammers invent new tricks, which is why yesterday's obvious spam sometimes reaches you today.
+
+102
+00:11:22,991 --> 00:11:26,068
+But life is not always two boxes.
+
+103
+00:11:26,068 --> 00:11:33,099
+Sometimes there are three, or ten, or a thousand categories, and that is called multiclass classification.
+
+104
+00:11:33,099 --> 00:11:39,252
+Multi simply means many. Which fruit is in this photo: apple, banana, or orange?
+
+105
+00:11:39,252 --> 00:11:44,526
+Which digit did someone write by hand: zero to nine, ten categories.
+
+106
+00:11:44,526 --> 00:11:47,163
+Which language is this sentence in?
+
+107
+00:11:47,163 --> 00:11:56,831
+The warehouse now has more shelves, but the job is unchanged: look at the example, choose one shelf from the fixed list.
+
+108
+00:11:56,831 --> 00:12:03,423
+Do not let the bigger number of categories fool you into calling it something else.
+
+109
+00:12:03,423 --> 00:12:11,334
+Three categories or three hundred, if the answer is a category from a list, it is still classification.
+
+110
+00:12:11,334 --> 00:12:18,365
+The deciding test does not care how many boxes there are, only that they are boxes.
+
+111
+00:12:18,365 --> 00:12:28,034
+Handwritten digit recognition is a beautiful example, because the ten categories are obvious to us, yet the handwriting itself is endlessly messy.
+
+112
+00:12:28,034 --> 00:12:33,276
+Watch the multiclass picture on screen, using your own email folders.
+
+113
+00:12:33,276 --> 00:12:38,518
+Incoming mail must go to inbox, promotions, or social: three categories.
+
+114
+00:12:38,518 --> 00:12:48,049
+On the map, there are now three territories, like three regions on a country map, separated by fences between them.
+
+115
+00:12:48,049 --> 00:12:50,432
+Each region is one category.
+
+116
+00:12:50,432 --> 00:12:58,534
+A new email lands somewhere on the map, and whichever region it lands in decides its folder.
+
+117
+00:12:58,534 --> 00:13:14,737
+That is the general picture of classification, binary or multiclass: the model divides the map into regions, one region per category, and a new example gets the label of the region it falls into.
+
+118
+00:13:14,737 --> 00:13:19,502
+Two regions, three regions, ten regions: same idea, more fences.
+
+119
+00:13:19,502 --> 00:13:28,080
+If you can picture regions on a map, you can picture any classification model you will ever meet.
+
+120
+00:13:28,080 --> 00:13:39,994
+Regions also explain why adding a category is real work: a new region must be carved out of the map, with new fences around it.
+
+121
+00:13:39,994 --> 00:13:44,227
+Classification is everywhere once you start noticing it.
+
+122
+00:13:44,227 --> 00:13:52,163
+A doctor's tool looks at test results and predicts disease or no disease: binary classification.
+
+123
+00:13:52,163 --> 00:14:00,627
+A company predicts whether a customer will leave next month, called churn, or stay: binary again.
+
+124
+00:14:00,627 --> 00:14:10,680
+A review system reads a comment and labels it positive, negative, or neutral: that is sentiment, three categories, multiclass.
+
+125
+00:14:10,680 --> 00:14:15,970
+A bank approves or rejects a loan application: two categories.
+
+126
+00:14:15,970 --> 00:14:22,319
+A photo app labels a picture as cat, dog, or bird: multiclass.
+
+127
+00:14:22,319 --> 00:14:26,022
+In every case, ask the deciding question.
+
+128
+00:14:26,022 --> 00:14:32,371
+Is the answer a category from a fixed list? Yes, every time.
+
+129
+00:14:32,371 --> 00:14:36,603
+Different industries, different inputs, same shape of problem.
+
+130
+00:14:36,603 --> 00:14:45,068
+That shape recognition is the real skill of today, and it transfers to every algorithm later.
+
+131
+00:14:45,068 --> 00:14:56,707
+Try spotting three classification systems in your own phone tonight; notifications, photo labels, and face unlock are all quietly sorting into categories.
+
+132
+00:14:56,707 --> 00:15:03,912
+Here is a subtle point that confuses many beginners, so let us clear it now.
+
+133
+00:15:03,912 --> 00:15:08,235
+A classification model often does not just say placed.
+
+134
+00:15:08,235 --> 00:15:13,038
+It says placed, and I am about seventy percent sure.
+
+135
+00:15:13,038 --> 00:15:27,447
+That number is called a probability or a confidence score, and in plain words it means: among students who look like this one, roughly seven out of ten got placed.
+
+136
+00:15:27,447 --> 00:15:33,690
+It is the model telling you how strongly the evidence points one way.
+
+137
+00:15:33,690 --> 00:15:38,013
+Seventy percent sure is a lean, not a promise.
+
+138
+00:15:38,013 --> 00:15:41,855
+Ninety five percent sure is a strong lean.
+
+139
+00:15:41,855 --> 00:15:45,698
+Fifty percent means the model is basically guessing.
+
+140
+00:15:45,698 --> 00:15:51,461
+No mathematics today; just read it as how sure the model is.
+
+141
+00:15:51,461 --> 00:15:54,824
+The final answer is still the category.
+
+142
+00:15:54,824 --> 00:15:59,626
+The percentage only tells you how much to trust it.
+
+143
+00:15:59,626 --> 00:16:09,232
+Businesses love that percentage, because it lets them set a threshold: act automatically when sure, ask a human when not.
+
+144
+00:16:09,232 --> 00:16:15,178
+Where does that confidence come from? From distance to the fence, in spirit.
+
+145
+00:16:15,178 --> 00:16:19,294
+Watch the new student dot move on the map.
+
+146
+00:16:19,294 --> 00:16:28,898
+Deep inside placed territory, far from the fence, surrounded by green dots, the model is very confident: ninety five percent placed.
+
+147
+00:16:28,898 --> 00:16:35,758
+Now slide the dot close to the fence, where green and red students mix together.
+
+148
+00:16:35,758 --> 00:16:43,075
+The model still must pick a side, but now it says fifty five percent, barely leaning.
+
+149
+00:16:43,075 --> 00:16:48,106
+Right on the fence, it is fifty fifty, a coin toss.
+
+150
+00:16:48,106 --> 00:16:56,795
+This is a healthy way to think about all classification: far from the border, confident; near the border, unsure.
+
+151
+00:16:56,795 --> 00:17:00,911
+And it tells you where mistakes will happen, too.
+
+152
+00:17:00,911 --> 00:17:05,942
+Borderline cases are where even good models, and good humans, disagree.
+
+153
+00:17:05,942 --> 00:17:15,546
+Borderline students are exactly the ones a placement cell should counsel personally, instead of trusting a fifty five percent guess blindly.
+
+154
+00:17:15,546 --> 00:17:21,842
+Speaking of mistakes, classification makes two different kinds, and they feel very different.
+
+155
+00:17:21,842 --> 00:17:22,810
+Use spam.
+
+156
+00:17:22,810 --> 00:17:31,043
+Mistake one: a real, important email, say your exam admit card, gets thrown into the spam folder.
+
+157
+00:17:31,043 --> 00:17:37,823
+The model cried spam when it was not spam. Call that a false alarm.
+
+158
+00:17:37,823 --> 00:17:44,604
+Mistake two: a genuine spam email slips into your inbox. The model missed it.
+
+159
+00:17:44,604 --> 00:17:47,025
+Call that a missed case.
+
+160
+00:17:47,025 --> 00:17:57,680
+Both are errors, but they are not equally annoying, and in some problems one kind is far more dangerous than the other.
+
+161
+00:17:57,680 --> 00:18:05,913
+There are formal names and formulas for counting these later in the course, around Day forty six.
+
+162
+00:18:05,913 --> 00:18:18,504
+Today, just hold the plain idea: a false alarm and a missed case are different mistakes, and a good model builder asks which one hurts more.
+
+163
+00:18:18,504 --> 00:18:30,612
+When you hear a model described as accurate, your next question should always be: accurate in which way, fewer false alarms, or fewer missed cases?
+
+164
+00:18:30,612 --> 00:18:36,562
+That question, which mistake hurts more, is where classification meets real life.
+
+165
+00:18:36,562 --> 00:18:44,991
+In disease prediction, a missed case, telling a sick person they are healthy, can be life threatening.
+
+166
+00:18:44,991 --> 00:18:52,428
+A false alarm means extra tests and worry, which is bad, but usually less bad.
+
+167
+00:18:52,428 --> 00:19:00,361
+So a disease model is tuned to rarely miss, even if it raises more false alarms.
+
+168
+00:19:00,361 --> 00:19:13,253
+In spam filtering it is the opposite: hiding your admit card is worse than letting one advertisement through, so the filter is careful about false alarms.
+
+169
+00:19:13,253 --> 00:19:16,724
+Same fence idea, different costs, different settings.
+
+170
+00:19:16,724 --> 00:19:26,144
+This is why accuracy alone never tells the whole story, and why later we will study mistake counting properly.
+
+171
+00:19:26,144 --> 00:19:31,103
+For today: always ask what each kind of mistake costs.
+
+172
+00:19:31,103 --> 00:19:41,019
+There is no universally correct balance; the right balance comes from the cost of mistakes in that specific real situation.
+
+173
+00:19:41,019 --> 00:19:47,018
+Let us be honest about classification, its strengths and its limits. Strengths first.
+
+174
+00:19:47,018 --> 00:19:53,939
+The answer is easy to understand and act on: spam folder, loan approved, patient flagged.
+
+175
+00:19:53,939 --> 00:19:58,553
+It matches how humans decide things every day, in categories.
+
+176
+00:19:58,553 --> 00:20:05,013
+And confidence scores let you say, this one is borderline, let a human check.
+
+177
+00:20:05,013 --> 00:20:06,397
+Now the limits.
+
+178
+00:20:06,397 --> 00:20:15,626
+Categories can be crude: placed or not placed hides the difference between a dream job and a barely acceptable one.
+
+179
+00:20:15,626 --> 00:20:28,545
+The model can only choose from categories it was taught; show it a truly new kind of email and it must still force it into an old box.
+
+180
+00:20:28,545 --> 00:20:32,237
+And borderline cases will always cause some mistakes.
+
+181
+00:20:32,237 --> 00:20:41,465
+Classification is powerful, but it squeezes a messy world into fixed boxes, and something is always lost in the squeezing.
+
+182
+00:20:41,465 --> 00:20:49,309
+Knowing those limits protects you from overpromising, which is where many real machine learning projects quietly fail.
+
+183
+00:20:49,309 --> 00:20:50,853
+Pause and think.
+
+184
+00:20:50,853 --> 00:20:57,030
+I will ask, you answer in your head, then I will confirm.
+
+185
+00:20:57,030 --> 00:21:02,693
+First: a system predicts whether a transaction is fraud or genuine.
+
+186
+00:21:02,693 --> 00:21:09,384
+Classification or not, and binary or multiclass? It is binary classification, two categories.
+
+187
+00:21:09,384 --> 00:21:16,076
+Second: a system labels a news article as sports, politics, business, or entertainment.
+
+188
+00:21:16,076 --> 00:21:19,165
+That is multiclass classification, four categories.
+
+189
+00:21:19,165 --> 00:21:27,401
+Third, the tricky one: a system says this student has a seventy percent chance of placement.
+
+190
+00:21:27,401 --> 00:21:29,975
+Is that still classification? Yes.
+
+191
+00:21:29,975 --> 00:21:37,181
+The final answer is the category, placed, and the percentage is only the confidence.
+
+192
+00:21:37,181 --> 00:21:41,814
+If you got all three, Part A is yours.
+
+193
+00:21:41,814 --> 00:21:52,624
+If the third one surprised you, remember: a score attached to a category does not turn the problem into something else.
+
+194
+00:21:52,624 --> 00:22:03,434
+That third question is the one interviewers use to separate memorised definitions from actual understanding, so keep it in your pocket.
+
+195
+00:22:03,434 --> 00:22:10,304
+One last idea for Part A: how do we know a classification model is any good?
+
+196
+00:22:10,304 --> 00:22:21,468
+In plain counting words, we test it on examples it has never seen, whose true categories we know, and we count how many it gets right.
+
+197
+00:22:21,468 --> 00:22:30,056
+If it labels nine out of ten new emails correctly, we say it is right ninety percent of the time.
+
+198
+00:22:30,056 --> 00:22:39,502
+That plain idea is called accuracy, and today that is all you need: correct answers divided by total answers, as simple counting.
+
+199
+00:22:39,502 --> 00:22:47,660
+The careful versions, the ones that separate false alarms from missed cases, come later, from around Day forty six.
+
+200
+00:22:47,660 --> 00:22:57,965
+Today, if someone says a model is ninety percent accurate, you know exactly what they mean: nine out of ten right, on fresh examples.
+
+201
+00:22:57,965 --> 00:23:06,124
+And always ask, tested on what: fresh examples the model never saw, or the same examples it studied from?
+
+202
+00:23:06,124 --> 00:23:11,956
+Part B: regression. Change the question completely. Not which box, but how much.
+
+203
+00:23:11,956 --> 00:23:17,339
+What will this house sell for? What salary will this student get?
+
+204
+00:23:17,339 --> 00:23:23,171
+How many marks will you score if you study six hours a day?
+
+205
+00:23:23,171 --> 00:23:26,760
+How many customers will visit the shop tomorrow?
+
+206
+00:23:26,760 --> 00:23:29,900
+None of these answers is a category.
+
+207
+00:23:29,900 --> 00:23:38,872
+A price can be forty lakh, forty one lakh, forty one lakh and fifty thousand, any value on a scale.
+
+208
+00:23:38,872 --> 00:23:43,807
+There is no fixed list of possible prices to choose from.
+
+209
+00:23:43,807 --> 00:23:51,434
+The answer lives on a number line, and it can fall between any two values you name.
+
+210
+00:23:51,434 --> 00:23:58,611
+That single difference, category versus number, is the whole border between Part A and Part B.
+
+211
+00:23:58,611 --> 00:24:00,406
+Everything else is mechanism.
+
+212
+00:24:00,406 --> 00:24:09,378
+How much questions run businesses, because budgets, stock, staff, and time all have to be planned in numbers, not labels.
+
+213
+00:24:09,378 --> 00:24:13,638
+So here is the definition, mirroring the earlier one.
+
+214
+00:24:13,638 --> 00:24:26,416
+Regression is the supervised learning task where the output is a continuous number, a quantity on a scale, learned from past examples whose numbers are already known.
+
+215
+00:24:26,416 --> 00:24:36,828
+Continuous is the key word, and it simply means the answer can take values in between, not just from a fixed list.
+
+216
+00:24:36,828 --> 00:24:40,141
+Salary, price, marks, temperature, demand: all continuous.
+
+217
+00:24:40,141 --> 00:24:48,186
+The model learns the pattern connecting inputs to that number, then predicts the number for new examples.
+
+218
+00:24:48,186 --> 00:24:56,232
+Notice the family resemblance with classification: both learn from labelled past examples, both predict for new cases.
+
+219
+00:24:56,232 --> 00:25:00,018
+The only difference is the kind of answer.
+
+220
+00:25:00,018 --> 00:25:07,117
+But that one difference changes the picture, the mistakes, and the way we judge success.
+
+221
+00:25:07,117 --> 00:25:17,056
+Continuous does not mean the prediction is always decimal; it means the scale allows in between values whenever they are honest.
+
+222
+00:25:17,056 --> 00:25:23,318
+Let us see regression on our students, with the answer changed to salary.
+
+223
+00:25:23,318 --> 00:25:25,245
+Watch the dots appear.
+
+224
+00:25:25,245 --> 00:25:33,916
+Now the horizontal direction is CGPA, and the vertical direction is starting salary in lakh rupees per year.
+
+225
+00:25:33,916 --> 00:25:40,660
+Each dot is a past student: their grades, and the salary they actually got.
+
+226
+00:25:40,660 --> 00:25:44,995
+Look at the cloud of dots with your eyes.
+
+227
+00:25:44,995 --> 00:25:54,629
+As CGPA rises, salary generally rises too, but not perfectly; the dots form a rising cloud, not a neat staircase.
+
+228
+00:25:54,629 --> 00:26:03,300
+One student with average grades got a surprisingly good salary, another with great grades got a modest one.
+
+229
+00:26:03,300 --> 00:26:06,190
+Real life is noisy like that.
+
+230
+00:26:06,190 --> 00:26:19,678
+The regression model's job is to find the overall trend hiding inside that noisy cloud, so it can guess the salary of a student it has never seen.
+
+231
+00:26:19,678 --> 00:26:30,758
+That rising cloud is the pattern, and the scatter around it is everything else in life that our two columns do not capture.
+
+232
+00:26:30,758 --> 00:26:33,350
+How does it find the trend?
+
+233
+00:26:33,350 --> 00:26:43,721
+Picture drawing a straight trend line through the cloud of dots, the line that passes through the middle of the cloud, following its rise.
+
+234
+00:26:43,721 --> 00:26:52,363
+Watch the line on screen rotate and shift, trying positions, settling where it sits closest to all the dots overall.
+
+235
+00:26:52,363 --> 00:27:00,573
+That settling process is training, in plain words: try lines, keep the one that fits the past students best.
+
+236
+00:27:00,573 --> 00:27:03,598
+This is called the best fit line.
+
+237
+00:27:03,598 --> 00:27:16,129
+How exactly best is measured, and the mathematics of finding it, is Day thirty one of this course, and I promise it will make sense when we get there.
+
+238
+00:27:16,129 --> 00:27:25,635
+Today, only the intuition: regression draws the trend line through the cloud, the line that summarises the pattern in one clean stroke.
+
+239
+00:27:25,635 --> 00:27:35,141
+You could draw that line by eye quite well already; training is the model learning to draw it systematically, from data alone.
+
+240
+00:27:35,141 --> 00:27:37,268
+Now prediction becomes beautifully simple.
+
+241
+00:27:37,268 --> 00:27:41,948
+A new student arrives with a CGPA of seven point two.
+
+242
+00:27:41,948 --> 00:27:53,858
+Find seven point two on the horizontal axis, go straight up until you touch the trend line, then go across to the salary axis and read the number.
+
+243
+00:27:53,858 --> 00:28:00,239
+Watch it animate: up, across, and the answer is about six lakh rupees per year.
+
+244
+00:28:00,239 --> 00:28:03,642
+That reading off the line is the prediction.
+
+245
+00:28:03,642 --> 00:28:12,150
+Notice what the model did not do: it did not find the most similar past student and copy their salary.
+
+246
+00:28:12,150 --> 00:28:14,277
+It used the overall trend.
+
+247
+00:28:14,277 --> 00:28:20,658
+And notice the answer is a number on a scale, six lakh, not a category.
+
+248
+00:28:20,658 --> 00:28:27,889
+If the CGPA were seven point three, the answer would shift slightly, to six point one lakh.
+
+249
+00:28:27,889 --> 00:28:31,292
+Numbers in between are allowed. That is regression.
+
+250
+00:28:31,292 --> 00:28:41,502
+Reading off the line is also how you will sanity check models later: does the number the model gives match the trend you see?
+
+251
+00:28:41,502 --> 00:28:49,511
+The most famous regression example in the world is house prices, so let us run it.
+
+252
+00:28:49,511 --> 00:28:56,019
+Inputs: size of the house, number of rooms, location, age of the building.
+
+253
+00:28:56,019 --> 00:28:59,023
+Output: the selling price, a number.
+
+254
+00:28:59,023 --> 00:29:13,541
+Past houses, with their real selling prices, teach the model the trend: bigger houses in better locations cost more, older houses cost less, and so on, all blended together.
+
+255
+00:29:13,541 --> 00:29:24,054
+A new house comes up for sale, the model reads its features and predicts a price, say eighty five lakh rupees.
+
+256
+00:29:24,054 --> 00:29:30,061
+A property website showing you an estimated price is doing exactly this.
+
+257
+00:29:30,061 --> 00:29:43,077
+And here is the deciding test again: price is a number on a scale, so this is regression, even though the inputs include categories like location.
+
+258
+00:29:43,077 --> 00:29:45,080
+Only the output decides.
+
+259
+00:29:45,080 --> 00:29:54,591
+Property estimates feel magical until you see the trend underneath; then they become sensible, checkable, and sometimes obviously wrong.
+
+260
+00:29:54,591 --> 00:29:57,924
+More regression questions, so the pattern sticks.
+
+261
+00:29:57,924 --> 00:30:04,590
+How many marks will I score, given my study hours and past test scores?
+
+262
+00:30:04,590 --> 00:30:11,256
+A number: regression. How much electricity will this city use tomorrow, given the weather?
+
+263
+00:30:11,256 --> 00:30:17,922
+A number: regression. How many units of a product will sell next month? Regression.
+
+264
+00:30:17,922 --> 00:30:21,731
+What will tomorrow's temperature be at noon? Regression.
+
+265
+00:30:21,731 --> 00:30:26,016
+How long will this delivery take, in minutes? Regression.
+
+266
+00:30:26,016 --> 00:30:32,682
+Notice the question words: how much, how many, how long, what price, what salary.
+
+267
+00:30:32,682 --> 00:30:39,824
+Those words are a strong hint, but the deciding test is still the output column.
+
+268
+00:30:39,824 --> 00:30:50,299
+If the honest answer is a quantity that can fall anywhere on a scale, you are in regression territory, whatever the industry.
+
+269
+00:30:50,299 --> 00:30:59,822
+Each of those predictions feeds a decision: study more, generate more power, order more stock, leave earlier for the delivery.
+
+270
+00:30:59,822 --> 00:31:04,911
+Regression mistakes look different from classification mistakes, so picture them clearly.
+
+271
+00:31:04,911 --> 00:31:14,162
+For a past student, the dot is their real salary, and the line at their CGPA gives the predicted salary.
+
+272
+00:31:14,162 --> 00:31:23,877
+The vertical gap between the dot and the line is the error: how far off the prediction was, in lakh rupees.
+
+273
+00:31:23,877 --> 00:31:27,115
+Watch the gaps draw themselves on screen.
+
+274
+00:31:27,115 --> 00:31:31,741
+A dot sitting on the line means a perfect guess.
+
+275
+00:31:31,741 --> 00:31:39,142
+A dot far above the line means the model guessed too low; far below, too high.
+
+276
+00:31:39,142 --> 00:31:47,006
+There is no false alarm or missed case here, just distance: small gaps good, big gaps bad.
+
+277
+00:31:47,006 --> 00:31:51,169
+Later we will turn those gaps into careful scores.
+
+278
+00:31:51,169 --> 00:31:56,258
+Today, error equals the vertical gap between reality and the line.
+
+279
+00:31:56,258 --> 00:31:58,108
+That picture is enough.
+
+280
+00:31:58,108 --> 00:32:10,135
+Those gaps, in real units, are what a manager actually cares about: being off by ten thousand rupees is different from being off by ten lakh.
+
+281
+00:32:10,135 --> 00:32:17,885
+Now you can also see what a good line means, and what a bad line looks like.
+
+282
+00:32:17,885 --> 00:32:26,546
+A bad line slices through the cloud carelessly: some dots far above it, some far below, big gaps everywhere.
+
+283
+00:32:26,546 --> 00:32:35,207
+A good line threads through the middle of the cloud so the gaps are as small as possible overall.
+
+284
+00:32:35,207 --> 00:32:43,413
+But notice: even the best line will not pass through every dot, and it should not try to.
+
+285
+00:32:43,413 --> 00:32:53,442
+The dots are noisy because real salaries depend on luck, interviews, city, and a hundred things our two inputs do not capture.
+
+286
+00:32:53,442 --> 00:32:56,633
+Chasing every dot would mean memorising noise.
+
+287
+00:32:56,633 --> 00:33:01,647
+The trend line deliberately ignores the noise and keeps the pattern.
+
+288
+00:33:01,647 --> 00:33:07,573
+That idea, pattern versus noise, will return again and again in this course.
+
+289
+00:33:07,573 --> 00:33:10,764
+Regression is pattern finding, not dot connecting.
+
+290
+00:33:10,764 --> 00:33:21,249
+Pattern versus noise is maybe the single most repeated idea in this entire course, so let this cloud and line burn into memory.
+
+291
+00:33:21,249 --> 00:33:25,414
+Regression earns its living everywhere numbers must be forecast.
+
+292
+00:33:25,414 --> 00:33:30,969
+Shops predict next month's sales to decide how much stock to order.
+
+293
+00:33:30,969 --> 00:33:37,911
+Power companies predict electricity demand so the grid does not fail on a hot evening.
+
+294
+00:33:37,911 --> 00:33:41,151
+Delivery companies predict arrival time in minutes.
+
+295
+00:33:41,151 --> 00:33:44,854
+Farmers and weather services predict rainfall in millimetres.
+
+296
+00:33:44,854 --> 00:33:49,020
+Hospitals predict how many days a patient may stay.
+
+297
+00:33:49,020 --> 00:34:03,831
+In each case the output is a quantity, and being close matters: predicting eighty four lakh for a house that sells at eighty five is a good prediction, not a wrong one.
+
+298
+00:34:03,831 --> 00:34:07,534
+That closeness idea is the soul of regression.
+
+299
+00:34:07,534 --> 00:34:13,551
+In classification, near the fence still counts as one box or the other.
+
+300
+00:34:13,551 --> 00:34:18,179
+In regression, near is genuinely good, and nearer is better.
+
+301
+00:34:18,179 --> 00:34:28,362
+Closeness being good is also why regression predictions are usually reported with a range, like eighty to ninety lakh, not false precision.
+
+302
+00:34:28,362 --> 00:34:31,157
+The strengths of regression, honestly stated.
+
+303
+00:34:31,157 --> 00:34:39,077
+It gives you a quantity you can plan with: a budget, a stock order, an expected salary.
+
+304
+00:34:39,077 --> 00:34:47,463
+It shows the direction of relationships in a way you can explain: as CGPA rises, predicted salary rises.
+
+305
+00:34:47,463 --> 00:34:56,314
+And its errors are measurable in real units, lakh rupees or minutes, so you know what a mistake costs.
+
+306
+00:34:56,314 --> 00:35:01,439
+For business questions that begin with how much, nothing else fits.
+
+307
+00:35:01,439 --> 00:35:08,427
+But hold the other side too, in the next segment, because regression has sharp edges.
+
+308
+00:35:08,427 --> 00:35:16,346
+A number coming out of a model feels precise and scientific, and that feeling can fool you.
+
+309
+00:35:16,346 --> 00:35:19,142
+Six lakh exactly sounds like knowledge.
+
+310
+00:35:19,142 --> 00:35:24,266
+It is really a trend based guess wearing a confident suit.
+
+311
+00:35:24,266 --> 00:35:27,993
+Respect the number, but remember what it is.
+
+312
+00:35:27,993 --> 00:35:37,310
+A good regression answer therefore sounds like: about six lakh, give or take one lakh, based on students like these.
+
+313
+00:35:37,310 --> 00:35:38,714
+Now the limits.
+
+314
+00:35:38,714 --> 00:35:46,198
+First, the trend line is a summary, and summaries can mislead when the real pattern bends.
+
+315
+00:35:46,198 --> 00:35:55,085
+Salary might rise fast up to a point, then flatten; a straight line would keep climbing and over promise.
+
+316
+00:35:55,085 --> 00:36:00,231
+Later algorithms can bend, but every shape is still an assumption.
+
+317
+00:36:00,231 --> 00:36:05,844
+Second, beware predicting far outside the data you trained on, called extrapolation.
+
+318
+00:36:05,844 --> 00:36:09,586
+Our students had CGPA between six and nine.
+
+319
+00:36:09,586 --> 00:36:24,086
+Ask about a CGPA of four, or a house three times bigger than any in the training data, and the line just extends itself blindly into territory it has never seen.
+
+320
+00:36:24,086 --> 00:36:29,232
+Third, inputs you did not include still matter in real life.
+
+321
+00:36:29,232 --> 00:36:32,974
+The model only knows what you showed it.
+
+322
+00:36:32,974 --> 00:36:37,651
+Regression is powerful, inside its territory, with its assumptions stated.
+
+323
+00:36:37,651 --> 00:36:46,071
+Stating territory and assumptions is not weakness; it is what separates a trustworthy model from a confident guesser.
+
+324
+00:36:46,071 --> 00:36:54,826
+A small but important detail: regression answers can be any value in between, including values never seen in training.
+
+325
+00:36:54,826 --> 00:37:04,963
+No past student earned exactly six point zero five lakh, yet the model can happily predict it, because the line is continuous.
+
+326
+00:37:04,963 --> 00:37:13,257
+Compare that with classification, where the answer must be one of the taught categories, never something in between.
+
+327
+00:37:13,257 --> 00:37:16,022
+There is no half placed category.
+
+328
+00:37:16,022 --> 00:37:24,776
+This in between freedom is exactly what continuous means, and it is a clean test when you are unsure.
+
+329
+00:37:24,776 --> 00:37:33,992
+Ask yourself: could the honest answer fall between two values, like a price between eighty four and eighty five lakh?
+
+330
+00:37:33,992 --> 00:37:35,374
+If yes, regression.
+
+331
+00:37:35,374 --> 00:37:41,825
+Must the answer snap to one of a fixed list of names? Then classification.
+
+332
+00:37:41,825 --> 00:37:45,051
+Two questions, and the problem names itself.
+
+333
+00:37:45,051 --> 00:37:54,266
+That snap to a label, versus slide along a scale, is a picture you can test any confusing problem against.
+
+334
+00:37:54,266 --> 00:38:04,026
+Let us also clear a naming confusion right now, because the word regression sounds like it should mean going backwards.
+
+335
+00:38:04,026 --> 00:38:05,490
+It does not.
+
+336
+00:38:05,490 --> 00:38:16,226
+The name is a historical accident from statistics, more than a hundred years old, and it tells you nothing about the task.
+
+337
+00:38:16,226 --> 00:38:19,154
+Do not try to decode it.
+
+338
+00:38:19,154 --> 00:38:23,546
+In machine learning, regression simply means predicting a number.
+
+339
+00:38:23,546 --> 00:38:31,354
+Similarly, classification does not mean classifying in some deep philosophical sense; it means assigning a category.
+
+340
+00:38:31,354 --> 00:38:36,234
+The names are labels for the two tasks, nothing more.
+
+341
+00:38:36,234 --> 00:38:43,066
+Students sometimes waste weeks feeling the words must hide a secret. They do not.
+
+342
+00:38:43,066 --> 00:38:45,994
+Category out: classification. Number out: regression.
+
+343
+00:38:45,994 --> 00:38:54,290
+If you remember the deciding test and forget the etymology, you have understood everything that matters today.
+
+344
+00:38:54,290 --> 00:39:03,074
+Names in this field are often historical; always trust the output column over the sound of the word.
+
+345
+00:39:03,074 --> 00:39:06,070
+Pause and think, Part B edition.
+
+346
+00:39:06,070 --> 00:39:13,562
+First: a system predicts the exact temperature at noon tomorrow, thirty one point five degrees.
+
+347
+00:39:13,562 --> 00:39:18,057
+Classification or regression? Regression, a number on a scale.
+
+348
+00:39:18,057 --> 00:39:25,549
+Second: a system predicts whether tomorrow will be a rainy day or a dry day.
+
+349
+00:39:25,549 --> 00:39:31,542
+That is binary classification, two categories, even though weather data is numeric.
+
+350
+00:39:31,542 --> 00:39:37,536
+Third: a system predicts how many millimetres of rain will fall tomorrow.
+
+351
+00:39:37,536 --> 00:39:39,534
+Regression again, a quantity.
+
+352
+00:39:39,534 --> 00:39:51,520
+Notice the second and third use almost the same data and the same topic, weather, yet they are different problems, because the question changed.
+
+353
+00:39:51,520 --> 00:39:58,513
+That is the deepest lesson of today, and Part C will push it further.
+
+354
+00:39:58,513 --> 00:40:06,004
+The problem is defined by the question you ask, not by the data you have.
+
+355
+00:40:06,004 --> 00:40:16,493
+Weather is the perfect reminder, because one sky can generate a category question and a quantity question on the same morning.
+
+356
+00:40:16,493 --> 00:40:23,562
+Let us close Part B with one line each, the way you should carry them.
+
+357
+00:40:23,562 --> 00:40:30,160
+Classification: learn the regions, drop the new example on the map, read its category.
+
+358
+00:40:30,160 --> 00:40:34,873
+Regression: learn the trend, read the number off the line.
+
+359
+00:40:34,873 --> 00:40:41,471
+Fence and regions on one side; trend line on the other. Boxes versus scale.
+
+360
+00:40:41,471 --> 00:40:43,828
+Which one, versus how much.
+
+361
+00:40:43,828 --> 00:40:54,196
+If those two pictures are clear in your mind, you already understand supervised learning better than many people who can recite formulas.
+
+362
+00:40:54,196 --> 00:41:06,921
+And that is deliberate: this course builds the picture first, and the mathematics will be hung on the picture later, when it has something to attach to.
+
+363
+00:41:06,921 --> 00:41:15,404
+Now Part C: side by side, tricky cases, and the mistakes beginners make when the two ideas collide.
+
+364
+00:41:15,404 --> 00:41:24,830
+Fence and regions, trend line through a cloud: two pictures, and supervised learning will never look mysterious to you again.
+
+365
+00:41:24,830 --> 00:41:25,789
+Part C.
+
+366
+00:41:25,789 --> 00:41:32,984
+Put them side by side, row by row, the way the table on screen does.
+
+367
+00:41:32,984 --> 00:41:40,659
+Output: classification gives a category from a fixed list; regression gives a number on a scale.
+
+368
+00:41:40,659 --> 00:41:44,016
+Question words: which one, versus how much.
+
+369
+00:41:44,016 --> 00:41:49,772
+Picture: regions separated by fences, versus a trend line through a cloud.
+
+370
+00:41:49,772 --> 00:41:56,967
+Mistakes: false alarm and missed case, versus a vertical gap, too high or too low.
+
+371
+00:41:56,967 --> 00:42:08,479
+Being close: in classification, near the border is still just one category, but confidence drops; in regression, near is good and nearer is better.
+
+372
+00:42:08,479 --> 00:42:12,316
+Examples: spam, placement, disease, versus price, salary, marks.
+
+373
+00:42:12,316 --> 00:42:17,113
+Read that table until you can rebuild it from memory.
+
+374
+00:42:17,113 --> 00:42:24,788
+It is the whole of Day 3 on one screen, and interviewers love asking exactly this.
+
+375
+00:42:24,788 --> 00:42:34,860
+That table is worth copying into your notebook by hand; writing it once fixes it better than reading it five times.
+
+376
+00:42:34,860 --> 00:42:38,913
+Now the tricky case that proves the deciding test.
+
+377
+00:42:38,913 --> 00:42:42,066
+Same houses, same data, two different questions.
+
+378
+00:42:42,066 --> 00:42:46,119
+Question one: what price will this house sell for?
+
+379
+00:42:46,119 --> 00:42:49,271
+The answer is a number, so regression.
+
+380
+00:42:49,271 --> 00:42:56,026
+Question two: will this house sell for more than fifty lakh rupees, yes or no?
+
+381
+00:42:56,026 --> 00:43:00,980
+The answer is now a category, yes or no, so classification.
+
+382
+00:43:00,980 --> 00:43:05,483
+Nothing about the houses changed. The inputs did not change.
+
+383
+00:43:05,483 --> 00:43:10,887
+Only the question changed, and the problem flipped from regression to classification.
+
+384
+00:43:10,887 --> 00:43:19,894
+This is why I keep saying: look at the output column, not the data, not the topic, not the industry.
+
+385
+00:43:19,894 --> 00:43:23,496
+Beginners ask, is house price a regression problem?
+
+386
+00:43:23,496 --> 00:43:28,000
+The correct answer is: tell me the exact question first.
+
+387
+00:43:28,000 --> 00:43:30,702
+The question decides, every single time.
+
+388
+00:43:30,702 --> 00:43:40,609
+This flip is not a trick; real teams choose the question based on the decision they must make, then the type follows.
+
+389
+00:43:40,609 --> 00:43:50,426
+Here is the case students argue about most: predicting a rating of one to five stars for a movie or a product.
+
+390
+00:43:50,426 --> 00:43:54,889
+Is that classification or regression? Think with the deciding test.
+
+391
+00:43:54,889 --> 00:44:10,061
+If the system must output exactly one of five fixed labels, one star, two stars, up to five, and being off by one star is simply wrong, treat it as classification with five categories.
+
+392
+00:44:10,061 --> 00:44:27,465
+If the system can output three point seven stars, and three point seven is better than three point one when the truth is three point eight, treat it as regression, because closeness matters and in between values are allowed.
+
+393
+00:44:27,465 --> 00:44:30,142
+Both treatments exist in real systems.
+
+394
+00:44:30,142 --> 00:44:37,728
+The honest answer is: it depends on how you define the output and how you count mistakes.
+
+395
+00:44:37,728 --> 00:44:43,976
+That dependence is not a weakness of the test; it is the test working.
+
+396
+00:44:43,976 --> 00:44:53,793
+Star ratings teach a mature lesson: some problems sit on the border, and your job is to choose deliberately and say why.
+
+397
+00:44:53,793 --> 00:45:00,678
+Let us classify a rapid list together, live, using only the deciding test.
+
+398
+00:45:00,678 --> 00:45:05,445
+Will this customer buy, yes or no? Classification, binary.
+
+399
+00:45:05,445 --> 00:45:12,859
+How much will this customer spend? Regression. Which of ten handwritten digits is this?
+
+400
+00:45:12,859 --> 00:45:17,626
+Classification, multiclass. How many goals will this team score?
+
+401
+00:45:17,626 --> 00:45:31,396
+Careful: goals are counted in whole numbers, but the answer is a quantity and closeness matters, so regression thinking fits, predicting two point three expected goals.
+
+402
+00:45:31,396 --> 00:45:38,281
+Is this transaction fraud? Classification. How many minutes until the bus arrives? Regression.
+
+403
+00:45:38,281 --> 00:45:45,166
+Which language is this text? Classification. What will the stock price be tomorrow?
+
+404
+00:45:45,166 --> 00:45:47,814
+Regression, and a hard one.
+
+405
+00:45:47,814 --> 00:45:54,170
+Notice how fast this goes once you only ask: category or number?
+
+406
+00:45:54,170 --> 00:46:00,525
+That speed is the skill. Practise it on every problem you meet.
+
+407
+00:46:00,525 --> 00:46:11,118
+If any of those felt slow, replay this segment later; speed here comes purely from repetition of the deciding test.
+
+408
+00:46:11,118 --> 00:46:17,950
+Common confusions, first batch. Confusion one: regression means a straight line forever. No.
+
+409
+00:46:17,950 --> 00:46:31,089
+Today we drew a straight trend line because it is the clearest picture, but later regression models can bend and curve to follow bending patterns.
+
+410
+00:46:31,089 --> 00:46:36,870
+Regression is defined by the numeric output, not by the shape.
+
+411
+00:46:36,870 --> 00:46:44,227
+Confusion two: classification output is always a plain label with no numbers allowed. No.
+
+412
+00:46:44,227 --> 00:46:53,161
+Confidence percentages are numbers, but they describe sureness about a category; the answer is still the category.
+
+413
+00:46:53,161 --> 00:46:59,468
+Confusion three: if the inputs are numbers, it must be regression. No.
+
+414
+00:46:59,468 --> 00:47:06,825
+Our placement students had numeric inputs and a category output. Inputs can be anything.
+
+415
+00:47:06,825 --> 00:47:13,658
+Only the output column decides. Burn that sentence in: only the output decides.
+
+416
+00:47:13,658 --> 00:47:23,643
+Only the output decides: if you remember one sentence from Part C, make it that one, word for word.
+
+417
+00:47:23,643 --> 00:47:29,744
+Confusions, second batch. Confusion four: more categories slowly turns classification into regression. No.
+
+418
+00:47:29,744 --> 00:47:37,723
+A thousand categories is still classification, as long as the answer is one label from a list.
+
+419
+00:47:37,723 --> 00:47:49,926
+Confusion five: predicting a number that happens to be whole, like number of goals or number of customers, must be classification because it is not decimal.
+
+420
+00:47:49,926 --> 00:47:56,497
+No. Quantities are regression, whole or decimal; what matters is the scale and closeness.
+
+421
+00:47:56,497 --> 00:48:01,660
+Confusion six: the same dataset always means the same problem type.
+
+422
+00:48:01,660 --> 00:48:08,231
+We destroyed that one with the house example: change the question, change the type.
+
+423
+00:48:08,231 --> 00:48:14,333
+And confusion seven: one of the two is more advanced or better. Neither.
+
+424
+00:48:14,333 --> 00:48:21,842
+They are two tools for two questions, and real products often use both side by side.
+
+425
+00:48:21,842 --> 00:48:32,168
+Neither tool is better; a hammer is not better than a screwdriver, and the question in front of you picks the tool.
+
+426
+00:48:32,168 --> 00:48:39,604
+Both tasks share the same hunger: labelled examples, and enough of them, with enough variety.
+
+427
+00:48:39,604 --> 00:48:51,007
+Labelled means past cases where the true answer is known: this email really was spam, this house really sold for eighty five lakh.
+
+428
+00:48:51,007 --> 00:49:04,392
+Variety means the examples cover the situations the model will face: students across the full CGPA range, houses of many sizes and areas, spam of many styles.
+
+429
+00:49:04,392 --> 00:49:13,316
+If all your training students had high grades, the fence and the line both learn a distorted world.
+
+430
+00:49:13,316 --> 00:49:20,256
+And label quality matters: if humans labelled carelessly, the model faithfully learns the carelessness.
+
+431
+00:49:20,256 --> 00:49:23,231
+Garbage labels in, garbage predictions out.
+
+432
+00:49:23,231 --> 00:49:32,155
+The algorithms later in this course differ a lot, but this appetite for good labelled examples never changes.
+
+433
+00:49:32,155 --> 00:49:35,625
+It is the price of supervised learning.
+
+434
+00:49:35,625 --> 00:49:45,540
+Collecting good labelled examples is often the slowest, most expensive part of a real project, long before any algorithm runs.
+
+435
+00:49:45,540 --> 00:49:51,484
+Here is your decision flow, the checklist to run on any new problem.
+
+436
+00:49:51,484 --> 00:49:57,885
+Step one: write the exact question in one sentence. Not the topic, the question.
+
+437
+00:49:57,885 --> 00:50:02,001
+Step two: look at the answer that sentence demands.
+
+438
+00:50:02,001 --> 00:50:08,402
+Is it a category from a fixed list, or a number on a scale?
+
+439
+00:50:08,402 --> 00:50:14,803
+Step three: category means classification; then ask, two categories or many, binary or multiclass.
+
+440
+00:50:14,803 --> 00:50:20,747
+Number means regression; then ask, what units, and how close is close enough?
+
+441
+00:50:20,747 --> 00:50:28,978
+Step four: ask what mistakes cost, false alarm versus missed case, or how big a gap is acceptable.
+
+442
+00:50:28,978 --> 00:50:36,294
+Four steps, under a minute, and you have framed the problem correctly before touching any algorithm.
+
+443
+00:50:36,294 --> 00:50:41,781
+Framing first, algorithm later: that order will save you again and again.
+
+444
+00:50:41,781 --> 00:50:51,383
+Run that flow out loud on the next three problems you see anywhere, and it will become automatic within a week.
+
+445
+00:50:51,383 --> 00:50:57,609
+Quiz time. Three questions, pause the video if you want to think properly.
+
+446
+00:50:57,609 --> 00:51:06,231
+Question one: a hospital system predicts whether a patient will be readmitted within thirty days, yes or no.
+
+447
+00:51:06,231 --> 00:51:10,542
+Classification or regression, and if classification, binary or multiclass?
+
+448
+00:51:10,542 --> 00:51:20,601
+Question two: the same hospital predicts how many days a patient will stay, as a number like four point five days.
+
+449
+00:51:20,601 --> 00:51:22,038
+Which type now?
+
+450
+00:51:22,038 --> 00:51:35,449
+Question three, the thinking one: a shopping site predicts the exact amount a customer will spend, and separately predicts whether they will spend more than one thousand rupees.
+
+451
+00:51:35,449 --> 00:51:43,592
+Name both types, and explain in one sentence why the same customers produce two different problem types.
+
+452
+00:51:43,592 --> 00:51:49,340
+Take your time. The answers are next, with reasons, not just labels.
+
+453
+00:51:49,340 --> 00:51:58,919
+Writing your answers down, with reasons, is worth more than nodding along; the assignment will ask for exactly that writing.
+
+454
+00:51:58,919 --> 00:51:59,406
+Answers.
+
+455
+00:51:59,406 --> 00:52:07,185
+Question one: readmitted yes or no is binary classification; the answer is one of two categories.
+
+456
+00:52:07,185 --> 00:52:15,937
+Question two: days of stay as a number, with in between values allowed and closeness mattering, is regression.
+
+457
+00:52:15,937 --> 00:52:21,772
+Question three: exact amount spent is regression, a quantity on a scale.
+
+458
+00:52:21,772 --> 00:52:27,120
+More than one thousand rupees, yes or no, is binary classification.
+
+459
+00:52:27,120 --> 00:52:41,706
+And the one sentence reason: the problem type is decided by the output the question demands, not by the data or the topic, so changing the question changes the type.
+
+460
+00:52:41,706 --> 00:52:48,514
+If you got question three with the reason, you have truly understood Day 3.
+
+461
+00:52:48,514 --> 00:52:58,724
+If you missed one, replay the deciding test segment, s01c in the script, and try the assignment questions before moving on.
+
+462
+00:52:58,724 --> 00:53:09,421
+Reasons matter more than labels, because a correct label with a wrong reason will fail you on the next, slightly different problem.
+
+463
+00:53:09,421 --> 00:53:12,829
+Summary, the whole day in one breath.
+
+464
+00:53:12,829 --> 00:53:16,724
+Supervised learning splits by the kind of answer.
+
+465
+00:53:16,724 --> 00:53:35,714
+Classification predicts a category from a fixed list: binary for two categories, multiclass for many; picture regions on a map separated by fences, with confidence falling near the border, and two kinds of mistakes, false alarms and missed cases.
+
+466
+00:53:35,714 --> 00:53:48,860
+Regression predicts a continuous number: picture a trend line through a cloud of dots, read the prediction off the line, and measure error as the vertical gap.
+
+467
+00:53:48,860 --> 00:53:55,677
+The deciding test: look at the output column; category means classification, number means regression.
+
+468
+00:53:55,677 --> 00:53:58,598
+Same data, different question, different problem.
+
+469
+00:53:58,598 --> 00:54:05,415
+That is Day 3, complete, with no formula needed to understand any of it.
+
+470
+00:54:05,415 --> 00:54:15,640
+If that summary felt easy to follow, the pictures did their job; the mathematics later will simply make these pictures precise.
+
+471
+00:54:15,640 --> 00:54:22,549
+Thirty second recap, four lines. One: classification answers which category; regression answers how much.
+
+472
+00:54:22,549 --> 00:54:27,978
+Two: binary is two categories, multiclass is many, both are classification.
+
+473
+00:54:27,978 --> 00:54:34,887
+Three: confidence is how sure the model is; the category is still the answer.
+
+474
+00:54:34,887 --> 00:54:39,329
+Four: only the output column decides the problem type.
+
+475
+00:54:39,329 --> 00:54:46,731
+Fences and regions on one side, a trend line through a cloud on the other.
+
+476
+00:54:46,731 --> 00:54:48,212
+Keep those pictures.
+
+477
+00:54:48,212 --> 00:54:56,642
+Your assignment takes about twenty minutes, no code, and it is in the assignment file with this lecture.
+
+478
+00:54:56,642 --> 00:55:04,603
+You will classify eight real sounding problems using the deciding test, with one line of justification each.
+
+479
+00:55:04,603 --> 00:55:14,905
+You will take one dataset and write both a classification question and a regression question for it, like we did with houses.
+
+480
+00:55:14,905 --> 00:55:20,057
+You will argue the star rating case in your own words.
+
+481
+00:55:20,057 --> 00:55:28,486
+And you will explain, for a disease model and a spam filter, which mistake hurts more and why.
+
+482
+00:55:28,486 --> 00:55:34,106
+Write short, clear reasoning; that reasoning is the actual skill being trained.
+
+483
+00:55:34,106 --> 00:55:39,257
+Solutions are provided separately, so attempt everything honestly before you peek.
+
+484
+00:55:39,257 --> 00:55:44,409
+Twenty minutes today will make the next thirty days noticeably easier.
+
+485
+00:55:44,409 --> 00:55:54,243
+Do the assignment before Day 4 if you possibly can; each day in this course quietly assumes the previous day's practice.
+
+486
+00:55:54,243 --> 00:56:17,936
+Tomorrow, Day 4, we step outside supervised learning and go deep on the other two families: unsupervised learning, where there are no labels and the model must find groups by itself, and reinforcement learning, where an agent learns by trial, error, and reward, like training a puppy or learning a game.
+
+487
+00:56:17,936 --> 00:56:26,298
+You will see why some problems have no answer key at all, and how learning is still possible.
+
+488
+00:56:26,298 --> 00:56:34,196
+Bring today's deciding test with you, because tomorrow's first job is recognising when it does not apply.
+
+489
+00:56:34,196 --> 00:56:39,770
+Thank you for learning slowly and properly. See you on Day 4.
+
+490
+00:56:39,770 --> 00:56:48,133
+Rest well, and come back curious; tomorrow the answer key disappears, and learning gets stranger and more interesting.

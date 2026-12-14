@@ -1,0 +1,1739 @@
+1
+00:00:00,000 --> 00:00:06,292
+Hello, and welcome back to Day 5 of 100 Days of Machine Learning.
+
+2
+00:00:06,292 --> 00:00:10,164
+Thirty seconds of recap, then new ideas only.
+
+3
+00:00:10,164 --> 00:00:25,652
+You now know the four types: supervised learning learns from labelled examples, unsupervised finds groups with no labels, semi-supervised mixes a few labels with many unlabelled examples, and reinforcement learns from rewards.
+
+4
+00:00:25,652 --> 00:00:31,944
+That is all we carry forward. Today we ask two completely different questions.
+
+5
+00:00:31,944 --> 00:00:40,656
+Not what type of learning — but when does a model learn, and what does it remember afterwards?
+
+6
+00:00:40,656 --> 00:00:44,527
+Watch the two big question marks on screen.
+
+7
+00:00:44,527 --> 00:00:52,271
+Question one: new data keeps arriving — does the model learn from it now, or later?
+
+8
+00:00:52,271 --> 00:00:59,047
+Question two: after training, does the model keep every example, or only a rule?
+
+9
+00:00:59,047 --> 00:01:02,435
+Two questions, four ideas. Let us begin.
+
+10
+00:01:02,435 --> 00:01:15,019
+Keep the six students in mind throughout, because both questions will be answered on their dots before we generalise to the wider world of real systems.
+
+11
+00:01:15,019 --> 00:01:20,882
+Here is how today fits together, so you always know where we are.
+
+12
+00:01:20,882 --> 00:01:25,844
+Part A: batch versus online learning — when the model learns.
+
+13
+00:01:25,844 --> 00:01:35,766
+We will watch a model trained once on everything, then a model that updates after every single example, and compare them honestly.
+
+14
+00:01:35,766 --> 00:01:40,728
+Part B: instance-based versus model-based learning — what the model remembers.
+
+15
+00:01:40,728 --> 00:01:50,199
+Same six students, two very different memories: one memorises every student, the other learns one rule and throws the students away.
+
+16
+00:01:50,199 --> 00:01:57,867
+Part C: the four combinations real systems actually use, the common confusions, a quiz, and your assignment.
+
+17
+00:01:57,867 --> 00:02:07,789
+No code today — this is a pure concept day, and these four ideas will quietly follow you through the whole course.
+
+18
+00:02:07,789 --> 00:02:12,751
+Every algorithm you meet later sits somewhere on these two maps.
+
+19
+00:02:12,751 --> 00:02:25,379
+If you remember only two sentences from today, make them the two one-line summaries at the end of Part A and Part B — everything else is evidence.
+
+20
+00:02:25,379 --> 00:02:27,570
+Start with a simple picture.
+
+21
+00:02:27,570 --> 00:02:33,264
+Our placement model is trained on last year's students, and it is working.
+
+22
+00:02:33,264 --> 00:02:44,654
+But this year, new students keep arriving — watch the new dots streaming in on the right of the screen, one after another, every single day.
+
+23
+00:02:44,654 --> 00:02:51,663
+Each new student is fresh information: their CGPA, their IQ, and eventually whether they got placed.
+
+24
+00:02:51,663 --> 00:02:59,110
+So here is the question of Part A: when should the model learn from this new data?
+
+25
+00:02:59,110 --> 00:03:01,738
+Immediately, the moment each student arrives?
+
+26
+00:03:01,738 --> 00:03:07,871
+Or should it wait, collect a big pile, and learn later in one go?
+
+27
+00:03:07,871 --> 00:03:15,318
+Both answers exist in real systems, both are used by big companies, and both have a price.
+
+28
+00:03:15,318 --> 00:03:22,327
+There is no free lunch here — only a trade-off you must choose with open eyes.
+
+29
+00:03:22,327 --> 00:03:33,716
+Notice that nothing about the model itself is broken in this picture; the only open question is the timing of its education, and timing changes everything.
+
+30
+00:03:33,716 --> 00:03:36,885
+The first answer is called batch learning.
+
+31
+00:03:36,885 --> 00:03:45,032
+In batch learning, the model trains on all the available data at once, in one big training session.
+
+32
+00:03:45,032 --> 00:03:48,653
+Think of it like studying for an exam.
+
+33
+00:03:48,653 --> 00:03:53,632
+You sit with the whole book, chapter by chapter, for weeks.
+
+34
+00:03:53,632 --> 00:03:59,064
+Then you walk into the exam hall and answer questions from memory.
+
+35
+00:03:59,064 --> 00:04:06,759
+During the exam, you do not learn anything new — you only use what you already studied.
+
+36
+00:04:06,759 --> 00:04:13,095
+Batch learning is exactly that. Training is the studying: all the data, one session.
+
+37
+00:04:13,095 --> 00:04:20,790
+Prediction is the exam: the trained model answers new questions, but it does not learn from them.
+
+38
+00:04:20,790 --> 00:04:24,864
+Study first, exam later, and the two never mix.
+
+39
+00:04:24,864 --> 00:04:28,485
+That separation is the heart of batch learning.
+
+40
+00:04:28,485 --> 00:04:41,159
+Hold on to that exam image, because almost every property of batch learning — its strengths and its frustrations — follows directly from studying first and answering later.
+
+41
+00:04:41,159 --> 00:04:45,285
+Watch the pipeline animate on screen, left to right.
+
+42
+00:04:45,285 --> 00:04:53,078
+First, we collect all the data — every student record we have, gathered into one big table.
+
+43
+00:04:53,078 --> 00:05:06,372
+Then training happens: the table flows into the training box, the model learns from the whole table in one go, and a finished model comes out the other side.
+
+44
+00:05:06,372 --> 00:05:15,081
+Notice where this happens: offline, away from the live system, usually on a separate machine, with no users waiting.
+
+45
+00:05:15,081 --> 00:05:21,041
+Only after training finishes does the model go live and start answering questions.
+
+46
+00:05:21,041 --> 00:05:29,751
+And here is the key detail: while the model is live and answering, training is not happening at all.
+
+47
+00:05:29,751 --> 00:05:32,043
+The two phases take turns.
+
+48
+00:05:32,043 --> 00:05:38,919
+Collect, train, deploy — then the cycle waits until we decide to run it again.
+
+49
+00:05:38,919 --> 00:05:51,754
+This clean separation is also why batch systems are the easiest to build first: collect data, train once, deploy, and only then worry about keeping the model fresh.
+
+50
+00:05:51,754 --> 00:05:56,681
+Here is batch learning in the real world: a spam filter.
+
+51
+00:05:56,681 --> 00:06:02,055
+Your email provider collects millions of emails, labelled spam or not spam.
+
+52
+00:06:02,055 --> 00:06:16,385
+Once a month — watch the calendar pages flip on screen — they take all of those emails, old and new together, and train a fresh spam filter in one big session.
+
+53
+00:06:16,385 --> 00:06:22,655
+The new filter then replaces the old one and starts judging your incoming mail.
+
+54
+00:06:22,655 --> 00:06:28,029
+Between those monthly trainings, the filter just works; it does not change.
+
+55
+00:06:28,029 --> 00:06:35,642
+A brand-new scam email arriving today will be judged by a model trained on last month's data.
+
+56
+00:06:35,642 --> 00:06:40,121
+It might still catch it, because scams resemble old scams.
+
+57
+00:06:40,121 --> 00:06:42,808
+But it learned nothing from today.
+
+58
+00:06:42,808 --> 00:06:46,838
+It will only learn at the next monthly training.
+
+59
+00:06:46,838 --> 00:06:51,764
+That rhythm — train, freeze, wait, retrain — is batch learning.
+
+60
+00:06:51,764 --> 00:07:03,856
+The same rhythm runs price models, credit models, and placement models in companies everywhere — a calendar, a training session, and a long frozen stretch in between.
+
+61
+00:07:03,856 --> 00:07:09,411
+Now look carefully at what happens between trainings, because this surprises beginners.
+
+62
+00:07:09,411 --> 00:07:11,726
+The live model is frozen.
+
+63
+00:07:11,726 --> 00:07:20,522
+Watch the screen: new students arrive, get their predictions, and pile up in a waiting box outside the model.
+
+64
+00:07:20,522 --> 00:07:23,300
+The model itself does not move.
+
+65
+00:07:23,300 --> 00:07:30,244
+Its answers today are based on exactly the same knowledge as its answers last week.
+
+66
+00:07:30,244 --> 00:07:41,355
+If a new pattern appears in the world — say, companies suddenly start valuing a new skill — the frozen model cannot see it.
+
+67
+00:07:41,355 --> 00:07:46,448
+It keeps answering the old way, confidently, until somebody retrains it.
+
+68
+00:07:46,448 --> 00:07:50,614
+This is not a bug; it is the design.
+
+69
+00:07:50,614 --> 00:07:55,707
+A frozen model is predictable: same input, same answer, every time.
+
+70
+00:07:55,707 --> 00:08:01,262
+But frozen also means blind to everything that happened after training day.
+
+71
+00:08:01,262 --> 00:08:11,910
+Engineers call this the model's knowledge cutoff, and every frozen model has one, whether the team admits it on the dashboard or not.
+
+72
+00:08:11,910 --> 00:08:15,574
+So how does a batch model ever improve?
+
+73
+00:08:15,574 --> 00:08:21,069
+By retraining — and retraining means starting over on the full data.
+
+74
+00:08:21,069 --> 00:08:31,601
+Watch the animation: the old table and the new pile merge into one bigger table, and training runs again on everything, from scratch.
+
+75
+00:08:31,601 --> 00:08:42,133
+We do not just show the model the new students; we show it everybody, old plus new, so it relearns the complete picture.
+
+76
+00:08:42,133 --> 00:08:48,544
+That costs time and computing power, and the cost grows as the data grows.
+
+77
+00:08:48,544 --> 00:08:56,786
+Retraining on ten thousand students is quick; retraining on ten million emails takes serious machines and serious hours.
+
+78
+00:08:56,786 --> 00:09:07,776
+That is why batch training is usually scheduled at night or on weekends, when nobody is waiting for answers and the computers are free.
+
+79
+00:09:07,776 --> 00:09:19,682
+That growing bill is exactly why teams argue about retraining schedules: retrain too rarely and the model rots, retrain too often and the computing budget bleeds.
+
+80
+00:09:19,682 --> 00:09:25,353
+Why would anyone accept a frozen model? Because batch learning has real strengths.
+
+81
+00:09:25,353 --> 00:09:33,204
+First, stability: the model only changes when you decide, so its behaviour is predictable and surprises are rare.
+
+82
+00:09:33,204 --> 00:09:44,981
+Second, it learns from all the data at once, so it sees the complete picture, not just the latest trickle — every pattern gets its fair weight.
+
+83
+00:09:44,981 --> 00:09:58,939
+Third, it is easier to test: before the new model goes live, you can check it carefully, compare it with the old model, and only release it if it is genuinely better.
+
+84
+00:09:58,939 --> 00:10:09,408
+Fourth, versions are clean — this is the March model, that was the February model, and you can roll back if something goes wrong.
+
+85
+00:10:09,408 --> 00:10:14,206
+For many serious systems, that control is worth more than speed.
+
+86
+00:10:14,206 --> 00:10:26,419
+That is why regulated industries — banking, insurance, medicine — lean batch: when a regulator asks why the model decided something, a frozen, versioned model can actually answer.
+
+87
+00:10:26,419 --> 00:10:28,444
+Now the honest weaknesses.
+
+88
+00:10:28,444 --> 00:10:40,088
+First, staleness: between retrains, the model slowly falls behind the real world, and the longer the gap, the more outdated its answers become.
+
+89
+00:10:40,088 --> 00:10:54,769
+Second, slow adaptation: if the world changes suddenly — a new fraud trick, a new spam campaign — the batch model keeps missing it until the next scheduled retrain.
+
+90
+00:10:54,769 --> 00:11:11,475
+Third, the retraining cost itself: every update means training again on the entire dataset, old data included, and as your data grows from thousands to millions, each retrain gets slower and more expensive.
+
+91
+00:11:11,475 --> 00:11:17,550
+You are re-reading the whole book just to learn one new chapter.
+
+92
+00:11:17,550 --> 00:11:23,119
+Batch learning trades freshness for control. Sometimes that trade is wise.
+
+93
+00:11:23,119 --> 00:11:29,700
+Sometimes it is exactly wrong — which brings us to the opposite answer.
+
+94
+00:11:29,700 --> 00:11:41,344
+You can already feel the tension: the safer batch feels, the staler it becomes, and no schedule, however clever, fully escapes that exchange.
+
+95
+00:11:41,344 --> 00:11:44,011
+The second answer is online learning.
+
+96
+00:11:44,011 --> 00:11:53,346
+In online learning, the model learns continuously, updating itself as new examples arrive, one at a time or in small groups.
+
+97
+00:11:53,346 --> 00:11:56,458
+Forget the whole book — think flashcards.
+
+98
+00:11:56,458 --> 00:12:04,903
+You pick up one card, see the question, check the answer, and adjust what you know, just a little.
+
+99
+00:12:04,903 --> 00:12:08,015
+Then the next card. Then the next.
+
+100
+00:12:08,015 --> 00:12:12,905
+You never re-read the whole deck; each card nudges your memory.
+
+101
+00:12:12,905 --> 00:12:29,796
+An online model works the same way: a new student arrives with their result, the model makes a small adjustment, and it is immediately ready for the next student — slightly smarter than it was a moment ago.
+
+102
+00:12:29,796 --> 00:12:33,352
+Training and predicting are no longer separate phases.
+
+103
+00:12:33,352 --> 00:12:36,908
+They happen together, all day, in a stream.
+
+104
+00:12:36,908 --> 00:12:48,910
+And just like flashcards, the order and quality of the cards matter — a stream of good examples teaches well, and a stream of garbage teaches garbage.
+
+105
+00:12:48,910 --> 00:12:55,578
+Pause and think: a model retrained every night on all data — batch or online?
+
+106
+00:12:55,578 --> 00:13:02,246
+Batch, because each training uses the full data at once, even if it happens daily.
+
+107
+00:13:02,246 --> 00:13:04,902
+Watch the stream animate on screen.
+
+108
+00:13:04,902 --> 00:13:11,545
+Dots arrive one by one from the left — a student, then another, then another.
+
+109
+00:13:11,545 --> 00:13:24,829
+Each dot reaches the model, the model first makes its prediction, then sees the true answer, and then nudges itself: watch the boundary line shift slightly after every single dot.
+
+110
+00:13:24,829 --> 00:13:27,486
+Small shift, small shift, small shift.
+
+111
+00:13:27,486 --> 00:13:39,442
+The model you have at the end of the day is not the model you started with — it has absorbed every example that passed through it.
+
+112
+00:13:39,442 --> 00:13:46,970
+And notice what is missing: there is no giant training session, no waiting pile, no frozen period.
+
+113
+00:13:46,970 --> 00:13:58,040
+The data is never stored up for later; it flows through the model like water through a wheel, turning it a little with every drop.
+
+114
+00:13:58,040 --> 00:14:00,697
+That continuous updating is online learning.
+
+115
+00:14:00,697 --> 00:14:12,653
+This is also why online models are described as living systems: they are never finished, never final, only ever as good as the stream that raised them.
+
+116
+00:14:12,653 --> 00:14:19,205
+One dial controls how online learning behaves, and you must understand it: the learning rate.
+
+117
+00:14:19,205 --> 00:14:25,757
+The learning rate decides how much each new example is allowed to change the model.
+
+118
+00:14:25,757 --> 00:14:28,378
+Watch the dial turn on screen.
+
+119
+00:14:28,378 --> 00:14:43,229
+Turn it up high, and every new student yanks the model strongly — it adapts fast, but it becomes jumpy, over-reacting to every single case, forgetting yesterday's lessons because of one unusual student today.
+
+120
+00:14:43,229 --> 00:14:52,402
+Turn it down low, and each example barely moves the model — very stable, but painfully slow to learn anything new.
+
+121
+00:14:52,402 --> 00:15:01,138
+The art is in the middle: big enough to keep up with a changing world, small enough to stay calm.
+
+122
+00:15:01,138 --> 00:15:02,449
+Remember this dial.
+
+123
+00:15:02,449 --> 00:15:07,690
+It will return again and again in this course, wearing different clothes.
+
+124
+00:15:07,690 --> 00:15:19,484
+When we later meet algorithms that learn by small corrections, this same dial will be waiting for us, and you will already know what turning it does.
+
+125
+00:15:19,484 --> 00:15:24,978
+Where does online learning earn its living? Anywhere the world moves fast.
+
+126
+00:15:24,978 --> 00:15:36,883
+Recommendation systems: every click you make is a new example, and the system updates instantly — watch the video thumbnails reshuffle after each click on screen.
+
+127
+00:15:36,883 --> 00:15:41,004
+It learns your taste while you are still browsing.
+
+128
+00:15:41,004 --> 00:15:56,115
+Fraud detection at banks: a new fraud pattern appears in the morning, and by afternoon the system has already adjusted, because every confirmed fraud case updated the model the moment it was caught.
+
+129
+00:15:56,115 --> 00:16:05,730
+Stock and trading systems react to prices that change every second; a model frozen since last month would be useless there.
+
+130
+00:16:05,730 --> 00:16:11,683
+In all these systems, waiting for a monthly retrain is not an option.
+
+131
+00:16:11,683 --> 00:16:17,635
+The data's value expires in minutes, so the model must learn in minutes.
+
+132
+00:16:17,635 --> 00:16:30,456
+In each case, notice the labels still exist — clicks, confirmed fraud, realised prices — they simply arrive quickly, and the model is allowed to use them immediately.
+
+133
+00:16:30,456 --> 00:16:36,300
+There is a name for the enemy online learning fights: concept drift.
+
+134
+00:16:36,300 --> 00:16:44,579
+Concept drift means the patterns in the world slowly change, so yesterday's lessons gradually stop being true.
+
+135
+00:16:44,579 --> 00:16:54,806
+Watch the spam words on screen morph over the months: spammers abandon old tricks, invent new spellings, new stories, new lures.
+
+136
+00:16:54,806 --> 00:17:07,468
+A batch spam filter trained in January is judging June's spam with January's knowledge — it has drifted out of date, and its accuracy quietly rots.
+
+137
+00:17:07,468 --> 00:17:15,747
+An online filter, updating with every newly labelled email, drifts along with the spammers and stays current.
+
+138
+00:17:15,747 --> 00:17:23,052
+The same drift hits placement too: companies change what they hire for, year after year.
+
+139
+00:17:23,052 --> 00:17:28,409
+Whenever the world refuses to sit still, a frozen model decays.
+
+140
+00:17:28,409 --> 00:17:33,766
+Online learning is how models keep up with a moving target.
+
+141
+00:17:33,766 --> 00:17:48,863
+Drift is rarely dramatic; it is a slow leak in accuracy that nobody notices until the complaints arrive, which is why monitoring a frozen model matters as much as training it.
+
+142
+00:17:48,863 --> 00:17:54,201
+Now the honest risks of online learning, because they are serious.
+
+143
+00:17:54,201 --> 00:17:57,113
+First, bad data is learned instantly.
+
+144
+00:17:57,113 --> 00:18:15,069
+If wrong labels or deliberately poisoned examples enter the stream — imagine an attacker feeding fake examples to teach the model the wrong lesson — the model absorbs the poison immediately, with no checkpoint to catch it.
+
+145
+00:18:15,069 --> 00:18:27,201
+Second, forgetting: a model that keeps adjusting to the newest data can slowly overwrite old, still-valid patterns; it learns the present by erasing the past.
+
+146
+00:18:27,201 --> 00:18:41,274
+Third, testing is harder: the model changes every minute, so which version do you test, and how do you roll back to yesterday's model if today's update went wrong?
+
+147
+00:18:41,274 --> 00:18:48,553
+Online learning trades control for freshness — the exact mirror image of the batch trade.
+
+148
+00:18:48,553 --> 00:19:02,141
+None of this makes online learning reckless — it makes it a responsibility: whoever opens the stream must also guard it, monitor it, and be ready to intervene.
+
+149
+00:19:02,141 --> 00:19:07,305
+In practice, most real systems live in the middle: mini-batch learning.
+
+150
+00:19:07,305 --> 00:19:20,918
+Instead of one example at a time, the model updates on small groups — say, a few hundred examples at once — then the next group, then the next.
+
+151
+00:19:20,918 --> 00:19:27,490
+Watch the dots arrive in small packets on screen instead of a single-file stream.
+
+152
+00:19:27,490 --> 00:19:41,573
+Each packet nudges the model, just like online learning, but the nudge is based on a small crowd, not one possibly-weird individual, so the updates are calmer and more reliable.
+
+153
+00:19:41,573 --> 00:19:46,737
+Mini-batches also suit modern computers, which love processing groups in parallel.
+
+154
+00:19:46,737 --> 00:19:50,023
+So do not picture a strict either-or.
+
+155
+00:19:50,023 --> 00:20:04,575
+Picture a spectrum: one giant batch at one end, one example at a time at the other, and most production systems somewhere in between, tuned to how fast their world changes.
+
+156
+00:20:04,575 --> 00:20:15,372
+When you hear practitioners say their system learns continuously, it is almost always mini-batches they mean — continuous in spirit, grouped in practice.
+
+157
+00:20:15,372 --> 00:20:25,039
+Let us put the two side by side — the comparison table is building on screen, row by row.
+
+158
+00:20:25,039 --> 00:20:31,653
+Data: batch uses all available data at once; online uses a continuous stream.
+
+159
+00:20:31,653 --> 00:20:39,793
+Update: batch retrains from scratch on everything; online nudges itself with each new example or mini-batch.
+
+160
+00:20:39,793 --> 00:20:46,407
+Adaptation speed: batch is slow, changing only at scheduled retrains; online adapts immediately.
+
+161
+00:20:46,407 --> 00:20:54,548
+Stability: batch is frozen and predictable between retrains; online is always moving, which can mean jumpy.
+
+162
+00:20:54,548 --> 00:21:06,250
+Cost: batch pays one big training bill each cycle, growing with the data; online pays tiny update costs constantly, with no giant retrain.
+
+163
+00:21:06,250 --> 00:21:08,285
+Neither column wins everywhere.
+
+164
+00:21:08,285 --> 00:21:21,004
+The table is not a scoreboard — it is a menu of trade-offs, and your job is to pick the column your problem can afford.
+
+165
+00:21:21,004 --> 00:21:33,215
+Screenshot this table mentally, because interviewers love exactly this comparison, and now you can produce it from understanding rather than from memorised bullet points.
+
+166
+00:21:33,215 --> 00:21:36,069
+So when do you use which?
+
+167
+00:21:36,069 --> 00:21:43,682
+Ask one question: how fast does my world change, and how much does staleness cost me?
+
+168
+00:21:43,682 --> 00:21:57,954
+If the patterns are stable and correctness matters more than freshness — monthly reports, medical models that must be carefully tested before release — choose batch, and enjoy the control.
+
+169
+00:21:57,954 --> 00:22:11,752
+If the patterns drift quickly and every hour of delay costs money or safety — fraud, recommendations, live prices — choose online or mini-batch, and guard the stream carefully.
+
+170
+00:22:11,752 --> 00:22:19,364
+Many companies run both: a stable batch model as the foundation, with online updates on top.
+
+171
+00:22:19,364 --> 00:22:28,879
+One-line summary of Part A: batch learns everything at once and then freezes; online learns a little from everything, forever.
+
+172
+00:22:28,879 --> 00:22:35,064
+When the model learns — that was question one. Now, what it remembers.
+
+173
+00:22:35,064 --> 00:22:47,434
+And if you truly cannot decide, start batch — it is the safer default — and move online only when staleness starts costing you something measurable.
+
+174
+00:22:47,434 --> 00:22:52,782
+Part B asks a completely different question. Forget when the model learns.
+
+175
+00:22:52,782 --> 00:22:57,239
+After training is finished, what does the model actually keep?
+
+176
+00:22:57,239 --> 00:23:00,804
+Imagine two students preparing for the same exam.
+
+177
+00:23:00,804 --> 00:23:10,163
+One memorises every solved example in the textbook, page after page, and in the exam searches memory for a similar problem.
+
+178
+00:23:10,163 --> 00:23:18,185
+The other understands the underlying formula, throws the textbook away, and solves any problem with the formula alone.
+
+179
+00:23:18,185 --> 00:23:19,522
+Both can pass.
+
+180
+00:23:19,522 --> 00:23:25,761
+But their memories are opposites — one keeps examples, the other keeps a rule.
+
+181
+00:23:25,761 --> 00:23:29,772
+Machine learning has exactly these two kinds of memory.
+
+182
+00:23:29,772 --> 00:23:39,577
+Watch the screen split into two halves: on the left, a growing pile of remembered examples; on the right, one small rule.
+
+183
+00:23:39,577 --> 00:23:46,262
+By the end of Part B, you will know both, and when each one wins.
+
+184
+00:23:46,262 --> 00:24:00,524
+By the end, you should be able to look at any system and ask the diagnostic question: show me what you kept after training, and I will tell you what you are.
+
+185
+00:24:00,524 --> 00:24:03,497
+The first kind is instance-based learning.
+
+186
+00:24:03,497 --> 00:24:21,836
+The model memorises the training examples — the instances — and when a new case arrives, it compares the new case against the remembered ones and answers based on the most similar examples it has seen before.
+
+187
+00:24:21,836 --> 00:24:28,775
+There is no formula, no rule, no summary. The knowledge is the examples themselves.
+
+188
+00:24:28,775 --> 00:24:39,183
+Think of an experienced doctor who says: I have seen a patient exactly like this before, and here is what happened.
+
+189
+00:24:39,183 --> 00:24:43,644
+That is instance-based reasoning, and humans do it constantly.
+
+190
+00:24:43,644 --> 00:24:55,044
+The model's whole job at prediction time is comparison: who does this new student look like, and what happened to students like them?
+
+191
+00:24:55,044 --> 00:25:01,487
+If the remembered neighbours were placed, predict placed. Simple, direct, and surprisingly powerful.
+
+192
+00:25:01,487 --> 00:25:13,878
+Notice that the examples must carry their labels into memory — a remembered student without a placed or not-placed outcome could not vote for anything.
+
+193
+00:25:13,878 --> 00:25:17,843
+Pause and think: does instance-based learning understand nothing?
+
+194
+00:25:17,843 --> 00:25:24,287
+No — it generalises by similarity: similar past cases guide the new answer.
+
+195
+00:25:24,287 --> 00:25:27,260
+Memory is its way of understanding.
+
+196
+00:25:27,260 --> 00:25:31,392
+Let us store our six students the instance-based way.
+
+197
+00:25:31,392 --> 00:25:38,738
+Watch them land in the memory box on screen, one by one, with their labels attached.
+
+198
+00:25:38,738 --> 00:25:43,329
+S1: CGPA 8.5, IQ 125, placed. S2: 7.5, 110, placed.
+
+199
+00:25:43,329 --> 00:25:49,757
+S3: 6.5, 95, not placed. S4: 9.0, 130, placed. S5: 6.0, 90, not placed.
+
+200
+00:25:49,757 --> 00:25:51,593
+S6: 8.0, 120, placed.
+
+201
+00:25:51,593 --> 00:25:58,480
+And that is it — training is finished, because there was no training to do.
+
+202
+00:25:58,480 --> 00:26:03,071
+Nothing was summarised, nothing was averaged, no line was drawn.
+
+203
+00:26:03,071 --> 00:26:07,662
+The model is literally this box of six remembered students.
+
+204
+00:26:07,662 --> 00:26:15,926
+Notice the honesty of it: the model knows exactly what it has seen, no more and no less.
+
+205
+00:26:15,926 --> 00:26:23,271
+All the real work — the comparing — is postponed until a new student actually arrives.
+
+206
+00:26:23,271 --> 00:26:25,108
+Memory first, thinking later.
+
+207
+00:26:25,108 --> 00:26:36,585
+Six students, six labels, zero summary — if someone asks what the model knows, you can literally point at the box and read it out.
+
+208
+00:26:36,585 --> 00:26:42,963
+A new student arrives: S9, CGPA 7.2, IQ 108. Will S9 be placed?
+
+209
+00:26:42,963 --> 00:26:51,303
+Watch the new dot appear on screen, and lines shoot out from S9 to every remembered student.
+
+210
+00:26:51,303 --> 00:27:05,530
+Each line is a distance — and distance means similarity, exactly as you learned on Day 4: a short line means similar students, a long line means different ones.
+
+211
+00:27:05,530 --> 00:27:12,888
+Measure them: S9 to S2 is about 2 — extremely close, almost the same student.
+
+212
+00:27:12,888 --> 00:27:18,775
+S9 to S6 is about 12. S9 to S3 is about 13.
+
+213
+00:27:18,775 --> 00:27:21,228
+The others are farther still.
+
+214
+00:27:21,228 --> 00:27:26,134
+So S9's nearest neighbours are S2, then S6, then S3.
+
+215
+00:27:26,134 --> 00:27:30,549
+Two of those three were placed; one was not.
+
+216
+00:27:30,549 --> 00:27:33,984
+The model has not calculated any rule.
+
+217
+00:27:33,984 --> 00:27:38,399
+It has simply asked: who do you look like?
+
+218
+00:27:38,399 --> 00:27:50,663
+Those distances are the model's entire reasoning, laid bare: nothing hidden, nothing averaged away, just measured closeness between the new student and the remembered ones.
+
+219
+00:27:50,663 --> 00:27:52,526
+Now the neighbours vote.
+
+220
+00:27:52,526 --> 00:27:59,975
+This is the prediction step of instance-based learning, so watch the ballot boxes appear on screen.
+
+221
+00:27:59,975 --> 00:28:06,493
+Take the three nearest neighbours of S9: S2, placed; S6, placed; S3, not placed.
+
+222
+00:28:06,493 --> 00:28:10,683
+Each neighbour casts one vote for its own label.
+
+223
+00:28:10,683 --> 00:28:14,873
+Placed gets two votes, not placed gets one vote.
+
+224
+00:28:14,873 --> 00:28:19,063
+Majority wins: the model predicts S9 will be placed.
+
+225
+00:28:19,063 --> 00:28:28,375
+Notice how natural the explanation is — students very similar to S9 mostly got placed, so S9 probably will too.
+
+226
+00:28:28,375 --> 00:28:35,824
+And notice what decided it: not a formula, not a threshold, just the company S9 keeps.
+
+227
+00:28:35,824 --> 00:28:39,548
+Change the neighbourhood and you change the answer.
+
+228
+00:28:39,548 --> 00:28:49,791
+If we had taken five neighbours instead of three, S1 and S5 would join the vote — placed wins three to two.
+
+229
+00:28:49,791 --> 00:28:51,653
+Same answer, stronger evidence.
+
+230
+00:28:51,653 --> 00:29:04,224
+That vote is the whole algorithm in miniature — and its transparency is exactly why people trust it in rooms where decisions must be explained to humans.
+
+231
+00:29:04,224 --> 00:29:06,490
+Pause on that word: nearest.
+
+232
+00:29:06,490 --> 00:29:16,460
+Nearest means smallest distance — the remembered students whose numbers are closest to the new student's numbers, across all columns at once.
+
+233
+00:29:16,460 --> 00:29:30,055
+The whole method stands or falls on this idea of closeness, which is why choosing good columns matters so much: if a column is irrelevant noise, it pollutes every distance.
+
+234
+00:29:30,055 --> 00:29:47,276
+This neighbour-voting idea is one of the oldest and most loved ideas in machine learning, and its famous algorithm — the one every practitioner knows by name — comes later in this course, with full details and code.
+
+235
+00:29:47,276 --> 00:29:53,621
+Today, hold only the intuition: memorise examples, find the nearest ones, let them vote.
+
+236
+00:29:53,621 --> 00:30:00,872
+When we reach that algorithm, you will recognise it instantly, because you already understand its soul.
+
+237
+00:30:00,872 --> 00:30:12,654
+Until then, whenever you hear the phrase nearest neighbours in the wild, picture S9 and those three lines, and you will be picturing the right thing.
+
+238
+00:30:12,654 --> 00:30:15,607
+Why do people love instance-based learning?
+
+239
+00:30:15,607 --> 00:30:24,464
+First, there is essentially no training time — storing examples is instant, so you can start predicting immediately.
+
+240
+00:30:24,464 --> 00:30:39,718
+Second, it adapts by simply adding examples: a new student with a known result just joins the memory box, and future predictions automatically benefit — watch the box grow on screen.
+
+241
+00:30:39,718 --> 00:30:45,622
+No retraining ceremony needed. Third, and most underrated, it explains itself beautifully.
+
+242
+00:30:45,622 --> 00:30:57,432
+When the model predicts placed, it can show you the actual similar students and say: these students looked like you, and they were placed.
+
+243
+00:30:57,432 --> 00:31:02,845
+A human can inspect that reasoning, argue with it, trust it.
+
+244
+00:31:02,845 --> 00:31:10,717
+In fields like medicine and lending, where an unexplained answer is unacceptable, that transparency is gold.
+
+245
+00:31:10,717 --> 00:31:24,003
+That last point deserves emphasis: an answer you can show your working for is worth more, in many rooms, than a slightly more accurate answer you cannot.
+
+246
+00:31:24,003 --> 00:31:29,562
+Now the costs, honestly. First, storage: the model keeps everything, forever.
+
+247
+00:31:29,562 --> 00:31:40,680
+Six students fit in a box; six million patients, each with hundreds of measurements, become a warehouse the model must carry everywhere.
+
+248
+00:31:40,680 --> 00:32:00,389
+Second, prediction speed: every new case must be compared against the remembered examples, so with huge data each prediction means measuring distance after distance after distance — watch the lines multiply on screen until the picture is a spiderweb.
+
+249
+00:32:00,389 --> 00:32:08,981
+The work that batch and model-based methods do once in training, instance-based does again at every prediction.
+
+250
+00:32:08,981 --> 00:32:18,077
+Third, sensitivity: irrelevant or badly scaled columns distort the distances, and the nearest neighbours stop being truly similar.
+
+251
+00:32:18,077 --> 00:32:24,647
+Memorising everything is simple — but simple is not the same as free.
+
+252
+00:32:24,647 --> 00:32:37,281
+So the instance-based bargain is clear: pay nothing at training time, and pay at storage and prediction time instead — the bill always arrives somewhere.
+
+253
+00:32:37,281 --> 00:32:41,071
+The second kind of memory is model-based learning.
+
+254
+00:32:41,071 --> 00:32:54,336
+Here, the model studies the training examples, discovers a general rule that captures the pattern, and then — this is the shocking part — throws the data away.
+
+255
+00:32:54,336 --> 00:32:57,178
+The rule is all that remains.
+
+256
+00:32:57,178 --> 00:33:10,917
+Think of the student who understands the formula and bins the textbook: in the exam, there are no remembered examples, only the rule, applied fresh to each new problem.
+
+257
+00:33:10,917 --> 00:33:22,761
+For our placement data, the rule might sound like: students above roughly this combination of CGPA and IQ get placed, students below it do not.
+
+258
+00:33:22,761 --> 00:33:29,393
+One compact statement replacing six students — and it would equally replace six million.
+
+259
+00:33:29,393 --> 00:33:35,078
+The examples were scaffolding. Once the building stands, the scaffolding comes down.
+
+260
+00:33:35,078 --> 00:33:47,870
+That act of throwing the data away feels wasteful the first time you see it, yet it is precisely what makes the model small, fast, and portable.
+
+261
+00:33:47,870 --> 00:33:53,555
+Pause and think: is the model the algorithm, or the learned rule?
+
+262
+00:33:53,555 --> 00:33:58,292
+The model is the learned rule with its dial settings.
+
+263
+00:33:58,292 --> 00:34:03,030
+The algorithm is only the method that turned the dials.
+
+264
+00:34:03,030 --> 00:34:05,641
+Watch how the rule is found.
+
+265
+00:34:05,641 --> 00:34:15,650
+Our six students appear as dots — green for placed, red for not placed — and a straight line drops onto the picture.
+
+266
+00:34:15,650 --> 00:34:21,743
+At first the line is badly placed, cutting through the middle of both colours.
+
+267
+00:34:21,743 --> 00:34:36,539
+Now watch it rotate and shift, hunting: tilt a little, slide a little, tilt again, each move reducing the mistakes, until it settles into the gap between the green cluster and the red pair.
+
+268
+00:34:36,539 --> 00:34:46,984
+Now every student above the line is placed, every student below it is not — the line has captured the pattern in one gesture.
+
+269
+00:34:46,984 --> 00:34:52,206
+That hunting process is training, and the settled line is the model.
+
+270
+00:34:52,206 --> 00:35:02,216
+We are showing the intuition only today; the exact mathematics of fitting such lines gets its own full treatment later in the course.
+
+271
+00:35:02,216 --> 00:35:13,531
+Feel the difference from Part B's first half: there, nothing moved at prediction's doorstep; here, all the movement happens during training, before any new student arrives.
+
+272
+00:35:13,531 --> 00:35:19,241
+What exactly is stored, once the line settles? Just a few numbers.
+
+273
+00:35:19,241 --> 00:35:30,184
+A line's position and tilt can be described by a small handful of values — think of them as dials on a machine.
+
+274
+00:35:30,184 --> 00:35:41,127
+Watch the dials on screen turn as the line rotates and shifts: every position of the line is one setting of the dials.
+
+275
+00:35:41,127 --> 00:35:53,498
+Training, in model-based learning, is nothing more mysterious than turning these dials, over and over, until the rule fits the examples as well as it can.
+
+276
+00:35:53,498 --> 00:35:58,732
+Those dial settings have a name you will hear constantly: parameters.
+
+277
+00:35:58,732 --> 00:36:04,441
+The model is its parameters. Six students became two or three numbers.
+
+278
+00:36:04,441 --> 00:36:09,199
+Six million students would still become two or three numbers.
+
+279
+00:36:09,199 --> 00:36:15,860
+That compression — data in, dials out — is the essence of model-based learning.
+
+280
+00:36:15,860 --> 00:36:27,280
+Parameters are the model's entire memory, which is why sharing a trained model often means sharing nothing more than a small file of numbers.
+
+281
+00:36:27,280 --> 00:36:32,773
+Now predict with the rule. S9 arrives again: CGPA 7.2, IQ 108.
+
+282
+00:36:32,773 --> 00:36:40,097
+Watch the dot land on the picture, just above the settled line, on the green side.
+
+283
+00:36:40,097 --> 00:36:42,386
+The rule answers instantly: placed.
+
+284
+00:36:42,386 --> 00:36:50,168
+Notice what did not happen — no lines drawn to neighbours, no voting, no searching through memory.
+
+285
+00:36:50,168 --> 00:37:01,155
+The six original students are not even in the room anymore; they were thrown away after training, and the prediction does not miss them.
+
+286
+00:37:01,155 --> 00:37:05,733
+S9's numbers go into the rule, the answer comes out.
+
+287
+00:37:05,733 --> 00:37:12,141
+It is the same answer the neighbours gave, reached by a completely different road.
+
+288
+00:37:12,141 --> 00:37:20,839
+And the road is fast: one small calculation, whether the model was trained on six students or six million.
+
+289
+00:37:20,839 --> 00:37:24,959
+The data did its job during training and retired.
+
+290
+00:37:24,959 --> 00:37:35,946
+That instant answer, with no memory search at all, is what makes model-based prediction cheap enough to run inside phones, browsers, and payment terminals.
+
+291
+00:37:35,946 --> 00:37:39,494
+The strengths of model-based learning follow directly.
+
+292
+00:37:39,494 --> 00:37:51,152
+First, fast prediction: applying a rule is a tiny calculation, so millions of predictions per second are realistic — essential for live systems.
+
+293
+00:37:51,152 --> 00:38:02,811
+Second, tiny storage: a few dial settings fit in a text message; the model can live on a phone, in a browser, anywhere.
+
+294
+00:38:02,811 --> 00:38:11,428
+Third, generalisation: the rule speaks about regions of the picture where no student has ever been seen.
+
+295
+00:38:11,428 --> 00:38:23,593
+A student with CGPA 9.5 and IQ 140 is beyond all our examples, yet the line still answers confidently, because the rule extends everywhere.
+
+296
+00:38:23,593 --> 00:38:31,196
+Instance-based memory can only point at the nearest remembered case, however far away it is.
+
+297
+00:38:31,196 --> 00:38:38,293
+A good rule, once learned, covers the whole map — including the empty territories.
+
+298
+00:38:38,293 --> 00:38:50,965
+Compression, speed, and reach — those three gifts are why model-based learning dominates the largest systems, where examples number in the billions and milliseconds matter.
+
+299
+00:38:50,965 --> 00:38:57,435
+And the weaknesses, just as honestly. First, the rule's shape is an assumption.
+
+300
+00:38:57,435 --> 00:39:05,398
+We chose a straight line; what if the true pattern is curved, or split into islands?
+
+301
+00:39:05,398 --> 00:39:20,827
+Watch the line struggle on screen against a pattern it simply cannot bend to fit — a wrong shape gives systematically wrong answers, no matter how carefully the dials are turned.
+
+302
+00:39:20,827 --> 00:39:28,790
+Choosing the shape is the human's responsibility, and it is where model-based learning can silently fail.
+
+303
+00:39:28,790 --> 00:39:40,237
+Second, training takes real effort: the dial-turning search over millions of examples costs time and computing power, unlike instance-based storage which is instant.
+
+304
+00:39:40,237 --> 00:39:49,196
+Third, explanation is thinner: the rule says above the line, but it cannot show you similar past students.
+
+305
+00:39:49,196 --> 00:39:54,671
+Compression buys speed and reach — and charges you in assumptions.
+
+306
+00:39:54,671 --> 00:40:07,113
+So the model-based bargain mirrors the instance one: pay heavily at training time, in effort and in assumptions, and prediction becomes almost free forever after.
+
+307
+00:40:07,113 --> 00:40:17,444
+Let us freeze both methods on the same moment, side by side, because this contrast is the whole of Part B.
+
+308
+00:40:17,444 --> 00:40:21,380
+Same six students, same S9, same answer: placed.
+
+309
+00:40:21,380 --> 00:40:30,235
+On the left screen, the instance-based model compares: lines from S9 to its neighbours, votes counted, majority wins.
+
+310
+00:40:30,235 --> 00:40:34,170
+Its knowledge is the students themselves, kept forever.
+
+311
+00:40:34,170 --> 00:40:42,533
+On the right screen, the model-based model calculates: S9's numbers enter the rule, the line decides, done.
+
+312
+00:40:42,533 --> 00:40:48,436
+Its knowledge is a few dial settings, and the students are gone.
+
+313
+00:40:48,436 --> 00:40:52,864
+One memorises and compares; the other summarises and calculates.
+
+314
+00:40:52,864 --> 00:41:06,638
+Neither is the correct philosophy — they are two answers to the question of what a model should remember, and real machine learning uses both, everywhere, every day.
+
+315
+00:41:06,638 --> 00:41:19,921
+Two philosophies, one dataset, one answer — and the fact that both work here is exactly why the choice between them is a judgement, not a formula.
+
+316
+00:41:19,921 --> 00:41:25,535
+The comparison table builds on screen now, row by row.
+
+317
+00:41:25,535 --> 00:41:32,271
+Storage: instance-based keeps all training examples; model-based keeps only the rule's parameters.
+
+318
+00:41:32,271 --> 00:41:44,622
+Training: instance-based barely trains at all — just store; model-based does the hard work up front, turning dials until the rule fits.
+
+319
+00:41:44,622 --> 00:41:56,412
+Prediction speed: instance-based compares against memory every time, slowing as data grows; model-based applies the rule instantly, whatever the training size.
+
+320
+00:41:56,412 --> 00:42:07,078
+Explanation: instance-based shows you similar past cases; model-based shows you the rule and where you fall relative to it.
+
+321
+00:42:07,078 --> 00:42:14,376
+Adaptation: instance-based improves by adding examples; model-based must retrain or update its dials.
+
+322
+00:42:14,376 --> 00:42:24,481
+Read the table as a trade: memory and transparency on one side, speed and compression on the other.
+
+323
+00:42:24,481 --> 00:42:38,516
+Keep this table beside the batch-versus-online one; together they form the complete map of today's four ideas, and most interview questions live somewhere on it.
+
+324
+00:42:38,516 --> 00:42:41,360
+So when do you use which?
+
+325
+00:42:41,360 --> 00:42:55,103
+If your data is modest, predictions are not urgent, and people must see the reasoning — a doctor comparing a patient with similar past patients — instance-based memory shines.
+
+326
+00:42:55,103 --> 00:43:06,003
+If predictions must be lightning-fast, the model must be tiny, or new cases land far from anything seen before — model-based rules win.
+
+327
+00:43:06,003 --> 00:43:11,216
+And the two combine in practice more often than textbooks admit.
+
+328
+00:43:11,216 --> 00:43:19,746
+One-line summary of Part B: instance-based learning memorises examples and compares; model-based learning learns a rule and calculates.
+
+329
+00:43:19,746 --> 00:43:25,907
+Question one was when the model learns; question two was what it remembers.
+
+330
+00:43:25,907 --> 00:43:34,911
+In Part C, we put both answers together — because every real system must answer both questions at once.
+
+331
+00:43:34,911 --> 00:43:46,759
+Memorise or summarise — every model you build this year will declare its allegiance, and now you will know what that declaration costs and buys.
+
+332
+00:43:46,759 --> 00:43:50,743
+Part C begins by crossing the two questions.
+
+333
+00:43:50,743 --> 00:43:54,726
+When does it learn — batch or online?
+
+334
+00:43:54,726 --> 00:43:59,208
+What does it remember — instances or a model?
+
+335
+00:43:59,208 --> 00:44:06,179
+Two questions, two answers each, four combinations. Watch the grid draw itself on screen.
+
+336
+00:44:06,179 --> 00:44:14,644
+Batch plus model: train a rule on all data, freeze it, retrain monthly — our spam filter.
+
+337
+00:44:14,644 --> 00:44:23,110
+Online plus model: a rule whose dials nudge with every new example — a live recommendation engine.
+
+338
+00:44:23,110 --> 00:44:34,065
+Batch plus instance: collect all examples, store them, compare new cases against the full memory — a hospital's case library, refreshed periodically.
+
+339
+00:44:34,065 --> 00:44:44,024
+Online plus instance: examples stream in and join the memory continuously, each new case compared against everything remembered so far.
+
+340
+00:44:44,024 --> 00:44:50,497
+Every system you will ever build sits in one of these four boxes.
+
+341
+00:44:50,497 --> 00:44:57,966
+Learn to see the grid, and you can classify any system anyone describes to you.
+
+342
+00:44:57,966 --> 00:45:01,804
+Let us ground the grid in real products.
+
+343
+00:45:01,804 --> 00:45:15,237
+Email spam filters are typically batch plus model: retrained regularly on enormous labelled collections, because stability and careful testing matter, and spam drifts slowly enough for scheduled retrains.
+
+344
+00:45:15,237 --> 00:45:27,711
+Recommendation feeds are online plus model, usually mini-batch: your clicks update the rule within minutes, because your taste is drifting right now and staleness means boredom.
+
+345
+00:45:27,711 --> 00:45:40,185
+Bank fraud systems lean online too — new fraud patterns cannot wait for a monthly ceremony — often with instance-style memory of known fraud cases alongside.
+
+346
+00:45:40,185 --> 00:45:48,820
+Medical case-matching tools lean instance-based, because a doctor wants to see the similar patients, not just a score.
+
+347
+00:45:48,820 --> 00:45:53,138
+Notice the pattern: nobody chose these combinations by fashion.
+
+348
+00:45:53,138 --> 00:46:00,814
+Each box was chosen because the speed of change and the need for explanation demanded it.
+
+349
+00:46:00,814 --> 00:46:14,727
+When you read about any famous AI system from now on, try placing it in the grid before reading further; you will be right more often than you expect.
+
+350
+00:46:14,727 --> 00:46:18,067
+Three confusions to kill before they grow.
+
+351
+00:46:18,067 --> 00:46:24,271
+First: online learning has nothing to do with the internet or online classes.
+
+352
+00:46:24,271 --> 00:46:35,724
+Online here means the model learns from a stream, as data arrives — it can happen on a machine with no internet at all.
+
+353
+00:46:35,724 --> 00:46:40,018
+The word describes timing, not connectivity. Second: batch size.
+
+354
+00:46:40,018 --> 00:46:52,903
+When people say batch in deep learning, they often mean the mini-batch — the small packet size used during training — not batch learning as a whole.
+
+355
+00:46:52,903 --> 00:46:59,106
+Same word, two levels; context tells you which. Third: instance-based learning still learns.
+
+356
+00:46:59,106 --> 00:47:10,082
+It feels like mere memorisation, but choosing what to store, how to measure distance, and how many neighbours vote are genuine learning decisions.
+
+357
+00:47:10,082 --> 00:47:15,808
+Memorising well is a form of learning — ask any chess master.
+
+358
+00:47:15,808 --> 00:47:26,307
+Clearing these three confusions now will save you real embarrassment later, because all three appear constantly in interviews, articles, and team discussions.
+
+359
+00:47:26,307 --> 00:47:32,511
+One more clarity check: online learning has nothing to do with the internet.
+
+360
+00:47:32,511 --> 00:47:40,146
+Online only means the data arrives as a stream and the model updates as it comes.
+
+361
+00:47:40,146 --> 00:47:50,248
+Here is your decision flow — two questions, in order, and watch the flowchart light up on screen as we walk it.
+
+362
+00:47:50,248 --> 00:47:53,922
+Question one: how fast must the model adapt?
+
+363
+00:47:53,922 --> 00:48:01,269
+If the world changes slowly and you can afford scheduled retrains, batch is simpler and safer.
+
+364
+00:48:01,269 --> 00:48:09,993
+If patterns drift quickly and delay costs you, go online or mini-batch, and protect the stream from bad data.
+
+365
+00:48:09,993 --> 00:48:12,289
+Question two: memorise or rule?
+
+366
+00:48:12,289 --> 00:48:18,259
+If explanations must show similar past cases and data is manageable, lean instance-based.
+
+367
+00:48:18,259 --> 00:48:26,065
+If prediction must be instant, storage tiny, or new cases roam far from old ones, lean model-based.
+
+368
+00:48:26,065 --> 00:48:33,412
+Answer both questions honestly, and the grid from earlier tells you exactly which system to build.
+
+369
+00:48:33,412 --> 00:48:37,085
+Two questions — that is the whole decision.
+
+370
+00:48:37,085 --> 00:48:48,106
+Write those two questions at the top of your notebook page for today; they are the most reusable thing this entire lecture gives you.
+
+371
+00:48:48,106 --> 00:48:54,319
+Quiz time — three scenarios, and I want your answers before I reveal mine.
+
+372
+00:48:54,319 --> 00:48:58,757
+Question one. A company predicts house prices with a model.
+
+373
+00:48:58,757 --> 00:49:12,071
+On the first day of every month, engineers gather all sales data up to that point, train a fresh model on the complete dataset, test it carefully, and release it.
+
+374
+00:49:12,071 --> 00:49:17,840
+Between releases, the model never changes, even though new houses sell every day.
+
+375
+00:49:17,840 --> 00:49:20,947
+Is this batch learning or online learning?
+
+376
+00:49:20,947 --> 00:49:27,604
+And a bonus: what is the biggest risk this company is accepting with this choice?
+
+377
+00:49:27,604 --> 00:49:34,704
+Picture the calendar flipping on screen, the model frozen between releases, new sales piling up outside.
+
+378
+00:49:34,704 --> 00:49:42,249
+Decide now — say your answer out loud — and hold it while we take question two.
+
+379
+00:49:42,249 --> 00:49:54,231
+Do not rush — the bonus half of the question, the risk being accepted, is where the real understanding hides, so give it a few honest seconds.
+
+380
+00:49:54,231 --> 00:50:00,003
+Question two. A music app watches every song you play, skip, or replay.
+
+381
+00:50:00,003 --> 00:50:10,215
+After each action, it immediately adjusts its recommendations — skip two sad songs and the sad songs vanish from your queue within moments.
+
+382
+00:50:10,215 --> 00:50:17,318
+The model never waits for a scheduled retrain; it changes continuously, all day, for every user.
+
+383
+00:50:17,318 --> 00:50:20,426
+First: is this batch or online learning?
+
+384
+00:50:20,426 --> 00:50:26,198
+Second, and more important: what is the biggest risk of learning this way?
+
+385
+00:50:26,198 --> 00:50:37,742
+Think back to Part A — what can go wrong when a model absorbs every new example the instant it arrives, with no checkpoint in between?
+
+386
+00:50:37,742 --> 00:50:41,737
+Watch the queue reshuffle after every tap on screen.
+
+387
+00:50:41,737 --> 00:50:45,733
+Lock in both answers: the type, and the risk.
+
+388
+00:50:45,733 --> 00:50:57,721
+If two different risks come to mind, that is fine — pick the one you think bites hardest in practice, and be ready to defend your choice.
+
+389
+00:50:57,721 --> 00:50:58,683
+Question three.
+
+390
+00:50:58,683 --> 00:51:06,379
+A hospital builds a system to estimate how a new patient will respond to a treatment.
+
+391
+00:51:06,379 --> 00:51:11,669
+The system stores the complete records of fifty thousand past patients.
+
+392
+00:51:11,669 --> 00:51:27,061
+For each new patient, it searches the records for the most similar past patients — similar age, similar reports, similar history — and bases its estimate on how those patients actually responded.
+
+393
+00:51:27,061 --> 00:51:32,352
+No rule is ever fitted; the records themselves are the system.
+
+394
+00:51:32,352 --> 00:51:35,238
+Is this instance-based or model-based learning?
+
+395
+00:51:35,238 --> 00:51:43,896
+And what will happen to prediction speed as the hospital's records grow from fifty thousand to five million?
+
+396
+00:51:43,896 --> 00:51:49,667
+Watch the new patient's record being compared against the archive on screen.
+
+397
+00:51:49,667 --> 00:51:53,996
+Answer both parts, then we check all three together.
+
+398
+00:51:53,996 --> 00:52:05,540
+Take your time with the second half; the speed question is where instance-based learning's hidden bill finally becomes visible at true hospital scale today.
+
+399
+00:52:05,540 --> 00:52:06,989
+Answers, with reasons.
+
+400
+00:52:06,989 --> 00:52:13,753
+Question one: batch learning — all data at once, scheduled retrain, frozen in between.
+
+401
+00:52:13,753 --> 00:52:24,864
+The accepted risk is staleness: if the housing market shifts mid-month, the model keeps pricing with last month's knowledge until the next release.
+
+402
+00:52:24,864 --> 00:52:30,178
+Question two: online learning — the model updates after every action.
+
+403
+00:52:30,178 --> 00:52:49,019
+The big risk is absorbing bad signals instantly: accidental taps, a borrowed phone, a child's random clicking — the model learns from noise and poison with no checkpoint, and can also forget your long-term taste while chasing today's mood.
+
+404
+00:52:49,019 --> 00:52:54,816
+Question three: instance-based learning — stored examples, similarity search, no fitted rule.
+
+405
+00:52:54,816 --> 00:53:02,546
+And prediction slows as records grow, because every new patient is compared against an ever-bigger archive.
+
+406
+00:53:02,546 --> 00:53:04,478
+Three for three? Excellent.
+
+407
+00:53:04,478 --> 00:53:18,488
+If you missed one, do not worry — revisit the table from Part A or Part B, find the row that decides it, and the answer will rebuild itself.
+
+408
+00:53:18,488 --> 00:53:28,813
+Let us collect the whole day into one summary table — watch it assemble on screen, four ideas, four rows.
+
+409
+00:53:28,813 --> 00:53:40,170
+Batch learning: train on all available data at once, freeze, retrain from scratch to update; stable and testable, but stale between retrains.
+
+410
+00:53:40,170 --> 00:53:55,140
+Online learning: update continuously from a stream, one example or mini-batch at a time, guided by the learning rate; fresh and adaptive, but exposed to bad data and forgetting.
+
+411
+00:53:55,140 --> 00:54:07,013
+Instance-based learning: memorise examples, predict by nearest-neighbour comparison and voting; transparent and instant to train, but heavy storage and slow prediction at scale.
+
+412
+00:54:07,013 --> 00:54:19,403
+Model-based learning: fit a rule's parameters, discard the data, predict by calculation; fast, tiny, generalising — but hostage to the rule shape you assumed.
+
+413
+00:54:19,403 --> 00:54:21,468
+Four ideas, two questions.
+
+414
+00:54:21,468 --> 00:54:27,662
+This table is worth copying into your notebook exactly as it stands.
+
+415
+00:54:27,662 --> 00:54:41,084
+Four rows, and between them they describe every learning system you will meet this year — that is a remarkable amount of power for one table.
+
+416
+00:54:41,084 --> 00:54:46,936
+Thirty-second recap. Batch: learn everything at once, then freeze until retraining.
+
+417
+00:54:46,936 --> 00:54:55,979
+Online: learn a little from each new example, forever, at a pace set by the learning rate.
+
+418
+00:54:55,979 --> 00:55:01,298
+Instance-based: memorise the examples and let the nearest neighbours vote.
+
+419
+00:55:01,298 --> 00:55:06,618
+Model-based: learn one rule, throw the data away, and calculate.
+
+420
+00:55:06,618 --> 00:55:13,001
+When it learns, and what it remembers — that is Day 5.
+
+421
+00:55:13,001 --> 00:55:14,597
+Carry them ahead.
+
+422
+00:55:14,597 --> 00:55:23,575
+Your assignment today takes twenty to twenty-five minutes, needs no code, and lives in the assignment file with this video.
+
+423
+00:55:23,575 --> 00:55:32,104
+You will classify real systems into the four boxes of our grid and defend each choice in one line.
+
+424
+00:55:32,104 --> 00:55:42,878
+You will work the neighbour vote for a new student by hand, distances and all, and then answer the same student with a rule.
+
+425
+00:55:42,878 --> 00:55:56,793
+And you will face two design scenarios — one where staleness is dangerous, one where a poisoned stream is dangerous — and choose batch or online with your reasoning written out.
+
+426
+00:55:56,793 --> 00:56:00,833
+Do it on paper, honestly, before checking the solutions.
+
+427
+00:56:00,833 --> 00:56:08,016
+These judgement calls are the real skill; the algorithms later are just machinery that serves them.
+
+428
+00:56:08,016 --> 00:56:19,687
+Twenty honest minutes on paper will fix today's ideas far better than rewatching, so treat the assignment as part of the lecture, not an optional extra.
+
+429
+00:56:19,687 --> 00:56:21,376
+That closes Day 5.
+
+430
+00:56:21,376 --> 00:56:34,046
+You came in knowing the four types of learning; you leave knowing the two questions every real system must answer — when does it learn, and what does it remember?
+
+431
+00:56:34,046 --> 00:56:36,580
+Keep those questions in your pocket.
+
+432
+00:56:36,580 --> 00:56:51,784
+Every algorithm in the coming weeks, from the famous neighbour method to the great rule-fitting machines, is secretly an answer to one or both of them, and you will spot it before I even name it.
+
+433
+00:56:51,784 --> 00:57:06,987
+Tomorrow, Day 6, we turn honest about the difficulties: the challenges of machine learning — bad data, too little data, models that memorise instead of learn — and then the applications that make it all worthwhile.
+
+434
+00:57:06,987 --> 00:57:12,900
+Bring your notebook, bring your questions, and I will see you on Day 6.
+
+435
+00:57:12,900 --> 00:57:23,036
+You are building the map before the machinery, and that order — judgement first, algorithms second — is exactly how strong practitioners are made.

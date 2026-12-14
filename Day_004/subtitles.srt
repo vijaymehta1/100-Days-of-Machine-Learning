@@ -1,0 +1,2223 @@
+1
+00:00:00,000 --> 00:00:05,655
+Hello, and welcome back to Day 4 of 100 Days of Machine Learning.
+
+2
+00:00:05,655 --> 00:00:09,134
+Thirty seconds of recap, then new ideas only.
+
+3
+00:00:09,134 --> 00:00:21,749
+On Day 3 you met supervised learning in depth: the machine studies examples that already carry the right answer, and it learns to predict that answer for new examples.
+
+4
+00:00:21,749 --> 00:00:24,359
+That is all we carry forward.
+
+5
+00:00:24,359 --> 00:00:29,143
+Today, the two types that have no answer key at all.
+
+6
+00:00:29,143 --> 00:00:33,928
+Unsupervised learning must find groups hiding in the data by itself.
+
+7
+00:00:33,928 --> 00:00:40,453
+Reinforcement learning must learn from rewards, points for good moves and penalties for bad ones.
+
+8
+00:00:40,453 --> 00:00:42,627
+Two types, no answer key.
+
+9
+00:00:42,627 --> 00:00:48,717
+By the end of today, you will see exactly how both of them learn.
+
+10
+00:00:48,717 --> 00:00:50,022
+No code today.
+
+11
+00:00:50,022 --> 00:00:56,547
+This is a pure concept day, and we will build every idea with pictures first.
+
+12
+00:00:56,547 --> 00:01:00,026
+Think of today as meeting two new teachers.
+
+13
+00:01:00,026 --> 00:01:04,811
+One teacher says nothing and lets you discover the pattern yourself.
+
+14
+00:01:04,811 --> 00:01:10,031
+The other teacher only keeps score, and lets the score teach you.
+
+15
+00:01:10,031 --> 00:01:15,841
+Here is how today fits together, so you always know where we are.
+
+16
+00:01:15,841 --> 00:01:18,523
+Part A: unsupervised learning in depth.
+
+17
+00:01:18,523 --> 00:01:36,848
+We will sort a mixed basket, watch customer dots fall into natural groups, learn how to judge the number of groups by eye, and meet two more ideas: things bought together, and squashing many columns into a map you can see.
+
+18
+00:01:36,848 --> 00:01:39,530
+Part B: reinforcement learning in depth.
+
+19
+00:01:39,530 --> 00:01:48,916
+A dog, a small grid game, and one simple loop: act, get a reward or a penalty, and slowly behave better.
+
+20
+00:01:48,916 --> 00:01:58,302
+Part C: all three types side by side, real scenarios you will classify live with me, a quiz, and your assignment.
+
+21
+00:01:58,302 --> 00:02:07,241
+Keep one question in your pocket all day: if nobody gives the right answer, where does the learning come from?
+
+22
+00:02:07,241 --> 00:02:13,499
+And do not worry about remembering every term the first time you hear it.
+
+23
+00:02:13,499 --> 00:02:21,097
+Each term will arrive attached to a picture, and the picture will carry the meaning for you.
+
+24
+00:02:21,097 --> 00:02:24,334
+Start with a picture from daily life.
+
+25
+00:02:24,334 --> 00:02:32,197
+Imagine a big mixed basket dumped on your table: socks, shirts, towels, books, toys, everything tangled together.
+
+26
+00:02:32,197 --> 00:02:37,747
+Nobody gives you a list. Nobody says what the correct piles are.
+
+27
+00:02:37,747 --> 00:02:47,921
+Yet you start sorting, and within minutes you have made piles that make sense: clothes here, books there, toys in the corner.
+
+28
+00:02:47,921 --> 00:02:50,234
+How did you do it?
+
+29
+00:02:50,234 --> 00:02:56,246
+You looked for things that are alike, and you put alike things together.
+
+30
+00:02:56,246 --> 00:02:59,946
+That is exactly the situation of unsupervised learning.
+
+31
+00:02:59,946 --> 00:03:05,496
+The data arrives with no labels, no right answers, no answer key.
+
+32
+00:03:05,496 --> 00:03:10,584
+And still, structure is hiding inside it, waiting to be found.
+
+33
+00:03:10,584 --> 00:03:18,446
+The machine's job is to find that structure, the way you found the piles in the basket.
+
+34
+00:03:18,446 --> 00:03:23,996
+Notice that you did not need a teacher to sort that basket.
+
+35
+00:03:23,996 --> 00:03:33,246
+Similarity did the teaching: socks look like socks, books feel like books, and your hands followed those likenesses almost automatically.
+
+36
+00:03:33,246 --> 00:03:36,044
+Now let us say it cleanly.
+
+37
+00:03:36,044 --> 00:03:40,708
+Unsupervised learning means learning from data that has no labels.
+
+38
+00:03:40,708 --> 00:03:50,969
+Remember, a label is the right answer attached to an example, like the word placed or not placed next to a student.
+
+39
+00:03:50,969 --> 00:03:55,633
+In unsupervised learning, that answer column simply does not exist.
+
+40
+00:03:55,633 --> 00:03:59,831
+So the machine cannot learn to predict an answer.
+
+41
+00:03:59,831 --> 00:04:06,361
+Instead, it asks a different question: what patterns are already hiding in this data?
+
+42
+00:04:06,361 --> 00:04:10,092
+Which examples look alike? Which things appear together?
+
+43
+00:04:10,092 --> 00:04:16,155
+Can this messy data be drawn as a simple map? Notice the shift.
+
+44
+00:04:16,155 --> 00:04:18,954
+Supervised learning predicts. Unsupervised learning discovers.
+
+45
+00:04:18,954 --> 00:04:23,152
+And discovery is not a weaker kind of learning.
+
+46
+00:04:23,152 --> 00:04:30,614
+Sometimes nobody on Earth knows the answer yet, and discovery is the only honest first step.
+
+47
+00:04:30,614 --> 00:04:34,346
+Here is a test you can apply anywhere.
+
+48
+00:04:34,346 --> 00:04:41,342
+If you can point to the answer column in the data, it is probably supervised.
+
+49
+00:04:41,342 --> 00:04:46,006
+If that column is missing, you are in unsupervised territory.
+
+50
+00:04:46,006 --> 00:04:52,774
+The most famous unsupervised idea is called clustering, and clustering simply means finding natural groups.
+
+51
+00:04:52,774 --> 00:04:56,835
+Let us meet it with customers of a shop.
+
+52
+00:04:56,835 --> 00:05:00,444
+Every customer becomes one dot on the screen.
+
+53
+00:05:00,444 --> 00:05:04,054
+Left to right is how much they spend.
+
+54
+00:05:04,054 --> 00:05:09,469
+Bottom to top is how often they visit. Watch the dots appear.
+
+55
+00:05:09,469 --> 00:05:15,785
+Notice: every dot is the same grey colour, because nobody has labelled these customers.
+
+56
+00:05:15,785 --> 00:05:22,553
+There is no column saying who is rich, who is careful, who loves a sale.
+
+57
+00:05:22,553 --> 00:05:27,517
+We only have behaviour: spending and visits. And yet, look closely.
+
+58
+00:05:27,517 --> 00:05:31,578
+The dots are not spread evenly like spilled salt.
+
+59
+00:05:31,578 --> 00:05:36,090
+They gather in some places and leave other places empty.
+
+60
+00:05:36,090 --> 00:05:41,053
+Those gatherings are the groups. Your eyes can already see them.
+
+61
+00:05:41,053 --> 00:05:46,016
+Each dot is one real person reduced to two honest numbers.
+
+62
+00:05:46,016 --> 00:05:55,943
+That reduction is a choice we made, and later you will see why the choice of columns quietly controls everything that follows.
+
+63
+00:05:55,943 --> 00:06:00,409
+Before we group anything, we need one plain idea: similarity.
+
+64
+00:06:00,409 --> 00:06:06,662
+Two customers are similar when their behaviour is close: similar spending and similar visits.
+
+65
+00:06:06,662 --> 00:06:12,022
+On our picture, similar customers sit close to each other as dots.
+
+66
+00:06:12,022 --> 00:06:15,595
+Customers who behave very differently sit far apart.
+
+67
+00:06:15,595 --> 00:06:25,421
+That is the whole secret, and there is no formula hiding behind it today: closeness on the picture means similarity in behaviour.
+
+68
+00:06:25,421 --> 00:06:32,121
+Watch the two dots on the left: they are neighbours, so those customers are alike.
+
+69
+00:06:32,121 --> 00:06:38,821
+Now watch the long line across the screen: those two customers live in different worlds.
+
+70
+00:06:38,821 --> 00:06:44,627
+Every clustering method you will ever meet is built on this one idea.
+
+71
+00:06:44,627 --> 00:06:49,540
+Group the close dots together, and keep the far dots apart.
+
+72
+00:06:49,540 --> 00:06:52,667
+Similarity also depends on what you measure.
+
+73
+00:06:52,667 --> 00:07:00,706
+Two customers can be close in spending but far in visits, and then they are not truly alike.
+
+74
+00:07:00,706 --> 00:07:04,279
+Good clustering respects every column you care about.
+
+75
+00:07:04,279 --> 00:07:09,302
+Now watch what happens when we let the groups reveal themselves.
+
+76
+00:07:09,302 --> 00:07:12,042
+The grey dots slowly take colours.
+
+77
+00:07:12,042 --> 00:07:19,348
+Down here, a group that spends little and visits rarely: let us call them budget shoppers.
+
+78
+00:07:19,348 --> 00:07:28,480
+Up here, a group that visits very often but still spends little each time, waiting for offers: the bargain hunters.
+
+79
+00:07:28,480 --> 00:07:33,046
+And over here, high spending, regular visits: the premium customers.
+
+80
+00:07:33,046 --> 00:07:40,352
+Three groups, and remember, nobody told the machine these names, or even that three groups exist.
+
+81
+00:07:40,352 --> 00:07:44,461
+The machine only saw dots and distances between dots.
+
+82
+00:07:44,461 --> 00:07:48,571
+The groups were already there, hiding in the behaviour.
+
+83
+00:07:48,571 --> 00:07:59,530
+This is clustering: the machine finds the natural groups, and we humans look at each group and give it a name that makes sense.
+
+84
+00:07:59,530 --> 00:08:03,639
+Look at the empty spaces too, because they speak.
+
+85
+00:08:03,639 --> 00:08:13,228
+Almost nobody spends a lot and visits almost never, and that empty corner tells the shop something real about its customers.
+
+86
+00:08:13,228 --> 00:08:18,183
+How does a machine decide which dot belongs to which group?
+
+87
+00:08:18,183 --> 00:08:21,336
+Here is the intuition, in plain words.
+
+88
+00:08:21,336 --> 00:08:32,146
+Imagine the heart of each group: one typical customer standing in the middle of the group, like the centre of a circle of friends.
+
+89
+00:08:32,146 --> 00:08:38,001
+Every other dot asks a simple question: which heart am I closest to?
+
+90
+00:08:38,001 --> 00:08:40,253
+And it joins that group.
+
+91
+00:08:40,253 --> 00:08:45,208
+Watch the dashed lines: each dot connects to its nearest heart.
+
+92
+00:08:45,208 --> 00:08:48,361
+That is the core intuition behind clustering.
+
+93
+00:08:48,361 --> 00:09:00,072
+There is a famous method built exactly on this centre idea, and you will learn it properly, step by step, in Phase 6 of this course.
+
+94
+00:09:00,072 --> 00:09:06,378
+Today, hold only the picture: groups have hearts, and dots join the nearest heart.
+
+95
+00:09:06,378 --> 00:09:11,333
+The heart of a group is not always a real customer.
+
+96
+00:09:11,333 --> 00:09:20,341
+It is more like the average mood of the group, a reference point that every member can be compared against.
+
+97
+00:09:20,341 --> 00:09:26,347
+Here is a question students always ask: who decides how many groups there are?
+
+98
+00:09:26,347 --> 00:09:31,923
+Honest answer: often, we do, and we judge by eye and by purpose.
+
+99
+00:09:31,923 --> 00:09:35,355
+Watch the same dots grouped three different ways.
+
+100
+00:09:35,355 --> 00:09:45,222
+With two groups, the picture is simple, but budget shoppers and bargain hunters get mixed into one pile, and they behave quite differently.
+
+101
+00:09:45,222 --> 00:09:50,369
+With three groups, each pile looks clean and tells a clear story.
+
+102
+00:09:50,369 --> 00:09:57,233
+With five groups, the piles start splitting into tiny pieces that may mean nothing at all.
+
+103
+00:09:57,233 --> 00:10:03,238
+Same data, three different stories. There is no magic number written in the data.
+
+104
+00:10:03,238 --> 00:10:12,676
+Choosing the number of groups is a judgement call, and later in the course you will learn tools that help you judge.
+
+105
+00:10:12,676 --> 00:10:17,394
+Today, train your eye. Try this with your own class sometime.
+
+106
+00:10:17,394 --> 00:10:27,690
+Group students by study habits into two piles, then three, then five, and feel how the story changes each time you change the number.
+
+107
+00:10:27,690 --> 00:10:34,654
+Let us think about that judgement a little more, because it is where beginners go wrong.
+
+108
+00:10:34,654 --> 00:10:39,877
+Too few groups, and you merge people who should be treated differently.
+
+109
+00:10:39,877 --> 00:10:49,018
+Too many groups, and you invent differences that are not real, like splitting one family into three because of tiny habits.
+
+110
+00:10:49,018 --> 00:10:52,935
+So ask: what will I do with these groups?
+
+111
+00:10:52,935 --> 00:10:59,464
+If the shop can only design two kinds of offers, two groups may be enough.
+
+112
+00:10:59,464 --> 00:11:04,252
+If it can design five, maybe five groups earn their keep.
+
+113
+00:11:04,252 --> 00:11:10,781
+The right number is the number that is useful and honest at the same time.
+
+114
+00:11:10,781 --> 00:11:15,134
+Pause and think: a hospital groups patients to plan wards.
+
+115
+00:11:15,134 --> 00:11:19,922
+Would two groups be enough, or would that hide dangerous differences?
+
+116
+00:11:19,922 --> 00:11:24,274
+There is no single answer, and that is the point.
+
+117
+00:11:24,274 --> 00:11:29,498
+A useful habit is to ask what decision each group will drive.
+
+118
+00:11:29,498 --> 00:11:37,768
+If two groups would receive exactly the same treatment, they may not need to be separate groups at all.
+
+119
+00:11:37,768 --> 00:11:46,027
+Groups are only useful if they change what we do, so let us use our three customer groups.
+
+120
+00:11:46,027 --> 00:11:50,616
+The shop now designs a different offer for each group.
+
+121
+00:11:50,616 --> 00:11:57,958
+Budget shoppers get simple, honest low prices, because price is why they come rarely and carefully.
+
+122
+00:11:57,958 --> 00:12:06,676
+Bargain hunters get sale alerts and coupons, because they visit often and wait for the right moment to buy.
+
+123
+00:12:06,676 --> 00:12:15,854
+Premium customers get early access to new products and faster service, because they value quality and time more than discounts.
+
+124
+00:12:15,854 --> 00:12:19,525
+One message for everybody would have pleased nobody.
+
+125
+00:12:19,525 --> 00:12:24,113
+Three messages, each fitted to a group, work far better.
+
+126
+00:12:24,113 --> 00:12:31,455
+This is why companies love clustering: it turns one confusing crowd into a few clear audiences.
+
+127
+00:12:31,455 --> 00:12:36,503
+The groups were discovered, not labelled, and they already earn money.
+
+128
+00:12:36,503 --> 00:12:39,715
+The same idea works far beyond shops.
+
+129
+00:12:39,715 --> 00:12:51,187
+Hospitals group patients, schools group learners who need similar support, and music apps group listeners, all so that one generic treatment becomes several fitting ones.
+
+130
+00:12:51,187 --> 00:12:57,272
+Pause and think, and answer before I do. A new customer walks in.
+
+131
+00:12:57,272 --> 00:13:08,038
+She visits the shop almost every day, but she spends very little each time, and she only buys when there is a discount.
+
+132
+00:13:08,038 --> 00:13:14,123
+Which group does she belong to: budget shoppers, bargain hunters, or premium customers?
+
+133
+00:13:14,123 --> 00:13:19,740
+Picture her dot. Visits are high, so she sits near the top.
+
+134
+00:13:19,740 --> 00:13:23,952
+Spending is low, so she sits on the left.
+
+135
+00:13:23,952 --> 00:13:27,229
+That corner belongs to the bargain hunters.
+
+136
+00:13:27,229 --> 00:13:36,123
+Notice what you just did: you placed a new dot and asked which group's heart it is closest to.
+
+137
+00:13:36,123 --> 00:13:41,271
+That is exactly how a clustering system treats a new customer.
+
+138
+00:13:41,271 --> 00:13:46,420
+No label was needed, no answer key was opened. Closeness decided.
+
+139
+00:13:46,420 --> 00:13:53,910
+If you got that right, you already understand clustering better than most people who memorise definitions.
+
+140
+00:13:53,910 --> 00:14:00,463
+And notice she was not forced into a group by a rule somebody wrote.
+
+141
+00:14:00,463 --> 00:14:08,888
+Her behaviour placed her, which is why clustering can welcome a completely new customer without any new labels.
+
+142
+00:14:08,888 --> 00:14:11,135
+Clustering is one unsupervised idea.
+
+143
+00:14:11,135 --> 00:14:20,573
+Here is a second one, and you have seen it in every online shop: people who bought this also bought that.
+
+144
+00:14:20,573 --> 00:14:25,966
+This is called association, which simply means finding things that appear together.
+
+145
+00:14:25,966 --> 00:14:27,764
+Picture a supermarket bill.
+
+146
+00:14:27,764 --> 00:14:33,606
+Bread and butter keep showing up on the same bills, again and again.
+
+147
+00:14:33,606 --> 00:14:38,550
+Milk and cereal travel together. Chips and cold drinks travel together.
+
+148
+00:14:38,550 --> 00:14:40,347
+Nobody labelled these pairs.
+
+149
+00:14:40,347 --> 00:14:50,234
+The pattern is hiding in thousands of ordinary bills, and the machine's job is to notice which items keep meeting each other.
+
+150
+00:14:50,234 --> 00:14:58,324
+Once the shop knows, it can place butter near the bread, or suggest it at the right moment.
+
+151
+00:14:58,324 --> 00:15:03,717
+Discovery again: no answer key, just a pattern that was always there.
+
+152
+00:15:03,717 --> 00:15:06,863
+Your own basket probably contains such pairs.
+
+153
+00:15:06,863 --> 00:15:17,649
+Tea and sugar, notebook and pen, phone and cover: your habits have been writing these associations quietly for years, one bill at a time.
+
+154
+00:15:17,649 --> 00:15:24,393
+Let us count it by hand, slowly, because the counting is the whole idea.
+
+155
+00:15:24,393 --> 00:15:29,692
+Imagine one hundred shopping bills. Bread appears on sixty of them.
+
+156
+00:15:29,692 --> 00:15:37,399
+Now look only at those sixty bread bills: on forty-five of them, butter is there too.
+
+157
+00:15:37,399 --> 00:15:42,217
+So when bread is in the basket, butter usually follows.
+
+158
+00:15:42,217 --> 00:15:48,961
+Compare that with a random item, say shampoo, which appears with bread only rarely.
+
+159
+00:15:48,961 --> 00:15:53,778
+Bread and butter are associated; bread and shampoo are not.
+
+160
+00:15:53,778 --> 00:16:03,894
+That simple comparison, how often do they meet versus how often would they meet by luck, is the heart of association.
+
+161
+00:16:03,894 --> 00:16:09,675
+The famous methods later will count this carefully for millions of bills.
+
+162
+00:16:09,675 --> 00:16:19,309
+But the idea you need today fits in one line: things that keep appearing together are telling you a story.
+
+163
+00:16:19,309 --> 00:16:22,200
+Be careful with one trap here.
+
+164
+00:16:22,200 --> 00:16:27,980
+Two very popular items will meet often just because both are popular.
+
+165
+00:16:27,980 --> 00:16:33,279
+Association must beat that background luck before it deserves your trust.
+
+166
+00:16:33,279 --> 00:16:39,076
+Third unsupervised idea, and this one sounds scary, so we will make it friendly.
+
+167
+00:16:39,076 --> 00:16:48,185
+Real data often has far too many columns: a customer described by fifty numbers, a photo described by millions of tiny dots.
+
+168
+00:16:48,185 --> 00:16:54,396
+You cannot draw fifty columns on a screen, and you cannot see patterns in them.
+
+169
+00:16:54,396 --> 00:16:55,638
+So we squash.
+
+170
+00:16:55,638 --> 00:17:08,059
+We take the many columns and press them down into a simple map with just two directions, left-right and up-down, keeping as much of the original pattern as we can.
+
+171
+00:17:08,059 --> 00:17:16,340
+Think of compressing a big photo into a small file: some detail is lost, but you still recognise the picture.
+
+172
+00:17:16,340 --> 00:17:18,825
+Squashing data is the same spirit.
+
+173
+00:17:18,825 --> 00:17:27,520
+Similar customers should still sit near each other on the small map, just as they were similar in the big table.
+
+174
+00:17:27,520 --> 00:17:31,246
+A map of a city works the same way.
+
+175
+00:17:31,246 --> 00:17:40,769
+The real city has millions of details, but the map keeps the roads and landmarks, and that is enough to find your way.
+
+176
+00:17:40,769 --> 00:17:43,814
+Why bother squashing? Three honest reasons.
+
+177
+00:17:43,814 --> 00:17:55,995
+First, seeing: once data becomes a map, your eyes can spot groups, odd ones out, and patterns that no table would ever show you.
+
+178
+00:17:55,995 --> 00:18:07,668
+Second, cleaning: many columns are noise, repeated information, or near-duplicates, and squashing throws away much of that clutter while keeping the main story.
+
+179
+00:18:07,668 --> 00:18:16,296
+Third, speed: later methods work faster and sometimes better on a smaller, cleaner version of the data.
+
+180
+00:18:16,296 --> 00:18:25,431
+The famous squashing methods have names and mathematics, and they belong to a later phase of this course.
+
+181
+00:18:25,431 --> 00:18:36,089
+Today, remember only the intuition: many columns in, a map you can see out, with similar things still sitting close together.
+
+182
+00:18:36,089 --> 00:18:41,164
+If the map lies about closeness, the squashing has failed.
+
+183
+00:18:41,164 --> 00:18:45,732
+There is a price, and you should respect it.
+
+184
+00:18:45,732 --> 00:18:55,882
+Squashing always loses something, so a responsible practitioner checks what was lost before trusting the pretty map on the screen.
+
+185
+00:18:55,882 --> 00:19:01,297
+Now the honest limits, because unsupervised learning has a real weakness.
+
+186
+00:19:01,297 --> 00:19:07,204
+There is no answer key, which means there is also no score.
+
+187
+00:19:07,204 --> 00:19:13,111
+With supervised learning, we can count how often the machine is right.
+
+188
+00:19:13,111 --> 00:19:19,511
+With clustering, who says three groups is correct and four is wrong? Nobody.
+
+189
+00:19:19,511 --> 00:19:24,926
+Worse, the machine will always find groups, even in pure noise.
+
+190
+00:19:24,926 --> 00:19:34,279
+Feed it random dots with no pattern at all, and it will still draw piles and present them confidently.
+
+191
+00:19:34,279 --> 00:19:38,217
+Some groups it finds will be meaningless accidents.
+
+192
+00:19:38,217 --> 00:19:43,632
+So unsupervised results must be questioned: does this group make sense?
+
+193
+00:19:43,632 --> 00:19:48,554
+Does it stay stable? Does it help a real decision?
+
+194
+00:19:48,554 --> 00:19:53,969
+Discovery is powerful, but an unexamined discovery can be a mirage.
+
+195
+00:19:53,969 --> 00:19:58,892
+This is why experienced practitioners test groups on fresh data.
+
+196
+00:19:58,892 --> 00:20:02,830
+A real group reappears when new customers arrive.
+
+197
+00:20:02,830 --> 00:20:08,737
+A mirage dissolves, and that difference is worth checking every single time.
+
+198
+00:20:08,737 --> 00:20:15,864
+One more limit, and it surprises everyone: the machine finds groups, but it cannot name them.
+
+199
+00:20:15,864 --> 00:20:20,318
+It can tell you that these customers form a pile.
+
+200
+00:20:20,318 --> 00:20:23,882
+It cannot tell you they are bargain hunters.
+
+201
+00:20:23,882 --> 00:20:33,236
+That name came from a human who looked at the pile, saw frequent visits and low spending, and understood the story.
+
+202
+00:20:33,236 --> 00:20:38,136
+Change the columns you feed in, and the groups change too.
+
+203
+00:20:38,136 --> 00:20:46,153
+Feed in shoe size and favourite colour, and you will get piles that mean nothing for a shop.
+
+204
+00:20:46,153 --> 00:20:50,608
+The machine does not know which columns matter; you do.
+
+205
+00:20:50,608 --> 00:21:01,744
+So unsupervised learning is a partnership: the machine finds the structure, and the human judges whether the structure is real, meaningful, and worth acting on.
+
+206
+00:21:01,744 --> 00:21:06,198
+Never skip the human part. Naming is not decoration, either.
+
+207
+00:21:06,198 --> 00:21:14,216
+A good name like bargain hunters suggests an action, while a lazy name like group two suggests nothing.
+
+208
+00:21:14,216 --> 00:21:17,779
+Names turn mathematics into decisions people can discuss.
+
+209
+00:21:17,779 --> 00:21:22,188
+Let us close Part A with the balance sheet.
+
+210
+00:21:22,188 --> 00:21:32,474
+The good side: unsupervised learning works when labels do not exist, and labels are expensive, slow, or sometimes impossible to get.
+
+211
+00:21:32,474 --> 00:21:37,862
+It discovers audiences, habits, and patterns nobody thought to ask about.
+
+212
+00:21:37,862 --> 00:21:51,577
+The weak side: no score to trust, groups can be meaningless, the number of groups is a judgement call, and naming and using the groups is human work.
+
+213
+00:21:51,577 --> 00:21:57,945
+One line to carry forward: unsupervised learning finds structure without an answer key.
+
+214
+00:21:57,945 --> 00:22:07,741
+Pause and think once more: a music app groups songs by how they sound, with no genre labels at all.
+
+215
+00:22:07,741 --> 00:22:14,598
+Is that supervised or unsupervised, and why? Unsupervised, of course: no labels, just similarity.
+
+216
+00:22:14,598 --> 00:22:19,497
+Hold on to the basket picture as we move on.
+
+217
+00:22:19,497 --> 00:22:23,415
+Sorting without instructions is one way to learn.
+
+218
+00:22:23,415 --> 00:22:29,783
+Next comes learning without instructions too, but with a scorekeeper watching every move.
+
+219
+00:22:29,783 --> 00:22:34,681
+You are ready for a completely different way to learn.
+
+220
+00:22:34,681 --> 00:22:35,548
+Part B.
+
+221
+00:22:35,548 --> 00:22:41,181
+A completely different way to learn, and you have seen it since childhood.
+
+222
+00:22:41,181 --> 00:22:44,648
+How do you teach a dog to sit?
+
+223
+00:22:44,648 --> 00:22:48,115
+You do not hand the dog a textbook.
+
+224
+00:22:48,115 --> 00:22:52,881
+You do not show it a thousand labelled photos of sitting.
+
+225
+00:22:52,881 --> 00:22:58,515
+You wait, and when the dog sits, you give a treat and praise.
+
+226
+00:22:58,515 --> 00:23:03,715
+When it jumps on the sofa, no treat, maybe a firm no.
+
+227
+00:23:03,715 --> 00:23:08,915
+Slowly, the dog connects its actions with consequences, and its behaviour changes.
+
+228
+00:23:08,915 --> 00:23:12,815
+Good actions become more likely. Bad actions fade away.
+
+229
+00:23:12,815 --> 00:23:15,848
+That is the soul of reinforcement learning.
+
+230
+00:23:15,848 --> 00:23:19,315
+The learner is not told the right answer.
+
+231
+00:23:19,315 --> 00:23:23,215
+It tries things, receives rewards or penalties, and adjusts.
+
+232
+00:23:23,215 --> 00:23:28,849
+If Part A was sorting a basket, Part B is training through consequences.
+
+233
+00:23:28,849 --> 00:23:31,449
+Notice the timing, because it matters.
+
+234
+00:23:31,449 --> 00:23:37,516
+The treat arrives right after the action, so the connection is easy to learn.
+
+235
+00:23:37,516 --> 00:23:43,582
+Delay the treat by an hour, and even a clever dog learns almost nothing.
+
+236
+00:23:43,582 --> 00:23:46,995
+You have also lived this as a player.
+
+237
+00:23:46,995 --> 00:23:52,540
+Think of any video game you learned by playing. Nobody explained every rule.
+
+238
+00:23:52,540 --> 00:23:58,085
+You moved, you fell into a pit, you lost points, and you remembered.
+
+239
+00:23:58,085 --> 00:24:02,777
+You found a shortcut, gained points, and you remembered that too.
+
+240
+00:24:02,777 --> 00:24:09,176
+After many attempts, you played well, and you could not always explain how you knew.
+
+241
+00:24:09,176 --> 00:24:13,015
+Reinforcement learning is that process, given to a machine.
+
+242
+00:24:13,015 --> 00:24:21,546
+The machine plays, in a game or in the real world, and a score tells it how it is doing.
+
+243
+00:24:21,546 --> 00:24:27,517
+Its only goal is to collect as much total reward as possible over time.
+
+244
+00:24:27,517 --> 00:24:29,650
+Notice: no labels, no groups.
+
+245
+00:24:29,650 --> 00:24:33,916
+Just actions, consequences, and a score that slowly teaches behaviour.
+
+246
+00:24:33,916 --> 00:24:37,755
+Let us build this carefully on a tiny game.
+
+247
+00:24:37,755 --> 00:24:42,020
+Your score in a game is a beautifully honest teacher.
+
+248
+00:24:42,020 --> 00:24:50,978
+It does not flatter you, it does not explain itself, and yet round after round, it quietly reshapes how you play.
+
+249
+00:24:50,978 --> 00:24:56,250
+Here is our tiny game, small enough to hold in your head.
+
+250
+00:24:56,250 --> 00:24:59,765
+A grid of sixteen squares, four by four.
+
+251
+00:24:59,765 --> 00:25:03,280
+Our player starts at the bottom left corner.
+
+252
+00:25:03,280 --> 00:25:08,113
+The goal, marked with a star, sits at the top right.
+
+253
+00:25:08,113 --> 00:25:13,825
+Somewhere in the middle there is a pit: fall in, and it hurts.
+
+254
+00:25:13,825 --> 00:25:18,658
+Every move costs one point, because wandering should not be free.
+
+255
+00:25:18,658 --> 00:25:24,369
+Reaching the goal earns ten points. Falling in the pit loses ten points.
+
+256
+00:25:24,369 --> 00:25:29,202
+That is the entire game. No complicated rules, no hidden mathematics.
+
+257
+00:25:29,202 --> 00:25:31,399
+Watch the player on screen.
+
+258
+00:25:31,399 --> 00:25:36,671
+Our job today is not to solve this game with clever formulas.
+
+259
+00:25:36,671 --> 00:25:47,655
+Our job is to watch how a learner that knows nothing slowly becomes a player that knows the way, using nothing but rewards and penalties.
+
+260
+00:25:47,655 --> 00:25:51,170
+Small games like this are how researchers think.
+
+261
+00:25:51,170 --> 00:26:01,715
+If an idea cannot be explained on a sixteen square grid, it probably is not understood well enough to trust in the real world.
+
+262
+00:26:01,715 --> 00:26:09,438
+Now we name the pieces, one at a time, because reinforcement learning has its own small vocabulary.
+
+263
+00:26:09,438 --> 00:26:15,799
+First: the agent. The agent is the learner, the one who acts and improves.
+
+264
+00:26:15,799 --> 00:26:21,251
+In our game, the agent is the little player on the grid.
+
+265
+00:26:21,251 --> 00:26:25,340
+In the dog story, the agent is the dog.
+
+266
+00:26:25,340 --> 00:26:30,792
+In a robot, the agent is the robot's brain. Second: the environment.
+
+267
+00:26:30,792 --> 00:26:40,788
+The environment is everything the agent lives inside and interacts with: the grid, the pit, the goal, the rules of the game.
+
+268
+00:26:40,788 --> 00:26:46,240
+For the dog, the environment is you, the room, and the treats.
+
+269
+00:26:46,240 --> 00:26:51,237
+The agent acts on the environment, and the environment answers back.
+
+270
+00:26:51,237 --> 00:26:57,598
+That conversation, action and answer, action and answer, is the whole of reinforcement learning.
+
+271
+00:26:57,598 --> 00:27:02,141
+The boundary between agent and environment is a design choice.
+
+272
+00:27:02,141 --> 00:27:05,322
+Everything the agent controls is the agent.
+
+273
+00:27:05,322 --> 00:27:11,228
+Everything that answers back, including the scorekeeper, belongs to the environment around it.
+
+274
+00:27:11,228 --> 00:27:12,959
+Third piece: the state.
+
+275
+00:27:12,959 --> 00:27:21,181
+The state is the situation the agent finds itself in right now, described in whatever way matters for deciding.
+
+276
+00:27:21,181 --> 00:27:27,672
+In our grid game, the state is simply which square the player is standing on.
+
+277
+00:27:27,672 --> 00:27:31,567
+Standing next to the pit is a dangerous state.
+
+278
+00:27:31,567 --> 00:27:35,461
+Standing next to the goal is a promising state.
+
+279
+00:27:35,461 --> 00:27:41,952
+For the dog, the state might be: owner holding a treat, looking at me, waiting.
+
+280
+00:27:41,952 --> 00:27:47,578
+For a chess player, the state is the position of all the pieces.
+
+281
+00:27:47,578 --> 00:27:55,367
+The state is the agent's answer to the question: where am I, and what is happening around me?
+
+282
+00:27:55,367 --> 00:28:03,157
+Without knowing the state, the agent cannot choose wisely, because the best move depends entirely on the situation.
+
+283
+00:28:03,157 --> 00:28:08,782
+A good state description includes everything needed for the decision and nothing useless.
+
+284
+00:28:08,782 --> 00:28:12,244
+Too little information, and the agent is blind.
+
+285
+00:28:12,244 --> 00:28:15,706
+Too much, and it drowns in irrelevant detail.
+
+286
+00:28:15,706 --> 00:28:17,443
+Fourth piece: the action.
+
+287
+00:28:17,443 --> 00:28:22,653
+An action is one choice the agent can make in a state.
+
+288
+00:28:22,653 --> 00:28:30,035
+In our grid, the actions are beautifully simple: move up, move down, move left, or move right.
+
+289
+00:28:30,035 --> 00:28:33,074
+Four possible actions in almost every square.
+
+290
+00:28:33,074 --> 00:28:37,850
+For the dog, actions are sit, jump, bark, or run away.
+
+291
+00:28:37,850 --> 00:28:45,232
+For a robot arm, actions might be move a little left, open the gripper, or close it.
+
+292
+00:28:45,232 --> 00:28:49,140
+Notice how the state and the action fit together.
+
+293
+00:28:49,140 --> 00:28:54,784
+The state says where you are. The action says what you try next.
+
+294
+00:28:54,784 --> 00:29:03,902
+And here is the important part: at the beginning, the agent has no idea which action is good in which state.
+
+295
+00:29:03,902 --> 00:29:10,415
+It must discover that by trying, which is exactly what the reward will teach it.
+
+296
+00:29:10,415 --> 00:29:18,665
+Actions can be simple choices, like our four directions, or smooth movements, like turning a steering wheel a little.
+
+297
+00:29:18,665 --> 00:29:23,007
+The idea is identical: choose, act, and face the consequence.
+
+298
+00:29:23,007 --> 00:29:27,456
+Fifth piece, the teacher of this whole story: the reward.
+
+299
+00:29:27,456 --> 00:29:31,906
+After each action, the environment gives the agent a number.
+
+300
+00:29:31,906 --> 00:29:36,800
+A positive number means: that was good, do more of that.
+
+301
+00:29:36,800 --> 00:29:41,694
+A negative number, a penalty, means: that was bad, avoid it.
+
+302
+00:29:41,694 --> 00:29:44,808
+In our game the numbers are simple.
+
+303
+00:29:44,808 --> 00:29:50,592
+Every step costs one point, so the score ticks down as you wander.
+
+304
+00:29:50,592 --> 00:29:56,821
+Reaching the goal gives ten points. Falling in the pit takes away ten points.
+
+305
+00:29:56,821 --> 00:30:02,605
+The agent's goal is to finish with the highest total score it can.
+
+306
+00:30:02,605 --> 00:30:09,278
+Notice what the reward does not do: it never says what the correct move was.
+
+307
+00:30:09,278 --> 00:30:11,503
+It only grades the consequence.
+
+308
+00:30:11,503 --> 00:30:16,397
+The agent must work out the rest by itself, through experience.
+
+309
+00:30:16,397 --> 00:30:19,511
+Designing these numbers is real engineering work.
+
+310
+00:30:19,511 --> 00:30:24,405
+Make the step cost too high and the agent becomes lazy.
+
+311
+00:30:24,405 --> 00:30:29,744
+Make the pit penalty too small and it stops fearing the pit.
+
+312
+00:30:29,744 --> 00:30:36,217
+Time to watch learning happen, round by round, counting the score by hand.
+
+313
+00:30:36,217 --> 00:30:41,694
+Round one: the agent knows nothing, so it moves almost randomly.
+
+314
+00:30:41,694 --> 00:30:47,669
+Left, up, right, down, wandering around the grid like a lost tourist.
+
+315
+00:30:47,669 --> 00:30:53,643
+Watch the score: every step costs one point, so it keeps sinking.
+
+316
+00:30:53,643 --> 00:30:59,618
+After fourteen wandering steps, it blunders into the pit. Minus ten more.
+
+317
+00:30:59,618 --> 00:31:02,606
+The round ends there, in failure.
+
+318
+00:31:02,606 --> 00:31:10,074
+Total score: minus fourteen for the steps, minus ten for the pit, equals minus twenty-four.
+
+319
+00:31:10,074 --> 00:31:14,057
+A terrible round. But it is not wasted.
+
+320
+00:31:14,057 --> 00:31:22,024
+The agent has learned something real: that square, the pit, is dangerous, and wandering is expensive.
+
+321
+00:31:22,024 --> 00:31:27,003
+Experience, even painful experience, is the textbook of reinforcement learning.
+
+322
+00:31:27,003 --> 00:31:31,484
+Every beginner at any game has lived round one.
+
+323
+00:31:31,484 --> 00:31:41,940
+The wandering, the sudden disaster, the terrible score: that is not failure of character, it is the tuition every learner pays.
+
+324
+00:31:41,940 --> 00:31:47,835
+Round two. The agent remembers the pit and gives it a wide berth.
+
+325
+00:31:47,835 --> 00:31:57,358
+It still does not know the best path, so it takes a long, safe route around the edges of the grid.
+
+326
+00:31:57,358 --> 00:32:02,799
+Eleven steps this time, no pit, and finally it reaches the star.
+
+327
+00:32:02,799 --> 00:32:10,055
+Let us count: minus eleven for the steps, plus ten for the goal, equals minus one.
+
+328
+00:32:10,055 --> 00:32:16,857
+Still slightly negative, but compare it with round one: minus twenty-four has become minus one.
+
+329
+00:32:16,857 --> 00:32:20,031
+That is learning, visible in one number.
+
+330
+00:32:20,031 --> 00:32:29,554
+The agent's behaviour changed because the rewards taught it: avoid the pit, head for the goal, and do not wander forever.
+
+331
+00:32:29,554 --> 00:32:35,902
+Nobody programmed the route. Nobody showed the answer. The score alone shaped the behaviour.
+
+332
+00:32:35,902 --> 00:32:39,077
+Notice the agent did not become perfect.
+
+333
+00:32:39,077 --> 00:32:42,704
+It became less bad, in a measurable way.
+
+334
+00:32:42,704 --> 00:32:49,053
+Reinforcement learning usually improves in these small, honest steps rather than one magical leap.
+
+335
+00:32:49,053 --> 00:32:55,514
+Round three, and more rounds after it. The agent keeps trying small variations.
+
+336
+00:32:55,514 --> 00:32:59,988
+A shorter route here, one less wasted step there.
+
+337
+00:32:59,988 --> 00:33:05,952
+Each round, the score tells it whether the variation helped or hurt.
+
+338
+00:33:05,952 --> 00:33:14,898
+Slowly the path straightens into the best route: six steps, straight to the goal, no detours, no pit.
+
+339
+00:33:14,898 --> 00:33:22,354
+Count it: minus six for the steps, plus ten for the goal, equals plus four.
+
+340
+00:33:22,354 --> 00:33:26,827
+From minus twenty-four, to minus one, to plus four.
+
+341
+00:33:26,827 --> 00:33:29,809
+Watch the bars on screen grow.
+
+342
+00:33:29,809 --> 00:33:34,283
+That rising score is the signature of reinforcement learning.
+
+343
+00:33:34,283 --> 00:33:37,762
+The agent was never told the path.
+
+344
+00:33:37,762 --> 00:33:44,720
+It discovered the path by acting, suffering penalties, collecting rewards, and remembering what worked.
+
+345
+00:33:44,720 --> 00:33:47,702
+Trial, consequence, adjustment, repeated many times.
+
+346
+00:33:47,702 --> 00:33:56,649
+If we ran a hundred more rounds, the score would settle near the best possible, with occasional experiments.
+
+347
+00:33:56,649 --> 00:34:02,613
+That settling, from chaos to habit, is the learning curve made visible.
+
+348
+00:34:02,613 --> 00:34:07,244
+What exactly has the agent learned, after all these rounds?
+
+349
+00:34:07,244 --> 00:34:14,191
+It has learned a habit, and the technical word for that habit is a policy.
+
+350
+00:34:14,191 --> 00:34:21,138
+A policy is simply the agent's rule of behaviour: in this state, take this action.
+
+351
+00:34:21,138 --> 00:34:27,621
+Standing here, go up. Standing there, go right. Near the pit, never step left.
+
+352
+00:34:27,621 --> 00:34:38,736
+Think of your own habits in a game you have mastered: you do not calculate, you just know what to do in each situation.
+
+353
+00:34:38,736 --> 00:34:41,051
+That knowing is a policy.
+
+354
+00:34:41,051 --> 00:34:48,461
+Reinforcement learning, in one sentence, is the search for a good policy through rewards and penalties.
+
+355
+00:34:48,461 --> 00:34:54,481
+And notice, the policy is learned for states the agent has actually visited.
+
+356
+00:34:54,481 --> 00:35:00,965
+New situations still require judgement, and sometimes fresh exploration. You already own policies everywhere.
+
+357
+00:35:00,965 --> 00:35:12,079
+Your route to college, your morning routine, your exam strategy: each is a learned rule connecting situations to actions, refined by consequences over time.
+
+358
+00:35:12,079 --> 00:35:17,603
+That word, exploration, leads to the most famous tension in reinforcement learning.
+
+359
+00:35:17,603 --> 00:35:22,206
+Imagine your favourite restaurant. You know the food is good.
+
+360
+00:35:22,206 --> 00:35:28,189
+Going there is safe and satisfying: that is exploiting what you already know.
+
+361
+00:35:28,189 --> 00:35:34,173
+But there is a new restaurant across the street. It might be worse.
+
+362
+00:35:34,173 --> 00:35:40,157
+It might be the best food in the city. Trying it is exploring.
+
+363
+00:35:40,157 --> 00:35:44,299
+If you always exploit, you never discover anything better.
+
+364
+00:35:44,299 --> 00:35:52,124
+If you always explore, you eat a lot of bad meals and never enjoy the best one.
+
+365
+00:35:52,124 --> 00:35:57,648
+Every reinforcement learning agent faces this exact trade-off, called explore versus exploit.
+
+366
+00:35:57,648 --> 00:36:06,853
+Good agents explore a lot early, when they know little, and exploit more later, when their knowledge is worth trusting.
+
+367
+00:36:06,853 --> 00:36:09,615
+Life is full of this tension.
+
+368
+00:36:09,615 --> 00:36:21,122
+The known job versus the risky startup, the familiar syllabus versus the new skill: every serious decision balances exploiting the known against exploring the unknown.
+
+369
+00:36:21,122 --> 00:36:24,462
+Watch the trade-off inside our grid game.
+
+370
+00:36:24,462 --> 00:36:29,233
+The agent knows a safe path that scores plus four.
+
+371
+00:36:29,233 --> 00:36:34,004
+Exploit, and it collects plus four every round, forever, safely.
+
+372
+00:36:34,004 --> 00:36:44,977
+But maybe there is a shortcut it has never tried, a path of five steps, or a bonus square hiding in a corner.
+
+373
+00:36:44,977 --> 00:36:48,794
+It will never find out by playing safe.
+
+374
+00:36:48,794 --> 00:36:57,859
+So sometimes the agent deliberately tries an uncertain move, accepting a possibly worse score today in exchange for information.
+
+375
+00:36:57,859 --> 00:37:02,153
+That information might pay for itself many times over.
+
+376
+00:37:02,153 --> 00:37:08,833
+Pause and think: a student who only revises chapters they already know is exploiting.
+
+377
+00:37:08,833 --> 00:37:13,604
+A student who attempts a hard new chapter is exploring.
+
+378
+00:37:13,604 --> 00:37:17,420
+Which student grows faster over a whole year?
+
+379
+00:37:17,420 --> 00:37:22,669
+The wise one mixes both, and so does a wise agent.
+
+380
+00:37:22,669 --> 00:37:25,531
+The balance also changes with time.
+
+381
+00:37:25,531 --> 00:37:30,302
+Early in learning, exploration is cheap and information is precious.
+
+382
+00:37:30,302 --> 00:37:37,459
+Late in learning, the same experiment costs more and teaches less, so exploitation should grow.
+
+383
+00:37:37,459 --> 00:37:41,574
+Now the deepest difficulty in reinforcement learning: delayed reward.
+
+384
+00:37:41,574 --> 00:37:44,775
+In our tiny game, feedback was quick.
+
+385
+00:37:44,775 --> 00:37:52,090
+In chess, you might make a brilliant move now, and the win arrives thirty moves later.
+
+386
+00:37:52,090 --> 00:37:55,748
+Which of those thirty moves deserved the credit?
+
+387
+00:37:55,748 --> 00:38:00,321
+The quiet move that set the trap? The final checkmate?
+
+388
+00:38:00,321 --> 00:38:10,837
+This problem even has a name: credit assignment, which means working out which earlier actions deserve praise or blame for a later result.
+
+389
+00:38:10,837 --> 00:38:18,153
+Think of studying: you study in October, and the reward, a good result, arrives in December.
+
+390
+00:38:18,153 --> 00:38:21,354
+Connecting the two takes patience and memory.
+
+391
+00:38:21,354 --> 00:38:32,784
+Reinforcement learning agents face the same puzzle, and much of the cleverness in this field is about giving credit fairly across long stretches of actions.
+
+392
+00:38:32,784 --> 00:38:35,985
+Parents and teachers know this problem intimately.
+
+393
+00:38:35,985 --> 00:38:46,502
+Praise given too late teaches little, which is why good feedback, for humans and machines alike, arrives close to the action it judges.
+
+394
+00:38:46,502 --> 00:38:50,778
+Where does this actually work in the real world?
+
+395
+00:38:50,778 --> 00:39:02,657
+Game playing is the famous success: agents that played millions of games against themselves and reached superhuman skill, learning purely from win and loss rewards.
+
+396
+00:39:02,657 --> 00:39:12,160
+Robot arms learn to grasp objects by trying, dropping, adjusting, and trying again, with a reward for a successful grip.
+
+397
+00:39:12,160 --> 00:39:24,514
+Recommendation systems sometimes use a light form of it: show a video, watch whether you stay or skip, and treat your attention as a small reward.
+
+398
+00:39:24,514 --> 00:39:26,415
+Notice the common thread.
+
+399
+00:39:26,415 --> 00:39:34,968
+In each case, nobody could write down the perfect behaviour in advance, and labelled examples were not enough.
+
+400
+00:39:34,968 --> 00:39:40,195
+But a score could be defined, and the agent could practise.
+
+401
+00:39:40,195 --> 00:39:45,421
+Where practice is cheap and scoring is clear, reinforcement learning shines.
+
+402
+00:39:45,421 --> 00:39:48,272
+The pattern to notice is practice.
+
+403
+00:39:48,272 --> 00:39:55,400
+Where an agent can practise safely and cheaply, millions of times, reinforcement learning becomes powerful.
+
+404
+00:39:55,400 --> 00:40:00,627
+Where every mistake is expensive, we must be far more careful.
+
+405
+00:40:00,627 --> 00:40:06,030
+Clear up the most common confusion now: a reward is not a label.
+
+406
+00:40:06,030 --> 00:40:14,342
+In supervised learning, the label tells the machine the correct answer: this photo is a cat, this student was placed.
+
+407
+00:40:14,342 --> 00:40:17,667
+The machine compares its guess with the truth.
+
+408
+00:40:17,667 --> 00:40:20,992
+In reinforcement learning, nobody reveals the correct move.
+
+409
+00:40:20,992 --> 00:40:27,227
+The reward only says how the consequence turned out: good, bad, or somewhere in between.
+
+410
+00:40:27,227 --> 00:40:34,293
+The agent must figure out for itself which action caused it, and what to do next time.
+
+411
+00:40:34,293 --> 00:40:43,437
+It is the difference between a teacher who shows you the answer key and a coach who only tells you the score.
+
+412
+00:40:43,437 --> 00:40:46,346
+Both teach, but they teach very differently.
+
+413
+00:40:46,346 --> 00:40:50,918
+If you remember one distinction from Part B, remember that one.
+
+414
+00:40:50,918 --> 00:40:57,984
+A coach who only shows the score still teaches, but the student must do the detective work.
+
+415
+00:40:57,984 --> 00:41:04,634
+That detective work, connecting actions to outcomes, is exactly what the agent is learning to do.
+
+416
+00:41:04,634 --> 00:41:07,491
+The balance sheet for reinforcement learning.
+
+417
+00:41:07,491 --> 00:41:17,968
+The good side: it learns behaviour, not just predictions, in situations where the right action is unknown but success can be scored.
+
+418
+00:41:17,968 --> 00:41:23,683
+It improves with experience and can discover strategies humans never thought of.
+
+419
+00:41:23,683 --> 00:41:37,493
+The weak side: it can need enormous amounts of practice, millions of rounds, which is fine in a game and dangerous with a real robot or a real car.
+
+420
+00:41:37,493 --> 00:41:47,494
+And designing the reward is delicate: reward the wrong thing, and the agent will cleverly do the wrong thing, very well.
+
+421
+00:41:47,494 --> 00:41:53,685
+One line to carry forward: reinforcement learning improves behaviour through rewards and penalties.
+
+422
+00:41:53,685 --> 00:42:01,304
+Pause and think: a dog, a game player, and a robot arm walk into this lecture.
+
+423
+00:42:01,304 --> 00:42:06,067
+Keep the little grid game in mind as we finish.
+
+424
+00:42:06,067 --> 00:42:15,115
+Sixteen squares, one pit, one star, and a score: that tiny world contains the entire logic of reinforcement learning.
+
+425
+00:42:15,115 --> 00:42:20,829
+What do all three share? Actions, consequences, and learning from the score.
+
+426
+00:42:20,829 --> 00:42:29,571
+Part C: all three types side by side, so the map in your head becomes one clean picture.
+
+427
+00:42:29,571 --> 00:42:37,341
+Supervised learning, from Day 3, in one line: learn from labelled examples to predict the answer.
+
+428
+00:42:37,341 --> 00:42:44,139
+Unsupervised learning: no labels, find the hidden structure, the groups, the pairs, the map.
+
+429
+00:42:44,139 --> 00:42:50,938
+Reinforcement learning: no labels either, but learn behaviour from rewards and penalties over time.
+
+430
+00:42:50,938 --> 00:42:55,309
+Look at the table on screen. What goes in?
+
+431
+00:42:55,309 --> 00:43:01,136
+Labelled examples, unlabelled data, or actions in an environment. What comes out?
+
+432
+00:43:01,136 --> 00:43:07,449
+A prediction, a discovered structure, or a policy, a habit of behaving well.
+
+433
+00:43:07,449 --> 00:43:10,849
+And where does the feedback come from?
+
+434
+00:43:10,849 --> 00:43:15,219
+The answer key, the data itself, or the score.
+
+435
+00:43:15,219 --> 00:43:18,618
+Three types, three different sources of learning.
+
+436
+00:43:18,618 --> 00:43:22,503
+That table is worth copying into your notebook.
+
+437
+00:43:22,503 --> 00:43:28,331
+If the table feels simple, that is because the ideas are simple.
+
+438
+00:43:28,331 --> 00:43:37,072
+Most confusion in machine learning comes from mixing these three up, not from any deep mathematics hiding underneath.
+
+439
+00:43:37,072 --> 00:43:39,673
+Now classify with me, live.
+
+440
+00:43:39,673 --> 00:43:51,636
+Scenario one: a bank has ten years of loan records, each marked repaid or defaulted, and wants to predict risk for new applicants.
+
+441
+00:43:51,636 --> 00:43:55,277
+Labels exist, prediction is the goal: supervised.
+
+442
+00:43:55,277 --> 00:44:06,720
+Scenario two: a shopping mall has records of thousands of visitors but no categories, and wants to discover natural types of shoppers.
+
+443
+00:44:06,720 --> 00:44:10,881
+No labels, structure is the goal: unsupervised clustering.
+
+444
+00:44:10,881 --> 00:44:20,244
+Scenario three: a delivery robot learns routes in a warehouse, rewarded for fast deliveries and penalised for collisions.
+
+445
+00:44:20,244 --> 00:44:23,365
+Actions, consequences, a score: reinforcement learning.
+
+446
+00:44:23,365 --> 00:44:28,046
+Notice the deciding questions were never about the industry.
+
+447
+00:44:28,046 --> 00:44:32,207
+They were about the data and the feedback.
+
+448
+00:44:32,207 --> 00:44:37,928
+Labels and prediction, structure without labels, or behaviour shaped by rewards.
+
+449
+00:44:37,928 --> 00:44:45,210
+Answer those, and the type chooses itself. Try reversing each scenario in your head.
+
+450
+00:44:45,210 --> 00:44:50,412
+Give the mall labelled shopper types, and clustering becomes classification.
+
+451
+00:44:50,412 --> 00:44:57,174
+The data you have, not the building you are in, decides the type.
+
+452
+00:44:57,174 --> 00:44:59,822
+Three more, a little trickier.
+
+453
+00:44:59,822 --> 00:45:12,532
+Scenario four: a music app groups millions of songs by sound, so listeners can discover similar songs, with no genre labels used at all.
+
+454
+00:45:12,532 --> 00:45:14,650
+Unsupervised: similarity groups, discovered.
+
+455
+00:45:14,650 --> 00:45:22,594
+Scenario five: an email system learns from messages users marked as spam or not spam.
+
+456
+00:45:22,594 --> 00:45:29,479
+Those marks are labels, so this is supervised, even though it feels automatic.
+
+457
+00:45:29,479 --> 00:45:40,601
+Scenario six: a game character that gets points for collecting coins and loses points for falling, improving over thousands of games.
+
+458
+00:45:40,601 --> 00:45:46,956
+Reinforcement learning, clearly. Here is your decision flow, three questions in order.
+
+459
+00:45:46,956 --> 00:45:51,723
+Do labelled examples exist and must I predict? Supervised.
+
+460
+00:45:51,723 --> 00:45:57,019
+Is there no label, but hidden structure to discover? Unsupervised.
+
+461
+00:45:57,019 --> 00:46:02,844
+Must an agent learn behaviour from a score over time? Reinforcement.
+
+462
+00:46:02,844 --> 00:46:07,081
+Keep that order, and scenarios stop being scary.
+
+463
+00:46:07,081 --> 00:46:11,848
+These six scenarios cover a surprising amount of industry.
+
+464
+00:46:11,848 --> 00:46:20,321
+Banks, hospitals, shops, robots, and games all reduce, in the end, to labels, structure, or scores.
+
+465
+00:46:20,321 --> 00:46:22,969
+Learn to see that reduction.
+
+466
+00:46:22,969 --> 00:46:26,698
+Three confusions to bury before the quiz.
+
+467
+00:46:26,698 --> 00:46:33,624
+Confusion one: unsupervised means the machine learns nothing, because nobody teaches it. Wrong.
+
+468
+00:46:33,624 --> 00:46:41,615
+It learns structure; the teaching signal comes from the data itself, from similarity and patterns.
+
+469
+00:46:41,615 --> 00:46:46,942
+Confusion two: clustering is just classification with extra steps. Wrong.
+
+470
+00:46:46,942 --> 00:46:51,204
+Classification uses labels and predicts a known category.
+
+471
+00:46:51,204 --> 00:46:54,933
+Clustering invents the categories from unlabelled data.
+
+472
+00:46:54,933 --> 00:47:00,793
+Confusion three: reinforcement learning is supervised learning because rewards are labels.
+
+473
+00:47:00,793 --> 00:47:09,317
+Wrong, as we saw: a label reveals the correct answer, a reward only grades the consequence.
+
+474
+00:47:09,317 --> 00:47:17,308
+If you can explain these three distinctions to a friend without notes, you understand today.
+
+475
+00:47:17,308 --> 00:47:24,766
+And explaining to a friend, honestly, is the best test of learning there is.
+
+476
+00:47:24,766 --> 00:47:30,093
+Say these distinctions out loud once, in your own words.
+
+477
+00:47:30,093 --> 00:47:39,682
+Teaching an idea, even to an empty room, exposes the gaps that silent reading politely hides from you.
+
+478
+00:47:39,682 --> 00:47:46,253
+Quiz time. Three questions, think before the answers arrive in a moment. Question one.
+
+479
+00:47:46,253 --> 00:47:56,110
+A hospital has records of fifty thousand patients: age, symptoms, test results, but no diagnosis column is given to the machine.
+
+480
+00:47:56,110 --> 00:48:04,089
+The hospital asks the machine to find natural groups of similar patients, to plan wards and staff.
+
+481
+00:48:04,089 --> 00:48:08,783
+Which type of learning is this: supervised, unsupervised, or reinforcement?
+
+482
+00:48:08,783 --> 00:48:13,946
+And which idea from today is being used? Do not rush.
+
+483
+00:48:13,946 --> 00:48:17,700
+Ask yourself the deciding questions. Are there labels?
+
+484
+00:48:17,700 --> 00:48:20,986
+Is the goal prediction, discovery, or behaviour?
+
+485
+00:48:20,986 --> 00:48:28,026
+Picture the dots, and picture what the machine is being asked to do with them.
+
+486
+00:48:28,026 --> 00:48:34,597
+Hold your answer, with your reason, because the reason matters more than the word.
+
+487
+00:48:34,597 --> 00:48:36,944
+One hint before you decide.
+
+488
+00:48:36,944 --> 00:48:42,576
+The hospital is not asking who will recover and who will not.
+
+489
+00:48:42,576 --> 00:48:48,678
+It is asking which patients resemble each other. That wording is the clue.
+
+490
+00:48:48,678 --> 00:48:54,974
+Question two. A small robot vacuum cleaner is learning to clean a room.
+
+491
+00:48:54,974 --> 00:49:08,535
+It earns points for every patch of floor it cleans, loses points when it bumps into furniture, and loses more when its battery dies far from the charger.
+
+492
+00:49:08,535 --> 00:49:13,378
+Over hundreds of runs, it cleans faster and bumps less.
+
+493
+00:49:13,378 --> 00:49:16,284
+Which type of learning is this?
+
+494
+00:49:16,284 --> 00:49:22,095
+And name the agent, the environment, and the reward in this story.
+
+495
+00:49:22,095 --> 00:49:30,813
+Also think: is the robot exploring, exploiting, or both, when it tries a corner it has never visited?
+
+496
+00:49:30,813 --> 00:49:32,266
+Take your time.
+
+497
+00:49:32,266 --> 00:49:40,015
+The vocabulary from Part B was built exactly for stories like this one, so use it.
+
+498
+00:49:40,015 --> 00:49:46,311
+Agent, environment, state, action, reward, policy: see how many you can point to.
+
+499
+00:49:46,311 --> 00:49:51,154
+Another hint: nobody is showing the robot the correct route.
+
+500
+00:49:51,154 --> 00:49:56,966
+The room itself, through points and penalties, is doing all the teaching.
+
+501
+00:49:56,966 --> 00:50:00,356
+Ask yourself what we called that arrangement.
+
+502
+00:50:00,356 --> 00:50:02,717
+Question three, the subtle one.
+
+503
+00:50:02,717 --> 00:50:14,523
+An online shop notices that customers who buy running shoes often buy sports socks in the same order, and it starts suggesting socks at checkout.
+
+504
+00:50:14,523 --> 00:50:20,663
+Nobody labelled these pairs; the pattern was counted from thousands of past orders.
+
+505
+00:50:20,663 --> 00:50:27,746
+Which type of learning found this pattern, and which idea from Part A is it?
+
+506
+00:50:27,746 --> 00:50:36,719
+Then the twist: the same shop also predicts, from labelled past data, whether a customer will return an item.
+
+507
+00:50:36,719 --> 00:50:43,331
+Which type is that second system? Two systems, one shop, possibly two different types.
+
+508
+00:50:43,331 --> 00:50:50,887
+Decide each one separately, using the deciding questions: labels or no labels, prediction, discovery, or behaviour?
+
+509
+00:50:50,887 --> 00:50:54,665
+When you are ready, the answers are next.
+
+510
+00:50:54,665 --> 00:50:59,859
+And notice the shop is not choosing between the two systems.
+
+511
+00:50:59,859 --> 00:51:09,304
+Real products happily run several types of learning side by side, each answering a different question about the same customers.
+
+512
+00:51:09,305 --> 00:51:12,803
+Answers. Question one: unsupervised learning, specifically clustering.
+
+513
+00:51:12,803 --> 00:51:22,300
+No diagnosis labels were given, and the goal was discovering groups of similar patients, exactly like our customer dots.
+
+514
+00:51:22,300 --> 00:51:24,299
+Question two: reinforcement learning.
+
+515
+00:51:24,299 --> 00:51:40,293
+The agent is the vacuum robot, the environment is the room with its furniture and charger, and the reward is points for cleaned floor minus penalties for bumps and a dead battery.
+
+516
+00:51:40,293 --> 00:51:46,291
+Trying a new corner is exploring; repeating its best route is exploiting.
+
+517
+00:51:46,291 --> 00:51:54,288
+Question three: the shoe and sock pattern is unsupervised association, things appearing together, counted from orders.
+
+518
+00:51:54,288 --> 00:52:02,285
+The returns prediction uses labelled past data to predict an answer, so that one is supervised.
+
+519
+00:52:02,285 --> 00:52:09,782
+If you reasoned your way to those answers, even slowly, today has done its job.
+
+520
+00:52:09,782 --> 00:52:16,779
+If one answer surprised you, revisit that part of the lecture with fresh eyes.
+
+521
+00:52:16,779 --> 00:52:24,277
+Surprise is a precise pointer to the exact idea that still needs one more pass.
+
+522
+00:52:24,277 --> 00:52:31,151
+Let us gather the whole day into one summary you can revise from.
+
+523
+00:52:31,151 --> 00:52:46,486
+Unsupervised learning discovers structure without labels: clustering finds natural groups by similarity, association finds things that appear together, and squashing many columns into a map lets us see patterns.
+
+524
+00:52:46,486 --> 00:52:53,889
+Its weakness: no score, possibly meaningless groups, and humans must name and judge them.
+
+525
+00:52:53,889 --> 00:53:07,637
+Reinforcement learning improves behaviour through rewards and penalties: an agent acts in an environment, in a state, choosing actions, collecting rewards, and slowly learning a policy.
+
+526
+00:53:07,637 --> 00:53:15,040
+Its tensions: exploring versus exploiting, and delayed rewards that make credit hard to assign.
+
+527
+00:53:15,040 --> 00:53:20,856
+And supervised learning stands beside them: labelled examples in, predictions out.
+
+528
+00:53:20,856 --> 00:53:24,029
+Three types, three sources of feedback.
+
+529
+00:53:24,029 --> 00:53:31,961
+That is the complete map of how machines learn, at the level you need today.
+
+530
+00:53:31,961 --> 00:53:37,249
+Copy that summary into your notebook in your own handwriting.
+
+531
+00:53:37,249 --> 00:53:47,296
+The physical act of writing it, slowly, will do more for your memory than screenshotting this slide ever could.
+
+532
+00:53:47,296 --> 00:53:54,717
+Thirty-second recap. Unsupervised: no labels, find the groups and patterns hiding in the data.
+
+533
+00:53:54,717 --> 00:53:59,488
+Clustering groups by similarity; association finds things bought together.
+
+534
+00:53:59,488 --> 00:54:07,440
+Reinforcement: an agent acts, earns rewards or penalties, and learns a better policy over time.
+
+535
+00:54:07,440 --> 00:54:14,331
+Explore sometimes, exploit what works, and remember, a reward is not a label.
+
+536
+00:54:14,331 --> 00:54:19,632
+No answer key in either type, yet both truly learn.
+
+537
+00:54:19,632 --> 00:54:28,562
+Your assignment today takes twenty to twenty-five minutes, needs no code, and lives in the assignment file with this video.
+
+538
+00:54:28,562 --> 00:54:34,813
+You will group a small set of customers by eye and defend your groups.
+
+539
+00:54:34,813 --> 00:54:41,511
+You will count a tiny set of shopping bills and find which items are associated.
+
+540
+00:54:41,511 --> 00:54:50,887
+You will walk our grid game for a few rounds, counting scores by hand, and decide when the agent should explore.
+
+541
+00:54:50,887 --> 00:54:56,692
+And you will classify six real scenarios into the three types, with reasons.
+
+542
+00:54:56,692 --> 00:55:00,710
+Do it on paper, honestly, before checking the solutions.
+
+543
+00:55:00,710 --> 00:55:08,300
+These judgement calls are the real skill; the algorithms in later phases are machinery that serves them.
+
+544
+00:55:08,300 --> 00:55:14,998
+Twenty honest minutes on paper will fix today's ideas far better than rewatching this lecture.
+
+545
+00:55:14,998 --> 00:55:19,016
+And if a question feels ambiguous, write down why.
+
+546
+00:55:19,016 --> 00:55:28,393
+Noticing that a scenario could be framed two ways is not weakness; it is exactly the judgement this course is building.
+
+547
+00:55:28,393 --> 00:55:30,408
+That closes Day 4.
+
+548
+00:55:30,408 --> 00:55:35,949
+You came in knowing how machines learn from an answer key.
+
+549
+00:55:35,949 --> 00:55:47,031
+You leave knowing how they learn without one: by discovering structure hiding in data, and by improving behaviour through rewards and penalties.
+
+550
+00:55:47,031 --> 00:55:54,587
+Keep the deciding questions in your pocket: labels or no labels, prediction, discovery, or behaviour?
+
+551
+00:55:54,587 --> 00:56:04,158
+Tomorrow, Day 5, we ask two completely different questions: when does a model learn, and what does it remember?
+
+552
+00:56:04,158 --> 00:56:08,692
+Batch versus online learning, and instance-based versus model-based learning.
+
+553
+00:56:08,692 --> 00:56:15,745
+Bring your notebook, bring your questions, and I will see you on Day 5.
+
+554
+00:56:15,745 --> 00:56:27,331
+You are building the map before the machinery, and that order, judgement first and algorithms second, is exactly how strong practitioners are made.
+
+555
+00:56:27,331 --> 00:56:34,383
+One last thought before you go. You now know all three ways machines learn.
+
+556
+00:56:34,383 --> 00:56:41,435
+Everything after today is detail, machinery, and practice built on this simple, complete map.

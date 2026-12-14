@@ -1,0 +1,1995 @@
+1
+00:00:00,000 --> 00:00:05,014
+Hello, and welcome to Day 2 of 100 Days of Machine Learning.
+
+2
+00:00:05,014 --> 00:00:07,103
+Thirty seconds of recap first.
+
+3
+00:00:07,103 --> 00:00:22,143
+Yesterday we met machine learning: instead of writing every rule by hand, we show a computer many examples, and it learns the pattern itself, like our six students whose marks and test scores hinted at placement.
+
+4
+00:00:22,143 --> 00:00:24,650
+That is all we carry forward.
+
+5
+00:00:24,650 --> 00:00:36,349
+Today we ask a bigger, simpler question, and I want you to hold it in your mind for the whole hour: how many ways can a machine learn?
+
+6
+00:00:36,349 --> 00:00:39,691
+Not how many algorithms, not how many formulas.
+
+7
+00:00:39,691 --> 00:00:47,211
+Just this: when a machine sits down to learn, what are the different ways that learning can happen?
+
+8
+00:00:47,211 --> 00:01:02,670
+By the end of today, you will see a map with four branches, and every machine learning system you ever meet, from a spam filter to a chess-playing program, will fit on one of those four branches.
+
+9
+00:01:02,670 --> 00:01:08,101
+No code today, no mathematics today. Only clear ideas, one at a time.
+
+10
+00:01:08,101 --> 00:01:16,357
+Here is the full map right at the start, because seeing the whole picture first makes every detail easier.
+
+11
+00:01:16,357 --> 00:01:19,399
+Watch the four boxes appear on screen.
+
+12
+00:01:19,399 --> 00:01:25,483
+One: supervised learning, where the machine learns from examples that already have answers attached.
+
+13
+00:01:25,483 --> 00:01:33,739
+Two: unsupervised learning, where there are no answers at all, and the machine must find hidden groups by itself.
+
+14
+00:01:33,739 --> 00:01:40,256
+Three: semi-supervised learning, a mixture: a few examples with answers, and a great many without.
+
+15
+00:01:40,256 --> 00:01:50,251
+Four: reinforcement learning, where there is no answer key, but the machine gets rewards and punishments for its actions, like training a dog.
+
+16
+00:01:50,251 --> 00:01:53,292
+Four types. That is the whole map.
+
+17
+00:01:53,292 --> 00:02:05,459
+In the next hour we will visit each branch slowly, with an everyday story first, then the definition, then a real example, then the honest strengths and weaknesses.
+
+18
+00:02:05,459 --> 00:02:17,191
+Keep this map in mind, because we will return to it again and again, filling in one branch at a time, until the whole picture feels obvious.
+
+19
+00:02:17,191 --> 00:02:29,573
+Before we visit the branches, here is the one deciding question that separates them, and honestly, if you understand this single question, you understand most of today.
+
+20
+00:02:29,573 --> 00:02:34,159
+The question is: do we have labelled answers, or not?
+
+21
+00:02:34,159 --> 00:02:36,452
+Watch the fork on screen.
+
+22
+00:02:36,452 --> 00:02:44,706
+On one side, examples arrive with the correct answer already written on them, like a teacher's answer key.
+
+23
+00:02:44,706 --> 00:02:51,126
+On the other side, examples arrive with no answers at all, just raw information.
+
+24
+00:02:51,126 --> 00:03:03,049
+That one difference changes everything: what the machine can learn, how we check whether it learned well, and even what kind of problem we can solve.
+
+25
+00:03:03,049 --> 00:03:08,552
+Three of today's four types are decided almost entirely by this question.
+
+26
+00:03:08,552 --> 00:03:18,183
+The fourth type, reinforcement learning, is different in a special way, because there the machine learns from rewards instead of answers.
+
+27
+00:03:18,183 --> 00:03:27,354
+So whenever you meet a new machine learning problem in your life, ask this first: do I have labelled answers?
+
+28
+00:03:27,354 --> 00:03:32,399
+The answer points you to the right branch of the map.
+
+29
+00:03:32,399 --> 00:03:39,289
+Let us make one word completely clear, because we will use it all day: label.
+
+30
+00:03:39,289 --> 00:03:44,342
+A label is simply an answer tag attached to an example.
+
+31
+00:03:44,342 --> 00:03:48,017
+Look at our six students from Day 1.
+
+32
+00:03:48,017 --> 00:03:56,745
+Each student has information we can measure: their CGPA, which is their average grade, and their IQ test score.
+
+33
+00:03:56,745 --> 00:04:02,257
+Those measurements are called features, meaning the clues we give the machine.
+
+34
+00:04:02,257 --> 00:04:07,769
+And each student also has a known result: placed, or not placed.
+
+35
+00:04:07,769 --> 00:04:12,363
+That result is the label. It is the answer tag.
+
+36
+00:04:12,363 --> 00:04:16,497
+Student one: high grades, high score, label says placed.
+
+37
+00:04:16,497 --> 00:04:21,091
+Student three: lower grades, lower score, label says not placed.
+
+38
+00:04:21,091 --> 00:04:27,981
+When every example carries its answer tag like this, we call the data labelled data.
+
+39
+00:04:27,981 --> 00:04:33,494
+When examples have clues but no answer tag, we call them unlabelled.
+
+40
+00:04:33,494 --> 00:04:38,546
+That is it. Label means answer tag. Nothing mathematical, nothing scary.
+
+41
+00:04:38,546 --> 00:04:49,112
+Hold on to that picture of a tag tied to each example, because the whole of today hangs on whether that tag exists.
+
+42
+00:04:49,112 --> 00:04:53,947
+Pause and think for a moment, before we go deeper.
+
+43
+00:04:53,947 --> 00:05:02,168
+Imagine I give you a thousand emails, and each email is already tagged spam or not spam.
+
+44
+00:05:02,168 --> 00:05:08,454
+Do we have labelled answers? Yes, clearly, every example has its answer tag.
+
+45
+00:05:08,454 --> 00:05:16,674
+Now imagine I give you a thousand emails with no tags at all, just the emails themselves.
+
+46
+00:05:16,674 --> 00:05:21,026
+Labelled answers? No. Same emails, completely different learning situation.
+
+47
+00:05:21,026 --> 00:05:25,378
+That tiny difference is the fork in the road.
+
+48
+00:05:25,378 --> 00:05:28,280
+Here is our route for today.
+
+49
+00:05:28,280 --> 00:05:33,115
+Part A: supervised learning, the teacher with the answer key.
+
+50
+00:05:33,115 --> 00:05:36,984
+Part B: unsupervised learning, sorting without any tags.
+
+51
+00:05:36,984 --> 00:05:43,753
+Part C: semi-supervised learning, the clever mixture. Part D: reinforcement learning, learning from rewards.
+
+52
+00:05:43,753 --> 00:05:55,359
+And Part E: we put all four side by side, learn a simple decision flow, clear the common confusions, and finish with a quiz.
+
+53
+00:05:55,359 --> 00:06:03,096
+Let us start with the type you will use most often in this course: supervised learning.
+
+54
+00:06:03,096 --> 00:06:05,005
+Part A: supervised learning.
+
+55
+00:06:05,005 --> 00:06:10,733
+Start with a school story, because the name itself tells the story.
+
+56
+00:06:10,733 --> 00:06:19,802
+Supervised means someone is watching over the learning, like a teacher standing beside a student with an answer key.
+
+57
+00:06:19,802 --> 00:06:29,825
+The teacher shows a question, the student guesses, and the teacher immediately says: correct, or no, the right answer was this.
+
+58
+00:06:29,825 --> 00:06:32,689
+Question, guess, correction. Question, guess, correction.
+
+59
+00:06:32,689 --> 00:06:40,804
+After hundreds of rounds, the student stops guessing randomly and starts seeing the pattern behind the answers.
+
+60
+00:06:40,804 --> 00:06:45,577
+That is exactly supervised learning. The machine is the student.
+
+61
+00:06:45,577 --> 00:06:49,872
+The labelled examples are the practice questions with answers.
+
+62
+00:06:49,872 --> 00:07:00,373
+And the supervision is the answer key that tells the machine, after every attempt, how far its guess was from the truth.
+
+63
+00:07:00,373 --> 00:07:05,624
+The machine slowly adjusts itself to make smaller and smaller mistakes.
+
+64
+00:07:05,624 --> 00:07:09,920
+Notice: the teacher never explains the rule in words.
+
+65
+00:07:09,920 --> 00:07:14,216
+The student discovers the rule from examples and corrections.
+
+66
+00:07:14,216 --> 00:07:17,079
+That is the heart of it.
+
+67
+00:07:17,079 --> 00:07:22,175
+Now the clean definition, now that the story makes it easy.
+
+68
+00:07:22,175 --> 00:07:29,122
+Supervised learning is learning from labelled examples: examples where the correct answer is already known.
+
+69
+00:07:29,122 --> 00:07:34,217
+We show the machine many examples, each with its answer tag.
+
+70
+00:07:34,217 --> 00:07:40,239
+The machine looks for the pattern that connects the clues to the answers.
+
+71
+00:07:40,239 --> 00:07:48,576
+Then, when a brand-new example arrives without an answer, the machine uses that pattern to predict the answer.
+
+72
+00:07:48,576 --> 00:07:53,671
+Predict simply means to make an educated guess about something unknown.
+
+73
+00:07:53,671 --> 00:08:01,082
+So the goal is always prediction: given the clues of a new case, guess its label.
+
+74
+00:08:01,082 --> 00:08:07,567
+Will this student get placed? Is this email spam? Will this patient need treatment?
+
+75
+00:08:07,567 --> 00:08:19,610
+In every case, we trained on old examples where the answer was known, so that we can guess answers for new examples where it is not.
+
+76
+00:08:19,610 --> 00:08:30,263
+If you remember one line from Part A, remember this: supervised learning means learning to predict answers from examples that already have answers.
+
+77
+00:08:30,263 --> 00:08:40,088
+Watch the labelled table build up on screen, row by row, because this table is what supervised learning eats.
+
+78
+00:08:40,088 --> 00:08:42,673
+Each row is one student.
+
+79
+00:08:42,673 --> 00:08:47,844
+The first columns are the clues: CGPA and IQ score.
+
+80
+00:08:47,844 --> 00:08:57,152
+The last column is the label, the answer tag: placed or not placed, shown in green and red.
+
+81
+00:08:57,152 --> 00:09:03,357
+Student one: 8.5 and 125, placed. Student two: 7.5 and 110, placed.
+
+82
+00:09:03,357 --> 00:09:10,079
+Student three: 6.5 and 95, not placed. Student four: 9.0 and 130, placed.
+
+83
+00:09:10,079 --> 00:09:16,801
+Student five: 6.0 and 90, not placed. Student six: 8.0 and 120, placed.
+
+84
+00:09:16,801 --> 00:09:26,626
+Even your eyes can see a pattern forming: higher numbers mostly go with placed, lower numbers with not placed.
+
+85
+00:09:26,626 --> 00:09:41,104
+The machine sees the same table, but with thousands or millions of rows instead of six, and it finds the pattern far more precisely than our eyes can.
+
+86
+00:09:41,104 --> 00:09:44,207
+Six rows teach us the idea.
+
+87
+00:09:44,207 --> 00:09:50,412
+Real systems learn from far more rows, but the idea never changes.
+
+88
+00:09:50,412 --> 00:09:53,708
+So how does the learning actually happen?
+
+89
+00:09:53,708 --> 00:09:59,360
+Slowly, and by correcting mistakes, just like our student with the teacher.
+
+90
+00:09:59,360 --> 00:10:06,895
+The machine starts with a rough guess about the pattern, perhaps simply: high CGPA means placed.
+
+91
+00:10:06,895 --> 00:10:12,546
+It tests that guess against the labelled examples and counts its mistakes.
+
+92
+00:10:12,546 --> 00:10:19,139
+Then it adjusts a little, in the direction that would have made fewer mistakes.
+
+93
+00:10:19,139 --> 00:10:21,023
+Test again, adjust again.
+
+94
+00:10:21,023 --> 00:10:26,203
+Thousands of small corrections later, the pattern fits the examples well.
+
+95
+00:10:26,203 --> 00:10:32,796
+This adjusting process is called training, and the finished pattern is called the model.
+
+96
+00:10:32,796 --> 00:10:38,447
+A model is just the learned pattern, stored and ready to use.
+
+97
+00:10:38,447 --> 00:10:45,511
+Now a new student arrives, CGPA 7.2, IQ 108, and nobody knows the answer yet.
+
+98
+00:10:45,511 --> 00:10:52,104
+The model compares those clues with the pattern it learned and predicts: probably placed.
+
+99
+00:10:52,104 --> 00:10:58,697
+That prediction is the whole point. We never cared about the old six students.
+
+100
+00:10:58,697 --> 00:11:04,349
+We cared about the next student, and the thousand students after that.
+
+101
+00:11:04,349 --> 00:11:10,810
+Here is supervised learning earning its living in the real world: your spam filter.
+
+102
+00:11:10,810 --> 00:11:14,040
+Think about what the email company has.
+
+103
+00:11:14,040 --> 00:11:24,194
+Millions of old emails, and for each one, the answer is known: users marked this one as spam, that one was genuine.
+
+104
+00:11:24,194 --> 00:11:31,578
+Clues in every email: the words it contains, who sent it, whether it has strange links.
+
+105
+00:11:31,578 --> 00:11:35,270
+Label on every email: spam or not spam.
+
+106
+00:11:35,270 --> 00:11:41,270
+That is a giant labelled table, exactly like our student table, just bigger.
+
+107
+00:11:41,270 --> 00:11:54,192
+The machine trains on it and learns the pattern: emails shouting about free prizes with urgent links are usually spam; emails from your college office usually are not.
+
+108
+00:11:54,192 --> 00:12:02,961
+Then your new email arrives, no label attached, and the model predicts within a blink: spam folder, or inbox.
+
+109
+00:12:02,961 --> 00:12:13,115
+Every time you mark an email as spam yourself, you are adding one more labelled example, teaching the filter a little more.
+
+110
+00:12:13,115 --> 00:12:18,191
+You have been a supervisor for machine learning without knowing it.
+
+111
+00:12:18,191 --> 00:12:30,635
+Supervised learning comes in two flavours, and today I will only name them and give you one line each, because tomorrow, Day 3, is devoted to them.
+
+112
+00:12:30,635 --> 00:12:37,087
+Flavour one: classification. The answer is a category, a name from a fixed list.
+
+113
+00:12:37,087 --> 00:12:40,774
+Placed or not placed. Spam or not spam.
+
+114
+00:12:40,774 --> 00:12:44,000
+Cat, dog, or bird in a photo.
+
+115
+00:12:44,000 --> 00:12:49,991
+The machine picks which box the new example belongs in. Flavour two: regression.
+
+116
+00:12:49,991 --> 00:12:56,443
+The answer is a number on a scale. What will this house sell for?
+
+117
+00:12:56,443 --> 00:13:01,974
+What salary might this student get? How many marks will she score?
+
+118
+00:13:01,974 --> 00:13:05,661
+The machine predicts an amount, not a category.
+
+119
+00:13:05,661 --> 00:13:13,035
+Watch the two panels on screen: boxes on the left, a number line on the right.
+
+120
+00:13:13,035 --> 00:13:18,565
+Same supervised idea, same labelled examples, only the kind of answer changes.
+
+121
+00:13:18,565 --> 00:13:24,095
+Category answer: classification. Number answer: regression. That is all you need today.
+
+122
+00:13:24,095 --> 00:13:31,469
+Tomorrow we open both flavours properly, with examples, and you will see why the difference matters.
+
+123
+00:13:31,469 --> 00:13:37,217
+Why is supervised learning so popular? Because it is direct and measurable.
+
+124
+00:13:37,217 --> 00:13:46,317
+First, the goal is crystal clear: predict the label, and we know exactly what a correct prediction looks like.
+
+125
+00:13:46,317 --> 00:13:49,191
+Second, we can measure success honestly.
+
+126
+00:13:49,191 --> 00:13:59,728
+Keep some labelled examples hidden during training, then test the model on them, like an exam with questions the student never saw.
+
+127
+00:13:59,728 --> 00:14:04,518
+The score tells us how good the model really is.
+
+128
+00:14:04,518 --> 00:14:10,744
+Third, it solves the problems businesses care about most: Will this customer leave?
+
+129
+00:14:10,744 --> 00:14:15,055
+Is this transaction fraud? Will this machine break down?
+
+130
+00:14:15,055 --> 00:14:23,197
+Whenever the past contains labelled examples and the future needs predictions, supervised learning is the natural tool.
+
+131
+00:14:23,197 --> 00:14:31,818
+And fourth, it is the most mature branch: the most tools, the most experience, the most known recipes.
+
+132
+00:14:31,818 --> 00:14:41,877
+Most of the algorithms in this course will be supervised, and now you know why: clear answers, clear measurement, clear value.
+
+133
+00:14:41,877 --> 00:14:48,065
+Now the honest weakness, and it is a big one: labels are expensive.
+
+134
+00:14:48,065 --> 00:14:56,156
+Somebody has to create those answer tags, and often that somebody is a human expert working slowly.
+
+135
+00:14:56,156 --> 00:15:04,248
+A doctor must examine thousands of medical scans and mark each one before a model can learn.
+
+136
+00:15:04,248 --> 00:15:09,960
+A team must read and tag lakhs of emails, photos, or documents.
+
+137
+00:15:09,960 --> 00:15:20,908
+Sometimes the label only arrives late: we know whether a student got placed only after placement season ends, months after collecting their grades.
+
+138
+00:15:20,908 --> 00:15:29,952
+And sometimes labels are simply wrong, because tired humans make mistakes, and the machine faithfully learns those mistakes too.
+
+139
+00:15:29,952 --> 00:15:38,996
+So supervised learning has a hungry appetite: it wants many labelled examples, and labelled examples cost time and money.
+
+140
+00:15:38,996 --> 00:15:45,660
+Keep this weakness in mind, because it is the exact reason Part C exists.
+
+141
+00:15:45,660 --> 00:15:52,324
+When labels are too costly to collect for everything, we need a smarter mixture.
+
+142
+00:15:52,324 --> 00:15:57,084
+But first, what if we have no labels at all?
+
+143
+00:15:57,084 --> 00:16:02,277
+Pause and think, and answer in your head before I do.
+
+144
+00:16:02,277 --> 00:16:11,718
+Question one: a bank has ten years of loan records, and each record says whether the customer repaid or defaulted.
+
+145
+00:16:11,718 --> 00:16:17,383
+The bank wants to predict risk for new applicants. Supervised or not?
+
+146
+00:16:17,383 --> 00:16:24,464
+Supervised, clearly: past examples carry answer tags, and we predict the tag for new cases.
+
+147
+00:16:24,464 --> 00:16:33,434
+Question two: a hospital has thousands of patient reports, but nobody has marked which patients later became seriously ill.
+
+148
+00:16:33,434 --> 00:16:35,794
+Can supervised learning start today?
+
+149
+00:16:35,794 --> 00:16:47,124
+No, because the answer tags do not exist yet; someone must create them first, or we must choose a different branch of the map.
+
+150
+00:16:47,124 --> 00:16:54,205
+Notice how both answers came from our one deciding question: do we have labelled answers?
+
+151
+00:16:54,205 --> 00:16:56,566
+That question is your compass.
+
+152
+00:16:56,566 --> 00:17:09,784
+Part A in one line: supervised learning learns to predict answers from examples that already have answers, guided like a student by a teacher with an answer key.
+
+153
+00:17:09,784 --> 00:17:14,032
+Now, Part B: learning with no teacher at all.
+
+154
+00:17:14,032 --> 00:17:17,998
+Part B: unsupervised learning. Start in a kitchen.
+
+155
+00:17:17,998 --> 00:17:26,921
+Someone hands you a big mixed basket: mangoes, bananas, oranges, apples, all jumbled together, and says, sort this.
+
+156
+00:17:26,921 --> 00:17:32,870
+Nobody gives you labels. Nobody tells you the names of the groups.
+
+157
+00:17:32,870 --> 00:17:42,784
+But your eyes notice similarities: these are long and yellow, those are round and orange, those are red and shiny.
+
+158
+00:17:42,784 --> 00:17:47,741
+So you make piles. Similar things together, different things apart.
+
+159
+00:17:47,741 --> 00:17:51,707
+You invented the groups yourself, purely from similarity.
+
+160
+00:17:51,707 --> 00:17:58,647
+That is the spirit of unsupervised learning. No teacher, no answer key, no tags.
+
+161
+00:17:58,647 --> 00:18:08,561
+Just data, and the machine looking for structure hiding inside it: which examples resemble each other, and which stand apart?
+
+162
+00:18:08,561 --> 00:18:13,518
+Watch the basket on screen empty itself into coloured piles.
+
+163
+00:18:13,518 --> 00:18:19,467
+The machine was never told the pile names. It discovered the piles.
+
+164
+00:18:19,467 --> 00:18:29,381
+That discovery, from raw unlabelled data, is what makes this branch feel almost magical the first time you see it.
+
+165
+00:18:29,381 --> 00:18:30,893
+Now the definition.
+
+166
+00:18:30,893 --> 00:18:37,947
+Unsupervised learning is learning from unlabelled examples: examples with clues, but no answer tags.
+
+167
+00:18:37,947 --> 00:18:43,490
+There is nothing to predict, because there is no known answer.
+
+168
+00:18:43,490 --> 00:18:56,087
+Instead, the machine searches for hidden structure: groups of similar examples, unusual examples that do not fit anywhere, or simpler ways to describe complicated data.
+
+169
+00:18:56,087 --> 00:19:01,126
+The most famous job in this branch is called clustering.
+
+170
+00:19:01,126 --> 00:19:09,189
+A cluster is simply a group of similar examples, like one pile from our fruit basket.
+
+171
+00:19:09,189 --> 00:19:13,220
+Clustering means dividing data into such groups automatically.
+
+172
+00:19:13,220 --> 00:19:16,747
+Notice the deep difference from Part A.
+
+173
+00:19:16,747 --> 00:19:21,786
+Supervised learning asks: given the clues, what is the answer?
+
+174
+00:19:21,786 --> 00:19:27,833
+Unsupervised learning asks: given only the clues, how is this data organised?
+
+175
+00:19:27,833 --> 00:19:31,360
+One predicts answers. The other discovers organisation.
+
+176
+00:19:31,360 --> 00:19:44,965
+Both are learning, but they are learning very different things, and confusing them is the most common beginner mistake, which we will clear up in Part E.
+
+177
+00:19:44,965 --> 00:19:48,456
+Let us watch it happen with students.
+
+178
+00:19:48,456 --> 00:19:58,429
+Imagine a college has records of thousands of students: grades, attendance, interests, spending habits, but no placement labels, nothing tagged.
+
+179
+00:19:58,429 --> 00:20:05,910
+We hand this data to an unsupervised method and simply say: group similar students together.
+
+180
+00:20:05,910 --> 00:20:09,899
+Watch the dots on screen drift into clusters.
+
+181
+00:20:09,899 --> 00:20:13,889
+One cluster: high grades, regular attendance, library lovers.
+
+182
+00:20:13,889 --> 00:20:17,878
+Another: average grades, sports and clubs, very social.
+
+183
+00:20:17,878 --> 00:20:24,361
+Another: low attendance, late-night habits, struggling quietly. Nobody defined these groups in advance.
+
+184
+00:20:24,361 --> 00:20:33,337
+The machine found them because students inside each group resemble each other more than they resemble students outside.
+
+185
+00:20:33,337 --> 00:20:43,311
+Now the college can act: offer mentoring to the struggling group, advanced projects to the first group, and so on.
+
+186
+00:20:43,311 --> 00:20:47,301
+The groups are not answers. They are discoveries.
+
+187
+00:20:47,301 --> 00:21:00,266
+And sometimes a discovered group surprises everyone, revealing a pattern nobody thought to ask about, which supervised learning, limited to its labels, could never have shown.
+
+188
+00:21:00,266 --> 00:21:03,622
+The classic business example is customer grouping.
+
+189
+00:21:03,622 --> 00:21:13,211
+An online store has millions of customers and their buying habits, but no labels saying what type each customer is.
+
+190
+00:21:13,211 --> 00:21:28,552
+Unsupervised learning clusters them: bargain hunters who buy only during sales, loyal regulars who buy every month, window shoppers who browse but rarely buy, and premium buyers who choose quality over price.
+
+191
+00:21:28,552 --> 00:21:31,908
+Watch the four clusters form on screen.
+
+192
+00:21:31,908 --> 00:21:43,414
+Now the store can speak to each group differently: sale alerts for bargain hunters, early access for premium buyers, gentle reminders for window shoppers.
+
+193
+00:21:43,414 --> 00:21:49,647
+Nobody tagged a single customer by hand. The groups emerged from behaviour alone.
+
+194
+00:21:49,647 --> 00:22:06,427
+The same idea groups news articles by topic without an editor, groups songs by mood for playlists, and flags the one strange transaction that fits no group at all, which is often where fraud hides.
+
+195
+00:22:06,427 --> 00:22:12,180
+Whenever data is plentiful but labels are absent, this branch goes exploring.
+
+196
+00:22:12,180 --> 00:22:15,883
+Here is the subtle part, so listen carefully.
+
+197
+00:22:15,883 --> 00:22:20,049
+In unsupervised learning, there is no single right answer.
+
+198
+00:22:20,049 --> 00:22:32,084
+If I ask three people to sort the fruit basket, one sorts by colour, one by size, one by sweetness, and all three sortings are reasonable.
+
+199
+00:22:32,084 --> 00:22:42,730
+Similarly, a clustering into four groups and a clustering into seven groups can both be valid; they simply zoom in at different levels.
+
+200
+00:22:42,730 --> 00:22:45,507
+So how do we judge success?
+
+201
+00:22:45,507 --> 00:22:50,599
+Not by accuracy against an answer key, because there is none.
+
+202
+00:22:50,599 --> 00:22:56,154
+We judge by usefulness. Do the groups make sense to a human?
+
+203
+00:22:56,154 --> 00:23:02,634
+Do they help a decision? Do customers in each group actually behave alike afterwards?
+
+204
+00:23:02,634 --> 00:23:06,337
+This makes unsupervised learning part science, part judgement.
+
+205
+00:23:06,337 --> 00:23:11,892
+The machine proposes the groups; humans decide whether the groups mean something.
+
+206
+00:23:11,892 --> 00:23:15,132
+That is not a weakness to hide.
+
+207
+00:23:15,132 --> 00:23:24,853
+It is the honest nature of exploration: when you do not know the answers, you cannot grade with an answer key.
+
+208
+00:23:24,853 --> 00:23:28,093
+You grade by whether the discovery helps.
+
+209
+00:23:28,093 --> 00:23:31,524
+The strengths of unsupervised learning are real.
+
+210
+00:23:31,524 --> 00:23:37,406
+First, it needs no labels, and labels, remember, are the expensive ingredient.
+
+211
+00:23:37,406 --> 00:23:44,268
+Raw data is everywhere and cheap; this branch can learn from all of it.
+
+212
+00:23:44,268 --> 00:23:46,719
+Second, it discovers the unknown.
+
+213
+00:23:46,719 --> 00:23:51,621
+Supervised learning can only predict answers we already thought of.
+
+214
+00:23:51,621 --> 00:24:01,914
+Unsupervised learning can reveal groups and patterns nobody imagined, like a new type of customer or a new pattern of disease.
+
+215
+00:24:01,914 --> 00:24:05,345
+Third, it is a wonderful first step.
+
+216
+00:24:05,345 --> 00:24:15,639
+Before building a prediction system, exploring the natural groups in your data often teaches you what questions are even worth asking.
+
+217
+00:24:15,639 --> 00:24:23,482
+Many real projects begin unsupervised, explore, and only later collect labels for the most promising direction.
+
+218
+00:24:23,482 --> 00:24:34,755
+And fourth, it scales to enormous unlabelled collections: every photo, every click, every sensor reading, all usable without a human tagging each one.
+
+219
+00:24:34,755 --> 00:24:40,147
+No teacher needed, and the whole raw world becomes study material.
+
+220
+00:24:40,147 --> 00:24:45,893
+Now the weaknesses, honestly. First, the results can be hard to interpret.
+
+221
+00:24:45,893 --> 00:24:51,160
+The machine shows you five clusters, but what do they mean?
+
+222
+00:24:51,160 --> 00:25:00,737
+Naming and understanding them is your job, and sometimes the groups turn out to be meaningless accidents of the data.
+
+223
+00:25:00,737 --> 00:25:03,610
+Second, there is no clear score.
+
+224
+00:25:03,610 --> 00:25:13,666
+Without an answer key, comparing two methods is fuzzy; we rely on judgement and usefulness, which reasonable people can disagree about.
+
+225
+00:25:13,666 --> 00:25:18,933
+Third, the groups depend heavily on which clues we feed in.
+
+226
+00:25:18,933 --> 00:25:28,031
+Include an irrelevant clue, like the colour of a customer's phone case, and the clusters may organise around nonsense.
+
+227
+00:25:28,031 --> 00:25:32,819
+Similarity is only as wise as the clues we choose.
+
+228
+00:25:32,819 --> 00:25:37,128
+And fourth, discovered groups do not directly predict anything.
+
+229
+00:25:37,128 --> 00:25:46,705
+Knowing a customer belongs to the bargain hunters is useful, but it is not a prediction with a measurable accuracy.
+
+230
+00:25:46,705 --> 00:25:49,099
+Unsupervised learning explores and organises.
+
+231
+00:25:49,099 --> 00:25:54,366
+Turning exploration into prediction usually needs the next branch, or labels.
+
+232
+00:25:54,366 --> 00:25:55,817
+Pause and think.
+
+233
+00:25:55,817 --> 00:26:05,968
+A music app has ten million songs and no mood tags, and it wants to create playlists of similar songs automatically.
+
+234
+00:26:05,968 --> 00:26:12,736
+Which branch? Unsupervised: no answer tags exist, and we want groups of similar songs.
+
+235
+00:26:12,736 --> 00:26:20,471
+Second: a teacher has exam answers for every student and wants to predict next year's results.
+
+236
+00:26:20,471 --> 00:26:23,371
+That is supervised, because labels exist.
+
+237
+00:26:23,371 --> 00:26:28,205
+Notice again, our one deciding question did all the work.
+
+238
+00:26:28,205 --> 00:26:41,258
+Part B in one line: unsupervised learning finds hidden groups and structure in data with no answer tags, like sorting a mixed basket into piles nobody named.
+
+239
+00:26:41,258 --> 00:26:47,542
+Now a natural worry appears. Supervised learning is powerful but labels are costly.
+
+240
+00:26:47,542 --> 00:26:51,893
+Unsupervised learning needs no labels but gives no predictions.
+
+241
+00:26:51,893 --> 00:27:00,594
+Is there a middle path, using a few labels wisely and letting the mountain of unlabelled data help?
+
+242
+00:27:00,594 --> 00:27:07,362
+Yes. That is Part C, and it exists precisely because of the labelling-cost problem.
+
+243
+00:27:07,362 --> 00:27:11,769
+Part C: semi-supervised learning. First, why does it exist?
+
+244
+00:27:11,769 --> 00:27:14,707
+Because of a very practical pain.
+
+245
+00:27:14,707 --> 00:27:22,053
+In the real world, unlabelled data is a mountain and labelled data is a molehill.
+
+246
+00:27:22,053 --> 00:27:31,847
+A hospital may have one lakh medical scans, but doctors have only had time to mark five hundred of them.
+
+247
+00:27:31,847 --> 00:27:41,641
+A company may have millions of customer reviews, but humans have tagged only a few thousand as positive or negative.
+
+248
+00:27:41,641 --> 00:27:48,007
+Throwing away the mountain feels wasteful, and labelling the whole mountain is impossible.
+
+249
+00:27:48,007 --> 00:28:04,167
+Semi-supervised learning is the bridge: use the small labelled set to get started, and use the huge unlabelled set to learn the shape of the data, so the few labels stretch much further.
+
+250
+00:28:04,167 --> 00:28:08,084
+Semi simply means half, or partly. Partly supervised.
+
+251
+00:28:08,084 --> 00:28:15,919
+A few answer tags, a lot of raw examples, and a clever way of combining them.
+
+252
+00:28:15,919 --> 00:28:24,734
+This branch is less famous than the first two, but in practice, it quietly powers many real systems.
+
+253
+00:28:24,734 --> 00:28:29,062
+Here is the everyday analogy: your phone's photo gallery.
+
+254
+00:28:29,062 --> 00:28:33,870
+You have thousands of photos, almost none of them tagged.
+
+255
+00:28:33,870 --> 00:28:42,525
+You take ten minutes and tag a few: this is Mother, this is Father, this is my friend.
+
+256
+00:28:42,525 --> 00:28:47,814
+Just ten labelled photos, say. Then the phone does something clever.
+
+257
+00:28:47,814 --> 00:29:02,720
+It looks at all the unlabelled photos, notices which faces resemble the tagged ones, and groups the rest automatically: all of Mother's photos in one album, all of Father's in another.
+
+258
+00:29:02,720 --> 00:29:06,086
+You tagged ten; the phone organised thousands.
+
+259
+00:29:06,086 --> 00:29:14,742
+Watch the gallery on screen: a few tagged photos glow, and the unlabelled crowd sorts itself around them.
+
+260
+00:29:14,742 --> 00:29:18,107
+That is semi-supervised learning in your pocket.
+
+261
+00:29:18,107 --> 00:29:22,916
+The few labels gave the meaning: this group is Mother.
+
+262
+00:29:22,916 --> 00:29:28,686
+The many unlabelled photos gave the structure: these faces all belong together.
+
+263
+00:29:28,686 --> 00:29:33,494
+Neither alone was enough. Together, they organised your whole gallery.
+
+264
+00:29:33,494 --> 00:29:36,360
+Now the definition, clean and simple.
+
+265
+00:29:36,360 --> 00:29:45,436
+Semi-supervised learning is learning from a small amount of labelled data together with a large amount of unlabelled data.
+
+266
+00:29:45,436 --> 00:29:53,557
+The labelled examples tell the machine what the answers mean, like the tagged photos naming each person.
+
+267
+00:29:53,557 --> 00:30:04,066
+The unlabelled examples show the machine the overall shape and grouping of the data, like the thousands of faces revealing natural clusters.
+
+268
+00:30:04,066 --> 00:30:13,142
+Combined, the machine can predict labels for new examples far better than the tiny labelled set alone would allow.
+
+269
+00:30:13,142 --> 00:30:25,562
+Think of it as a student who has only ten solved examples in the textbook, but a whole library of unsolved problems to practise structure on.
+
+270
+00:30:25,562 --> 00:30:31,294
+The solved ones teach the method; the unsolved ones teach the variety.
+
+271
+00:30:31,294 --> 00:30:40,370
+Whenever someone says: we have lots of data but very few labels, your mind should jump to this branch.
+
+272
+00:30:40,370 --> 00:30:43,713
+It was invented for exactly that sentence.
+
+273
+00:30:43,713 --> 00:30:46,144
+How does it actually work?
+
+274
+00:30:46,144 --> 00:30:51,005
+Here is the most intuitive method, explained in plain words.
+
+275
+00:30:51,005 --> 00:30:57,811
+It is called self-training, and the name says it: the machine teaches itself, carefully.
+
+276
+00:30:57,811 --> 00:31:05,103
+Step one: train a small model on the few labelled examples, just like supervised learning.
+
+277
+00:31:05,103 --> 00:31:10,936
+Step two: use that model to predict labels for the unlabelled examples.
+
+278
+00:31:10,936 --> 00:31:23,575
+Step three: pick only the predictions the model is most confident about, the ones it is nearly sure of, and treat those as new labelled examples.
+
+279
+00:31:23,575 --> 00:31:28,436
+Step four: retrain with the enlarged labelled set, and repeat.
+
+280
+00:31:28,436 --> 00:31:33,297
+Watch the labelled pile grow on screen, round by round.
+
+281
+00:31:33,297 --> 00:31:40,103
+Slowly, the small tagged set expands, guided by the structure of the unlabelled mountain.
+
+282
+00:31:40,103 --> 00:31:47,881
+The caution is obvious: if the model confidently teaches itself something wrong, errors can grow too.
+
+283
+00:31:47,881 --> 00:31:57,603
+So we add only the surest predictions, like a student who trusts only the practice answers they are certain about.
+
+284
+00:31:57,603 --> 00:32:03,668
+Where does this branch earn its living? Anywhere labels need expensive experts.
+
+285
+00:32:03,668 --> 00:32:22,367
+Medical imaging is the classic case: a few hundred scans marked by senior doctors, lakhs of unmarked scans from hospitals, and semi-supervised learning stretches the doctors' knowledge across the whole collection, flagging scans that deserve urgent attention.
+
+286
+00:32:22,367 --> 00:32:35,507
+Document sorting is another: a law firm tags a small set of contracts by type, and the system organises the warehouse of untagged documents around them.
+
+287
+00:32:35,507 --> 00:32:46,120
+Speech recognition too: a little carefully transcribed audio, and oceans of raw recordings, combine to teach systems new languages and accents.
+
+288
+00:32:46,120 --> 00:33:00,270
+Even our spam filter can use it: a few emails you marked, plus the vast unlabelled river of all email, together learn what spam looks like this month.
+
+289
+00:33:00,270 --> 00:33:12,905
+The pattern is always the same: expert labels are precious, raw data is plentiful, and this branch makes the precious few go a long way.
+
+290
+00:33:12,905 --> 00:33:14,320
+The strengths first.
+
+291
+00:33:14,320 --> 00:33:22,343
+Semi-supervised learning dramatically reduces labelling cost, which is often the biggest bill in a machine learning project.
+
+292
+00:33:22,343 --> 00:33:33,669
+It uses data that would otherwise be thrown away, and it often beats training on the small labelled set alone by a wide margin.
+
+293
+00:33:33,669 --> 00:33:35,557
+Now the weaknesses, honestly.
+
+294
+00:33:35,557 --> 00:33:50,659
+The methods are more delicate: if the few labels are unrepresentative, or the unlabelled data comes from a different world than the labelled data, the machine can confidently learn the wrong structure.
+
+295
+00:33:50,659 --> 00:33:54,906
+Self-training can amplify its own mistakes, as we saw.
+
+296
+00:33:54,906 --> 00:34:02,929
+And judging success is trickier, because part of the training data had guessed labels, not true ones.
+
+297
+00:34:02,929 --> 00:34:06,232
+So this branch demands care and checking.
+
+298
+00:34:06,232 --> 00:34:17,087
+But when labels are scarce and raw data is abundant, which is most of the real world, the trade is usually worth it.
+
+299
+00:34:17,087 --> 00:34:21,806
+A few good labels, used cleverly, beat a mountain ignored.
+
+300
+00:34:21,806 --> 00:34:23,471
+Pause and think.
+
+301
+00:34:23,471 --> 00:34:32,904
+A startup has fifty thousand product photos, but only two hundred are tagged with the product category.
+
+302
+00:34:32,904 --> 00:34:36,788
+They want every photo categorised. Which branch?
+
+303
+00:34:36,788 --> 00:34:41,782
+Semi-supervised: few labelled, many unlabelled, exactly our photo-gallery story.
+
+304
+00:34:41,782 --> 00:34:47,886
+Second question: if they had zero tagged photos, which branch then?
+
+305
+00:34:47,886 --> 00:34:59,538
+Unsupervised; it could group similar photos, but it could not name the categories, because no label ever told it the names.
+
+306
+00:34:59,538 --> 00:35:08,416
+Notice the ladder we have built: all labels, supervised; no labels, unsupervised; a few labels, semi-supervised.
+
+307
+00:35:08,416 --> 00:35:13,410
+Three branches, decided by one question about answer tags.
+
+308
+00:35:13,410 --> 00:35:23,398
+Part C in one line: semi-supervised learning stretches a few precious labels across a mountain of unlabelled data.
+
+309
+00:35:23,398 --> 00:35:27,837
+But the fourth branch breaks the pattern completely.
+
+310
+00:35:27,837 --> 00:35:37,270
+It uses no answer tags at all, yet it learns to act, play games, and control robots.
+
+311
+00:35:37,270 --> 00:35:41,155
+How? Through rewards. That is Part D.
+
+312
+00:35:41,155 --> 00:35:45,425
+Part D: reinforcement learning. Start with training a dog.
+
+313
+00:35:45,425 --> 00:35:52,068
+You never hand the dog an answer key. You cannot explain sitting in words.
+
+314
+00:35:52,068 --> 00:35:58,236
+Instead, when the dog happens to sit, you give a treat and praise.
+
+315
+00:35:58,236 --> 00:36:02,981
+When it jumps on guests, no treat, a firm no.
+
+316
+00:36:02,981 --> 00:36:09,149
+Slowly, the dog connects actions with consequences: sitting brings rewards, jumping brings nothing.
+
+317
+00:36:09,149 --> 00:36:15,317
+It learns by trying things and feeling the results. That is reinforcement learning.
+
+318
+00:36:15,317 --> 00:36:21,011
+Reinforce means to strengthen: rewarded behaviour gets stronger and happens more often.
+
+319
+00:36:21,011 --> 00:36:26,230
+The machine, like the dog, is never told the correct action.
+
+320
+00:36:26,230 --> 00:36:30,500
+It discovers good actions by experiencing rewards and punishments.
+
+321
+00:36:30,500 --> 00:36:34,296
+Watch the dog on screen: try, treat, repeat.
+
+322
+00:36:34,296 --> 00:36:38,092
+No labels, no answer tags, yet real learning.
+
+323
+00:36:38,092 --> 00:36:45,209
+This is the branch that learns to act, not just to predict or to group.
+
+324
+00:36:45,209 --> 00:36:48,174
+The same idea lives in games.
+
+325
+00:36:48,174 --> 00:36:55,092
+Think of learning a video game you have never seen. Nobody gives you instructions.
+
+326
+00:36:55,092 --> 00:37:02,505
+You press buttons, your character moves, sometimes you score points, sometimes you lose a life.
+
+327
+00:37:02,505 --> 00:37:10,412
+Points feel good, losing feels bad, and within an hour your hands have learned what works.
+
+328
+00:37:10,412 --> 00:37:13,871
+You learned a strategy purely from rewards.
+
+329
+00:37:13,871 --> 00:37:20,295
+Reinforcement learning gives a machine that same experience, but millions of times faster.
+
+330
+00:37:20,295 --> 00:37:26,719
+It plays, scores, fails, adjusts, and plays again, until its behaviour becomes skilful.
+
+331
+00:37:26,719 --> 00:37:43,027
+So here is the definition: reinforcement learning is learning by trial and error, where the machine takes actions, receives rewards or punishments, and gradually learns which actions lead to the best long-term results.
+
+332
+00:37:43,027 --> 00:37:47,968
+Trial and error is the engine. Reward is the teacher.
+
+333
+00:37:47,968 --> 00:37:56,369
+And notice: the goal is not one correct answer, but a good sequence of actions over time.
+
+334
+00:37:56,369 --> 00:38:06,222
+Four words run this whole branch, so let us define each one simply, with the dog and the game together.
+
+335
+00:38:06,222 --> 00:38:09,671
+First, the agent: the learner who acts.
+
+336
+00:38:09,671 --> 00:38:16,568
+The dog is the agent; in a game, the player program is the agent.
+
+337
+00:38:16,568 --> 00:38:21,002
+Second, the environment: the world the agent acts in.
+
+338
+00:38:21,002 --> 00:38:27,406
+The house and garden for the dog; the game world for the program.
+
+339
+00:38:27,406 --> 00:38:33,318
+Third, the action: what the agent chooses to do at each moment.
+
+340
+00:38:33,318 --> 00:38:37,259
+Sit, jump, run; or move left, jump, shoot.
+
+341
+00:38:37,259 --> 00:38:41,693
+Fourth, the reward: the feedback signal after an action.
+
+342
+00:38:41,693 --> 00:38:50,561
+A treat is a positive reward; no treat, or losing a life, is a negative reward, a punishment.
+
+343
+00:38:50,561 --> 00:38:57,950
+Watch the four boxes connect on screen: agent acts, environment responds, reward arrives, agent learns.
+
+344
+00:38:57,950 --> 00:39:04,847
+Every reinforcement learning system, from chess to robots, is this loop wearing different clothes.
+
+345
+00:39:04,847 --> 00:39:12,390
+Now watch the loop itself animate, step by step, because the loop is the mechanism.
+
+346
+00:39:12,390 --> 00:39:18,928
+The agent looks at the current situation: where am I, what is happening?
+
+347
+00:39:18,928 --> 00:39:20,939
+It chooses an action.
+
+348
+00:39:20,939 --> 00:39:28,985
+The environment changes because of that action, and hands back a reward: good, bad, or neutral.
+
+349
+00:39:28,985 --> 00:39:34,517
+The agent remembers: in that situation, that action earned that reward.
+
+350
+00:39:34,517 --> 00:39:39,545
+Then the loop repeats: new situation, new action, new reward.
+
+351
+00:39:39,545 --> 00:39:51,614
+Thousands, millions of loops later, the agent has built an inner sense of which actions pay off in which situations, and it chooses accordingly.
+
+352
+00:39:51,614 --> 00:39:58,654
+This learned behaviour, the rule it follows for choosing actions, is called its policy.
+
+353
+00:39:58,654 --> 00:40:04,689
+A policy is simply the agent's strategy: in this situation, do that.
+
+354
+00:40:04,689 --> 00:40:09,718
+Training improves the policy, loop by loop, reward by reward.
+
+355
+00:40:09,718 --> 00:40:12,232
+No answer key ever appears.
+
+356
+00:40:12,232 --> 00:40:18,266
+Experience is the only textbook, and the reward is the only grade.
+
+357
+00:40:18,266 --> 00:40:25,272
+The famous example is game playing, especially chess and Go, the ancient board game.
+
+358
+00:40:25,272 --> 00:40:32,778
+Nobody could label every possible board position with the correct move; the possibilities are astronomical.
+
+359
+00:40:32,778 --> 00:40:42,286
+Instead, the program plays against itself, millions of games, receiving a reward only at the end: win or lose.
+
+360
+00:40:42,286 --> 00:40:46,289
+Early on it plays randomly and loses constantly.
+
+361
+00:40:46,289 --> 00:40:52,795
+But gradually, actions that lead toward wins get reinforced, and its policy sharpens.
+
+362
+00:40:52,795 --> 00:41:02,303
+Eventually such programs defeated world champions, discovering moves human experts had never considered in thousands of years of play.
+
+363
+00:41:02,303 --> 00:41:08,307
+Think about what that means: the machine was never taught chess strategy.
+
+364
+00:41:08,307 --> 00:41:15,313
+It was given the rules, a reward for winning, and enormous amounts of practice.
+
+365
+00:41:15,313 --> 00:41:19,316
+The strategy emerged from trial, error, and reward.
+
+366
+00:41:19,316 --> 00:41:31,827
+That is reinforcement learning at its most dramatic, and it shows why this branch matters: some skills cannot be labelled, but they can be practised.
+
+367
+00:41:31,827 --> 00:41:37,352
+Games are the headline, but the everyday examples are closer to home.
+
+368
+00:41:37,352 --> 00:41:52,086
+A robot vacuum cleaner learns to clean a room without getting stuck: bumping into furniture is a small punishment, covering new floor is a reward, and over time its wandering becomes efficient.
+
+369
+00:41:52,086 --> 00:41:57,151
+Warehouse robots learn routes that avoid traffic jams of other robots.
+
+370
+00:41:57,151 --> 00:42:13,727
+Recommendation systems can use rewards too: when you enjoy a suggested video and watch it fully, that is a reward; when you skip instantly, that is a punishment, and the system adjusts what it suggests next.
+
+371
+00:42:13,727 --> 00:42:25,698
+Even traffic lights and energy systems are being taught this way: actions, rewards for smooth flow or saved power, and a policy that improves with experience.
+
+372
+00:42:25,698 --> 00:42:37,669
+Wherever a system must make a sequence of decisions and the feedback is a score rather than an answer key, reinforcement learning is the natural branch.
+
+373
+00:42:37,669 --> 00:42:42,873
+Now the honest difficulty, and it has a name: delayed reward.
+
+374
+00:42:42,873 --> 00:42:49,022
+In chess, the reward arrives at the very end, after dozens of moves.
+
+375
+00:42:49,022 --> 00:42:51,387
+Which move deserved the credit?
+
+376
+00:42:51,387 --> 00:42:57,064
+The brilliant move ten steps ago, or the lucky one just now?
+
+377
+00:42:57,064 --> 00:43:06,051
+This is called the credit assignment problem: assigning credit or blame to earlier actions when the reward comes late.
+
+378
+00:43:06,051 --> 00:43:12,674
+It makes learning slow and tricky. There is a second tension: exploration versus exploitation.
+
+379
+00:43:12,674 --> 00:43:19,296
+Exploitation means using what you already know works, like always ordering your favourite dish.
+
+380
+00:43:19,296 --> 00:43:24,973
+Exploration means trying something new, which might be better or might disappoint.
+
+381
+00:43:24,973 --> 00:43:34,433
+An agent that never explores gets stuck with a mediocre strategy; an agent that only explores never enjoys its knowledge.
+
+382
+00:43:34,433 --> 00:43:39,164
+Balancing the two is a central art of this branch.
+
+383
+00:43:39,164 --> 00:43:51,936
+Add the cost of millions of practice attempts, which in the real world can mean broken robots, and you see why this branch is powerful but demanding.
+
+384
+00:43:51,936 --> 00:43:54,880
+Strengths and weaknesses, side by side.
+
+385
+00:43:54,880 --> 00:44:00,770
+Strengths: it learns skills that cannot be labelled, like strategy and control.
+
+386
+00:44:00,770 --> 00:44:15,494
+It optimises long-term results, not just the next step, so it can sacrifice a small reward now for a big win later, exactly like a chess player sacrificing a piece.
+
+387
+00:44:15,494 --> 00:44:19,912
+And it can discover strategies humans never thought of.
+
+388
+00:44:19,912 --> 00:44:32,182
+Weaknesses: it needs enormous amounts of practice, often millions of attempts, which is fine in a simulated game but expensive or dangerous with real machines.
+
+389
+00:44:32,182 --> 00:44:46,415
+Rewards must be designed carefully; reward the wrong thing, and the agent will cleverly do the wrong thing, like a dog that learns to beg because begging earned treats.
+
+390
+00:44:46,415 --> 00:44:51,323
+And delayed rewards make credit assignment hard, as we saw.
+
+391
+00:44:51,323 --> 00:44:58,194
+So this branch is the most exciting and the most demanding of the four.
+
+392
+00:44:58,194 --> 00:45:04,084
+Use it when decisions unfold over time and feedback is a score.
+
+393
+00:45:04,084 --> 00:45:05,435
+Pause and think.
+
+394
+00:45:05,435 --> 00:45:14,440
+A program learns to play a racing game: points for speed, punishment for crashing, no labelled examples of correct driving.
+
+395
+00:45:14,440 --> 00:45:18,493
+Which branch? Reinforcement learning: actions, rewards, trial and error.
+
+396
+00:45:18,493 --> 00:45:21,645
+Second: is the reward a label? No.
+
+397
+00:45:21,645 --> 00:45:25,697
+A label tells you the correct answer in advance.
+
+398
+00:45:25,697 --> 00:45:34,252
+A reward only tells you how well you did after acting; it never says what you should have done.
+
+399
+00:45:34,252 --> 00:45:39,656
+That distinction is crucial, and we will revisit it in the confusions.
+
+400
+00:45:39,656 --> 00:45:52,263
+Part D in one line: reinforcement learning learns a strategy by trial and error, guided only by rewards and punishments, like training a dog or mastering a game.
+
+401
+00:45:52,263 --> 00:45:55,866
+Our map is now complete: four branches visited.
+
+402
+00:45:55,866 --> 00:46:04,421
+Part E puts them side by side, so you can choose the right branch for any problem you meet.
+
+403
+00:46:04,421 --> 00:46:08,372
+Part E: all four, side by side.
+
+404
+00:46:08,372 --> 00:46:12,887
+Watch the comparison table fill row by row.
+
+405
+00:46:12,887 --> 00:46:19,659
+Row one: do we have labelled answers? Supervised: yes, every example tagged.
+
+406
+00:46:19,659 --> 00:46:25,868
+Unsupervised: no labels at all. Semi-supervised: a few labelled, many unlabelled.
+
+407
+00:46:25,868 --> 00:46:33,205
+Reinforcement: no labels, but rewards after actions. Row two: what feedback guides learning?
+
+408
+00:46:33,205 --> 00:46:39,413
+Supervised: the answer key correcting predictions. Unsupervised: similarity alone, no feedback.
+
+409
+00:46:39,413 --> 00:46:45,057
+Semi-supervised: the few labels plus the structure of the rest.
+
+410
+00:46:45,057 --> 00:46:47,879
+Reinforcement: reward and punishment scores.
+
+411
+00:46:47,879 --> 00:46:59,167
+Already the table tells a story: three branches are separated by labels, and the fourth is separated by feedback type.
+
+412
+00:46:59,167 --> 00:47:14,969
+Keep watching, because the next rows, examples and outputs, complete the picture and turn this table into a tool you can actually use when facing a real problem.
+
+413
+00:47:14,969 --> 00:47:19,726
+Continue down the table. Row three: a typical example.
+
+414
+00:47:19,726 --> 00:47:23,954
+Supervised: our placement prediction and the spam filter.
+
+415
+00:47:23,954 --> 00:47:28,182
+Unsupervised: grouping customers or songs with no tags.
+
+416
+00:47:28,182 --> 00:47:33,467
+Semi-supervised: your photo gallery, a few faces tagged, thousands grouped.
+
+417
+00:47:33,467 --> 00:47:40,866
+Reinforcement: chess, robot vacuums, game playing. Row four: what comes out at the end?
+
+418
+00:47:40,866 --> 00:47:46,680
+Supervised: a prediction for new examples, a category or a number.
+
+419
+00:47:46,680 --> 00:47:50,908
+Unsupervised: groups and structure, discoveries rather than predictions.
+
+420
+00:47:50,908 --> 00:47:55,664
+Semi-supervised: predictions, but built from few labels stretched far.
+
+421
+00:47:55,664 --> 00:48:00,950
+Reinforcement: a policy, a strategy for choosing actions over time.
+
+422
+00:48:00,950 --> 00:48:07,292
+Read the table column by column and each branch becomes a personality.
+
+423
+00:48:07,292 --> 00:48:14,162
+Read it row by row and you can compare them on any question.
+
+424
+00:48:14,162 --> 00:48:26,318
+Screenshot this table in your mind; in your assignment, you will rebuild it from memory, and that rebuilding is where the learning sticks.
+
+425
+00:48:26,318 --> 00:48:32,607
+Now turn the table into a decision flow: which type is my problem?
+
+426
+00:48:32,607 --> 00:48:35,025
+Ask these questions in order.
+
+427
+00:48:35,025 --> 00:48:45,184
+Question one: must my system take actions over time, learning from scores rather than answers, like a game or a robot?
+
+428
+00:48:45,184 --> 00:48:47,119
+If yes, reinforcement learning.
+
+429
+00:48:47,119 --> 00:48:52,924
+Question two: do I have labelled examples for most of my data?
+
+430
+00:48:52,924 --> 00:48:54,859
+If yes, supervised learning.
+
+431
+00:48:54,859 --> 00:49:01,632
+Question three: do I have a few labels and a mountain of unlabelled data?
+
+432
+00:49:01,632 --> 00:49:03,567
+If yes, semi-supervised learning.
+
+433
+00:49:03,567 --> 00:49:11,307
+Question four: do I have no labels, and do I want to discover groups or structure?
+
+434
+00:49:11,307 --> 00:49:17,112
+Then unsupervised learning. Watch the flow chart light up path by path.
+
+435
+00:49:17,112 --> 00:49:21,465
+Four questions, and any problem lands on its branch.
+
+436
+00:49:21,465 --> 00:49:34,043
+Notice the order matters: check for actions and rewards first, because reinforcement problems can look deceptively like prediction problems until you notice the sequence of decisions.
+
+437
+00:49:34,043 --> 00:49:39,571
+Let us classify four mini scenarios live, using the flow.
+
+438
+00:49:39,571 --> 00:49:50,075
+Scenario one: a college has past students tagged placed or not placed, and wants predictions for this year's students.
+
+439
+00:49:50,075 --> 00:49:52,839
+Labels exist, prediction needed: supervised.
+
+440
+00:49:52,839 --> 00:50:03,896
+Scenario two: a streaming app has millions of songs with no mood tags and wants automatic playlists of similar songs.
+
+441
+00:50:03,896 --> 00:50:06,660
+No labels, groups wanted: unsupervised.
+
+442
+00:50:06,660 --> 00:50:18,822
+Scenario three: a hospital has one lakh scans, doctors have marked only four hundred, and it wants the rest sorted by urgency.
+
+443
+00:50:18,822 --> 00:50:21,586
+Few labels, mountain unlabelled: semi-supervised.
+
+444
+00:50:21,586 --> 00:50:30,432
+Scenario four: a delivery robot must learn routes through a warehouse, rewarded for fast, safe deliveries.
+
+445
+00:50:30,432 --> 00:50:33,749
+Actions over time, score feedback: reinforcement.
+
+446
+00:50:33,749 --> 00:50:42,041
+Four scenarios, four branches, and each decision took seconds because we asked the right questions.
+
+447
+00:50:42,041 --> 00:50:54,756
+This is the skill today was really teaching: not memorising definitions, but looking at a problem and knowing which branch it belongs to.
+
+448
+00:50:54,756 --> 00:51:00,063
+Now clear three common confusions, because each one traps beginners.
+
+449
+00:51:00,063 --> 00:51:06,431
+Confusion one: unsupervised learning is useless because it has no answers. False.
+
+450
+00:51:06,431 --> 00:51:18,107
+Discovering customer groups, song clusters, or strange transactions is enormously valuable; it simply answers a different question: how is my data organised?
+
+451
+00:51:18,107 --> 00:51:25,537
+Confusion two: reinforcement learning is just supervised learning where the reward is the label.
+
+452
+00:51:25,537 --> 00:51:40,396
+False, as we saw: a label states the correct answer in advance, while a reward only grades what you already did, without revealing what you should have done.
+
+453
+00:51:40,396 --> 00:51:45,172
+Confusion three: semi-supervised means half-hearted or half-finished learning. False.
+
+454
+00:51:45,172 --> 00:51:53,663
+It is a deliberate, powerful strategy for the commonest real situation: few labels, abundant raw data.
+
+455
+00:51:53,663 --> 00:52:05,869
+If you can explain these three corrections to a friend, you understand today better than most people who merely memorised the four names.
+
+456
+00:52:05,869 --> 00:52:08,599
+Time for the quiz: three questions.
+
+457
+00:52:08,599 --> 00:52:15,423
+Pause the video after each one and answer aloud; saying it fixes it in memory.
+
+458
+00:52:15,423 --> 00:52:24,977
+Question one: an email company has millions of emails tagged spam or not spam, and wants to filter new mail automatically.
+
+459
+00:52:24,977 --> 00:52:27,707
+Which type of learning, and why?
+
+460
+00:52:27,707 --> 00:52:36,351
+Question two: a shopping site has no customer tags at all and wants to discover natural groups of shoppers.
+
+461
+00:52:36,351 --> 00:52:40,446
+Which type, and what will the output look like?
+
+462
+00:52:40,446 --> 00:52:49,545
+Question three: a program learns to play a board game by playing itself millions of times, rewarded only for winning.
+
+463
+00:52:49,545 --> 00:52:55,459
+Which type, and what is the reward telling it, and not telling it?
+
+464
+00:52:55,459 --> 00:52:56,824
+Take your time.
+
+465
+00:52:56,824 --> 00:53:04,103
+There is no prize for speed; the prize is noticing which question you asked yourself first.
+
+466
+00:53:04,103 --> 00:53:10,473
+If your first question was about labels or rewards, the compass is already working.
+
+467
+00:53:10,473 --> 00:53:11,383
+Answers next.
+
+468
+00:53:11,383 --> 00:53:13,267
+Here are the answers.
+
+469
+00:53:13,267 --> 00:53:25,983
+Question one: supervised learning, because past emails carry answer tags, spam or not spam, and we predict the tag for new mail; it is classification, tomorrow's topic.
+
+470
+00:53:25,983 --> 00:53:37,757
+Question two: unsupervised learning, because no tags exist; the output will be groups of similar shoppers, discoveries to interpret, not predictions with an accuracy score.
+
+471
+00:53:37,757 --> 00:53:52,828
+Question three: reinforcement learning; the reward says you won or lost, grading the whole sequence of moves, but it never reveals which move was correct, which is why credit assignment is hard.
+
+472
+00:53:52,828 --> 00:53:55,654
+If you got all three, excellent.
+
+473
+00:53:55,654 --> 00:54:04,132
+If one slipped, notice which deciding question would have saved you, and that noticing is the real learning.
+
+474
+00:54:04,132 --> 00:54:07,429
+The four names are easy to memorise.
+
+475
+00:54:07,429 --> 00:54:17,790
+Choosing correctly between them, quickly, on a problem you have never seen, is the professional skill, and you have just practised it.
+
+476
+00:54:17,790 --> 00:54:22,747
+Let us summarise the whole day on one screen.
+
+477
+00:54:22,747 --> 00:54:36,516
+Supervised learning: labelled examples, a teacher with an answer key, output is a prediction; placement and spam filters live here; its price is expensive labels.
+
+478
+00:54:36,516 --> 00:54:49,183
+Unsupervised learning: no labels, sorting the mixed basket, output is discovered groups; customer and song grouping live here; judged by usefulness, not accuracy.
+
+479
+00:54:49,183 --> 00:54:59,647
+Semi-supervised learning: few labels plus a mountain of unlabelled data, your photo gallery; it stretches precious labels far, carefully.
+
+480
+00:54:59,647 --> 00:55:11,213
+Reinforcement learning: no labels, rewards and punishments, trial and error; chess and robots live here; output is a strategy, a policy.
+
+481
+00:55:11,213 --> 00:55:20,025
+And above all four sits our deciding question: do we have labelled answers, or rewards instead?
+
+482
+00:55:20,025 --> 00:55:24,431
+Answer that, and the map chooses for you.
+
+483
+00:55:24,431 --> 00:55:29,939
+Your assignment, next, turns this summary into your own words.
+
+484
+00:55:29,939 --> 00:55:35,011
+Your assignment takes about twenty minutes and needs no code.
+
+485
+00:55:35,011 --> 00:55:43,127
+First, rebuild the four-branch map and the comparison table from memory, then check against the notes.
+
+486
+00:55:43,127 --> 00:55:52,257
+Second, classify six everyday scenarios in the assignment file, naming the branch and the deciding question you used.
+
+487
+00:55:52,257 --> 00:56:01,388
+Third, write one real example of each type from your own life or phone, in your own words.
+
+488
+00:56:01,388 --> 00:56:07,982
+Fourth, explain to an imaginary friend why a reward is not a label.
+
+489
+00:56:07,982 --> 00:56:13,055
+Write reasoning, not just answers; the reasoning is the training.
+
+490
+00:56:13,055 --> 00:56:25,229
+Tomorrow, Day 3, we go deep into supervised learning's two flavours: classification versus regression, categories versus numbers, with our students and spam filter returning.
+
+491
+00:56:25,229 --> 00:56:29,287
+You now own the map of machine learning.
+
+492
+00:56:29,287 --> 00:56:33,852
+Tomorrow we start exploring its busiest branch in detail.
+
+493
+00:56:33,852 --> 00:56:37,596
+Thirty-second recap. Machine learning has four types.
+
+494
+00:56:37,596 --> 00:56:44,550
+Supervised learns predictions from labelled examples, like a student with an answer key.
+
+495
+00:56:44,550 --> 00:56:50,969
+Unsupervised finds hidden groups with no labels, like sorting a mixed basket.
+
+496
+00:56:50,969 --> 00:56:57,923
+Semi-supervised stretches a few labels across much unlabelled data, like your photo gallery.
+
+497
+00:56:57,923 --> 00:57:05,412
+Reinforcement learns a strategy from rewards by trial and error, like training a dog.
+
+498
+00:57:05,412 --> 00:57:08,621
+One question decides: labels, or rewards?
+
+499
+00:57:08,621 --> 00:57:13,436
+See you tomorrow for Day 3: classification versus regression.
